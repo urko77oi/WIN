@@ -289,6 +289,7 @@ $('queries').innerHTML=Q.map(q=>`<tr><td>${q[0]}</td><td><span class="pos">${q[1
 const LIST=[['navidad','🎄','1 dic – 1 ene'],['reyes','👑','2 – 6 ene'],['rebajas','🏷️','7 – 31 ene y 1 – 15 jul'],['sanvalentin','💘','1 – 14 feb'],['santjordi','🌹','15 – 23 abr'],['madre','💐','24 abr – 1.er domingo de mayo'],['verano','☀️','21 jun – 31 ago'],['halloween','🎃','24 – 31 oct'],['blackfriday','⚡','Semana de Black Friday']];
 const KEY='wdw-temporada';
 const cfg=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}};
+const save=c=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
 const s=document.createElement('script');s.src='/plantillas/temporadas.js';s.onload=init;document.head.appendChild(s);
 let sel=null;
 function init(){
@@ -300,9 +301,9 @@ function init(){
   $('seasonList').addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(li.dataset.k)});
   $('seasonList').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li)pick(li.dataset.k)}});
   $('auto').checked=!cfg().apagada;
-  $('auto').addEventListener('change',e=>{const c=cfg();c.apagada=!e.target.checked;localStorage.setItem(KEY,JSON.stringify(c));toast(e.target.checked?'Decoración automática activada':'Decoración apagada: tu web se verá igual todo el año')});
-  $('sSave').onclick=()=>{const c=cfg();c.titulo=$('sTitle').value.trim();c.texto=$('sText').value.trim();c.forzar=sel;localStorage.setItem(KEY,JSON.stringify(c));load();toast('Publicado. Ya se ve en tu web.')};
-  $('sReset').onclick=()=>{const c=cfg();delete c.titulo;delete c.texto;localStorage.setItem(KEY,JSON.stringify(c));$('sTitle').value='';$('sText').value='';load()};
+  $('auto').addEventListener('change',e=>{const c=cfg();c.apagada=!e.target.checked;save(c);toast(e.target.checked?'Decoración automática activada':'Decoración apagada: tu web se verá igual todo el año')});
+  $('sSave').onclick=()=>{const c=cfg();c.titulo=$('sTitle').value.trim();c.texto=$('sText').value.trim();c.forzar=sel;save(c);load();toast('Publicado. Ya se ve en tu web.')};
+  $('sReset').onclick=()=>{const c=cfg();delete c.titulo;delete c.texto;save(c);$('sTitle').value='';$('sText').value='';load()};
   pick(sel);if(location.hash)show(location.hash.slice(1));
 }
 function pick(k){sel=k;const T=window.WDW_TEMPORADAS;$('sName').textContent=T[k].n;$('sTitle').placeholder=T[k].t;$('sText').placeholder=T[k].m;
