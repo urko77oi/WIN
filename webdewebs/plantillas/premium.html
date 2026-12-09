@@ -57,7 +57,7 @@ button,input,select{font:inherit;color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .stage{perspective:1200px}
 .card3d{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
-.card3d svg{position:absolute;inset:0;width:100%;height:100%}
+.card3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card3d .shine{position:absolute;inset:0;background:radial-gradient(60% 50% at var(--mx,30%) var(--my,20%),rgba(255,255,255,.28),transparent 60%);pointer-events:none}
 .card3d .lab{position:absolute;left:20px;right:20px;bottom:20px;display:flex;justify-content:space-between;align-items:end;gap:12px;padding:18px 20px;border-radius:20px;background:rgba(10,10,14,.7);backdrop-filter:blur(10px);transform:translateZ(40px)}
 .lab small{color:var(--mute);display:block}
@@ -74,7 +74,9 @@ button,input,select{font:inherit;color:inherit}
 /* featured */
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .fpic{aspect-ratio:1/1;border-radius:36px;background:radial-gradient(70% 70% at 50% 40%,var(--c2),var(--c) 70%,var(--c3));display:grid;place-items:center;position:relative;overflow:hidden}
-.fpic svg{width:70%;height:70%;filter:drop-shadow(0 40px 30px rgba(0,0,0,.35))}
+.fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--c3) 70%,transparent))}
+.fpic .ring,.fpic em{z-index:1}
 .fpic .ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed rgba(255,255,255,.4)}
 .fpic em{position:absolute;top:24px;left:24px;background:var(--bg);color:var(--ink);font-style:normal;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px}
 .fprice{font:800 clamp(40px,4vw,56px) Syne,sans-serif;letter-spacing:-.03em;margin:18px 0}
@@ -100,8 +102,9 @@ select{min-height:50px;border-radius:999px;background:var(--card);border:1px sol
 .prod{background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .prod:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
 .ph{position:relative;aspect-ratio:1/.8;background:radial-gradient(80% 80% at 50% 30%,color-mix(in srgb,var(--c) 45%,var(--card)),var(--card));display:grid;place-items:center;cursor:pointer;border:0;width:100%}
-.ph svg{width:52%;height:72%;transition:transform .35s}
-.prod:hover .ph svg{transform:scale(1.08) rotate(-3deg)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.prod:hover .ph img{transform:scale(1.07)}
+.ph .cat{z-index:1}
 .heart{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(9,9,12,.6);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer}
 .heart svg{width:20px;height:20px}
 .heart[aria-pressed=true]{color:var(--c)}
@@ -142,7 +145,9 @@ select{min-height:50px;border-radius:999px;background:var(--card);border:1px sol
 .gal div{border-radius:22px;overflow:hidden;position:relative}
 .gal div:nth-child(1){grid-column:span 2;grid-row:span 2}
 .gal div:nth-child(4),.gal div:nth-child(5),.gal div:nth-child(6){grid-column:span 2}
-.gal svg{position:absolute;inset:0;width:100%;height:100%}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal div:hover img{transform:scale(1.05)}
+.gal div{background:var(--card)}
 /* faq + contact */
 .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
 details{border-bottom:1px solid var(--line)}
@@ -173,7 +178,8 @@ footer{padding:80px 0 32px;border-top:1px solid var(--line);overflow:hidden}
 .db{flex:1;overflow:auto;padding:20px 24px;display:grid;gap:14px;align-content:start}
 .it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center}
 .it .mini{aspect-ratio:1/1;border-radius:14px;background:color-mix(in srgb,var(--c) 35%,var(--card));display:grid;place-items:center}
-.it .mini svg{width:70%;height:70%}
+.it .mini{overflow:hidden}
+.it .mini img{width:100%;height:100%;object-fit:cover}
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
 .df{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:10px}
@@ -231,12 +237,12 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 <script src="datos.js"></script>
 <script>
 {
-const {esc,SCENES,thingOf,fit,KINDS,slug,eur,boot}=WDW;
+const {esc,fit,KINDS,slug,eur,boot,pimg,prodImg,PHOTOS}=WDW;
 const $=id=>document.getElementById(id);
 const app=$('app');
 let O,K,cat='Todo',q='',sort='dest',cart={},fav=new Set(),fq=1,step=0,bk={s:0,d:0,h:''};
-const thing=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${thingOf(O.tipo,i)}</svg>`;
-const scene=(extra='')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" ${extra}>${SCENES[O.tipo]}</svg>`;
+const thing=i=>prodImg(O.tipo,i);
+const scene=(n=1,eager)=>pimg(O.tipo,n,'',eager);
 const DAYS=['dom','lun','mar','mié','jue','vie','sáb'];
 function render(o){
   O=o;K=KINDS[o.tipo];cat='Todo';q='';cart={};fav=new Set();fq=1;bk={s:0,d:0,h:''};
@@ -257,14 +263,14 @@ function render(o){
 <div class="cta"><a class="btn c" href="#tienda">Descubrir la tienda <svg width="18" height="18"><use href="#arr"/></svg></a><a class="btn g" href="#reservar">${esc(K.cta)}</a></div>
 <div class="meta"><div><b>${esc(K.since.replace(/\D/g,''))}</b><span>Año de apertura</span></div><div><b>${K.products.length}</b><span>Productos online</span></div><div><b>48 h</b><span>Envío a casa</span></div><div><b>24/7</b><span>Reservas online</span></div></div>
 </div>
-<div class="stage"><div class="card3d" id="card3d">${scene()}<div class="shine"></div>
+<div class="stage"><div class="card3d" id="card3d">${scene(1,true)}<div class="shine"></div>
 <div class="lab"><div><small>Lo más pedido</small><b>${esc(K.products[0][0])}</b></div><span class="btn c" style="min-height:44px;padding:0 18px">${eur(K.products[0][2])}</span></div></div></div>
 </div></section>
 
 <div class="marq" aria-hidden="true"><div>${Array(4).fill(0).map(()=>K.why.map(w=>`<span>${esc(w[0])}</span><i>✦</i>`).join('')).join('')}</div></div>
 
 <section class="sec" id="destacado"><div class="w feat">
-<div class="fpic"><div class="ring"></div><em>Pieza destacada</em>${thing(top)}</div>
+<div class="fpic">${thing(top)}<div class="ring"></div><em>Pieza destacada</em></div>
 <div><p class="kick">${esc(K.products[top][1])}</p><h2>${esc(K.products[top][0])}</h2>
 <div class="fprice">${eur(K.products[top][2])}</div><p style="color:var(--mute);font-size:18px">${esc(K.products[top][3])}. ${esc(K.why[1][1])}</p>
 <div class="ticks">${K.why.map(w=>`<div><svg><use href="#chk"/></svg>${esc(w[1])}</div>`).join('')}</div>
@@ -297,7 +303,7 @@ function render(o){
 
 <section class="sec"><div class="w">
 <p class="kick">Galería</p><h2 style="margin-bottom:36px">Así se vive ${n}</h2>
-<div class="gal">${[0,40,-30,15,-60,80].map((h,i)=>`<div>${scene(`style="filter:hue-rotate(${h}deg) saturate(${i%2?1.1:.9})"`)}</div>`).join('')}</div>
+<div class="gal">${[3,2,4,5,6,1].map(m=>`<div>${scene(Math.min(m,PHOTOS[O.tipo].length))}</div>`).join('')}</div>
 </div></section>
 
 <section class="sec" id="contacto" style="background:var(--bg2)"><div class="w two">

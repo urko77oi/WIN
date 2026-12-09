@@ -40,7 +40,11 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px}
 .hero .tag{font-size:clamp(19px,1.8vw,22px);font-weight:600;color:var(--c3);margin-bottom:12px}
 .hero .sub{color:var(--mute);margin-bottom:28px;max-width:32em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.pic{border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px var(--c3)}
+.pic{border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px var(--c3);background:var(--c3)}
+.pic img,.apic img,.strip img{display:block;width:100%;height:100%;object-fit:cover}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.strip img{aspect-ratio:3/2;border-radius:18px;background:var(--c2)}
+.apic{border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:560px;background:var(--c2)}
 .pic svg{display:block;width:100%;height:100%}
 .serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .card{border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:8px;align-content:start}
@@ -86,6 +90,9 @@ header nav{display:none}
 }
 @media(max-width:520px){
 .serv{grid-template-columns:minmax(0,1fr)}
+.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip img:last-child{display:none}
+.apic{aspect-ratio:4/3}
 .cta .btn{flex:1 1 100%}
 header .btn span{display:none}
 }
@@ -102,7 +109,7 @@ header .btn span{display:none}
 <script src="datos.js"></script>
 <script>
 {
-const {esc,SCENES,KINDS,slug,boot,fit}=WDW;
+const {esc,KINDS,slug,boot,fit,pimg}=WDW;
 const app=document.getElementById('app');
 function render(o){
   const k=KINDS[o.tipo],n=esc(o.nombre),tel=k.tel.replace(/\s/g,''),mail='hola@'+slug(o.nombre)+'.es';
@@ -114,15 +121,16 @@ function render(o){
 <section class="hero" id="inicio"><div class="w">
 <div><span class="since">${esc(k.since)}</span><h1>${n}</h1><p class="tag">${esc(k.tag)}</p><p class="sub">${esc(k.sub)}</p>
 <div class="cta"><a class="btn f" href="#contacto">${esc(k.cta)}</a><a class="btn o" href="https://wa.me/${tel.replace('+','')}"><svg><use href="#wa"/></svg>WhatsApp</a></div></div>
-<div class="pic"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de ${esc(k.label.toLowerCase())}">${SCENES[o.tipo]}</svg></div>
+<div class="pic">${pimg(o.tipo,1,"",true)}</div>
 </div></section>
 <section class="sec" id="servicios"><div class="w">
 <h2>Qué hacemos</h2><p style="color:var(--mute);max-width:36em">Todo lo que puedes encontrar en ${n}.</p>
 <div class="serv">${k.services.map((s,i)=>`<div class="card"><i>${i+1}</i><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${s[2]?`<b>${esc(s[2])}</b>`:''}</div>`).join('')}</div>
+<div class="strip">${[3,4,5].map(m=>pimg(o.tipo,m)).join('')}</div>
 </div></section>
 <section class="sec about" id="nosotros"><div class="w">
-<div><h2>Quiénes somos</h2><p class="lead">${esc(k.about)}</p></div>
-<div class="why">${k.why.map(w=>`<div><svg><use href="#chk"/></svg><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('')}</div>
+<div class="apic">${pimg(o.tipo,2)}</div>
+<div><h2>Quiénes somos</h2><p class="lead" style="margin-bottom:28px">${esc(k.about)}</p><div class="why">${k.why.map(w=>`<div><svg><use href="#chk"/></svg><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('')}</div></div>
 </div></section>
 <section class="sec where" id="horario"><div class="w">
 <div><h2>Horario</h2><table>${k.hours.map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join('')}</table></div>

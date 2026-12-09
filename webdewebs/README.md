@@ -14,3 +14,5 @@ Pendiente de confirmar: precios (9, 24 y 59 €/mes son orientativos), condicion
 - `datos.js`: textos, productos y dibujos de ejemplo para seis oficios, compartidos por las tres.
 
 Cada plantilla acepta `?tipo=pan|pelu|taller|ropa|rest|foto&color=teja|verde|azul|lila|negro&nombre=...`, y también un mensaje `{wdw:{nombre,tipo,color}}` desde la página principal, que la muestra como esbozo en la sección "Así quedaría tu web" (vista de ordenador o de móvil).
+
+Fotos: `plantillas/fotos/`, de Unsplash con su licencia libre (lista en `plantillas/fotos/CREDITOS.md`).

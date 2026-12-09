@@ -89,6 +89,22 @@ rest:['<ellipse cx="50" cy="56" rx="34" ry="18" fill="#2a2a2a"/><ellipse cx="50"
 foto:['<rect x="20" y="34" width="60" height="40" rx="8" fill="#24262d"/><circle cx="50" cy="54" r="14" fill="var(--c)"/><circle cx="50" cy="54" r="6" fill="#111"/>','<rect x="22" y="26" width="56" height="48" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="28" y="32" width="44" height="30" fill="var(--c)"/><path d="M28 62l14-12 10 8 8-6 12 10z" fill="var(--c3)"/>','<circle cx="50" cy="40" r="14" fill="var(--c)"/><path d="M24 82q26-34 52 0z" fill="var(--c)"/>','<path d="M50 20l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z" fill="var(--c)"/>','<rect x="26" y="30" width="48" height="40" rx="4" fill="var(--c2)" stroke="var(--c)" stroke-width="3"/><path d="M26 40h48" stroke="var(--c)" stroke-width="3"/><path d="M36 26v8M64 26v8" stroke="var(--c)" stroke-width="4"/>','<rect x="30" y="20" width="40" height="60" rx="4" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="36" y="28" width="28" height="22" fill="var(--c)"/><path d="M36 58h28M36 66h18" stroke="#ccc" stroke-width="3"/>']
 };
 
+/* real photos (Unsplash licence), in fotos/<tipo>-<n>.webp: [alt text] in file order.
+   1 = portada, 2 = segunda imagen (nosotros / visítanos), el resto para galería */
+const PHOTOS={
+pan:['Hogazas de pan rústico con espigas de trigo','Mostrador de una panadería con pan y bollería','Croissants recién horneados','Hogaza de masa madre','Vitrina con bollería del día','Cesta con panes variados','Pan de centeno cortado en rebanadas'],
+pelu:['Peluquera secando el pelo a una clienta','Sillones de un salón de peluquería','Salón de peluquería moderno con espejos redondos','Lavado de cabello en el lavacabezas','Melena ondulada de espaldas','Interior luminoso de una peluquería'],
+taller:['Mecánico revisando el motor de un coche','Manos con una llave trabajando en el motor','Cambio de aceite del motor','Detalle del motor y las correas','Coche negro en carretera al atardecer','Coche deportivo gris al anochecer'],
+ropa:['Interior de una tienda de ropa','Pared de tienda con perchas y estanterías','Escaparate con abrigos y prendas de temporada','Perchero con blusas claras','Camisetas de colores en un perchero','Mujer con bolsas de compras'],
+rest:['Paella de marisco con limón','Terraza de restaurante frente al mar','Plato servido en una mesa con velas','Platos de cocina de mercado vistos desde arriba','Comedor elegante de un restaurante','Restaurante amplio con mucha luz'],
+foto:['Estudio de fotografía con focos','Manos sujetando una cámara réflex','Boda al aire libre con globos','Ramo de novia a contraluz','Fotógrafa en la ciudad al anochecer','Cámara antigua sobre un mapa con fotos','Fotógrafo lanzando su cámara en el bosque','Cámara réflex sobre fondo blanco']
+};
+/* which photo goes with each product (1-based file number), in product order */
+const PPH={pan:[4,6,3,7,5,5],pelu:[4,5,1,5,1,5],taller:[5,3,4,2,1,6],ropa:[4,3,5,2,6,3],rest:[1,1,4,4,3,3],foto:[5,7,6,4,8,1]};
+const photo=(tipo,n)=>`fotos/${tipo}-${n}.webp`;
+const pimg=(tipo,n,cls='',eager)=>`<img class="${cls}" src="fotos/${tipo}-${n}.webp" alt="${esc(PHOTOS[tipo][n-1])}" ${eager?'':'loading="lazy"'} decoding="async">`;
+const prodImg=(tipo,i,cls='')=>pimg(tipo,PPH[tipo][i],cls);
+
 /* which drawing of THINGS goes with each product, in product order */
 const IMG={pan:[0,3,1,3,4,2],pelu:[1,5,1,2,4,5],taller:[0,1,3,2,5,4],ropa:[0,1,0,3,2,5],rest:[0,0,1,3,2,4],foto:[2,2,1,5,3,0]};
 const thingOf=(tipo,i)=>THINGS[tipo][IMG[tipo][i%6]];
@@ -187,5 +203,5 @@ function boot(render){
 function fit(el,max,min){if(!el)return;let s=max;el.style.fontSize=s+'px';while(s>min&&el.scrollWidth>el.clientWidth+1){s-=2;el.style.fontSize=s+'px'}}
 /* run fn now and again whenever web fonts finish loading */
 function onFonts(fn){fn();if(document.fonts){document.fonts.addEventListener('loadingdone',fn);document.fonts.ready.then(fn)}addEventListener('load',fn)}
-window.WDW={onFonts,esc,COLORS,SCENES,THINGS,thingOf,fit,KINDS,read,apply,slug,eur,boot};
+window.WDW={PHOTOS,photo,pimg,prodImg,onFonts,esc,COLORS,SCENES,THINGS,thingOf,fit,KINDS,read,apply,slug,eur,boot};
 })();
