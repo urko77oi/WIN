@@ -1,0 +1,316 @@
+---
+// Panel de control del plan Boutique (demo). Datos de ejemplo: en la versión real vendrán de
+// Google Analytics 4 (visitas, llamadas, WhatsApp), Search Console (búsquedas y posición)
+// y la ficha de Google Business Profile (nota y reseñas).
+import Base from '../layouts/Base.astro';
+import { marca } from '../config/marca';
+const negocio = 'Estudio Corte';
+---
+<Base title="Panel de control (demo)" description="Panel de control del plan Boutique: estadísticas de Google, SEO, decoración por fechas y tu persona de contacto." noindex>
+<div class="demo">Panel de ejemplo con datos inventados para enseñar cómo funciona. En la web real verás los datos de tu negocio.</div>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="/"><span class="dot"></span>{marca.nombre}</a>
+    <p class="biz"><b>{negocio}</b><small>Plan Boutique</small></p>
+    <nav id="tabs" aria-label="Secciones del panel">
+      <button data-t="resumen" aria-current="page">📊 Resumen</button>
+      <button data-t="google">🔎 Google y SEO</button>
+      <button data-t="fechas">🎄 Fechas señaladas</button>
+      <button data-t="editar">✏️ Editar mi web</button>
+      <button data-t="persona">💬 Mi persona de contacto</button>
+    </nav>
+    <a class="see" href="/plantillas/boutique.html?tipo=pelu&color=lila&nombre=Estudio%20Corte" >Ver mi web →</a>
+  </aside>
+
+  <main>
+    <!-- RESUMEN -->
+    <section id="resumen" class="tab on">
+      <header class="th"><div><h1>Hola, así va tu web esta semana</h1><p>Del 30 de noviembre al 6 de diciembre · comparado con la semana anterior</p></div>
+        <div class="seg" id="range" role="group" aria-label="Periodo"><button aria-pressed="false" data-r="4">4 semanas</button><button aria-pressed="true" data-r="12">12 semanas</button></div></header>
+      <div class="kpis">
+        <div class="kpi"><span>Personas que han visto tu web</span><b>412</b><em class="up">▲ 18 %</em></div>
+        <div class="kpi"><span>Te han llamado desde la web</span><b>23</b><em class="up">▲ 4</em></div>
+        <div class="kpi"><span>Mensajes de WhatsApp</span><b>31</b><em class="up">▲ 9</em></div>
+        <div class="kpi"><span>Reservas online</span><b>17</b><em class="dn">▼ 2</em></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Visitas por semana</h2>
+          <div class="chart" id="visits" role="img" aria-label="Visitas por semana"></div>
+          <details class="tbl"><summary>Ver como tabla</summary><table id="visitsT"></table></details>
+        </div>
+        <div class="card">
+          <h2>De dónde llegan</h2>
+          <div id="sources"></div>
+          <p class="hint">Casi la mitad te encuentra buscando en Google. Por eso cuidamos tu SEO cada mes.</p>
+        </div>
+      </div>
+      <div class="card idea">
+        <h2>💡 Idea de la semana</h2>
+        <p>Los martes por la tarde tienes huecos libres y mucha gente mira la web. Te proponemos un <b>-15 % en color los martes de 16 a 19 h</b>. Si te parece bien, tu persona de contacto lo publica hoy.</p>
+        <div class="row"><button class="btn main" data-toast="Perfecto. Laia lo publica hoy y te avisa por WhatsApp.">Sí, publicadlo</button><button class="btn" data-toast="Hecho. Te propondremos otra idea la semana que viene.">Ahora no</button></div>
+      </div>
+    </section>
+
+    <!-- GOOGLE -->
+    <section id="google" class="tab" hidden>
+      <header class="th"><div><h1>Google y SEO</h1><p>Qué busca la gente cuando te encuentra y en qué posición sales</p></div></header>
+      <div class="kpis">
+        <div class="kpi"><span>Nota en Google</span><b>4,8 ★</b><em>de 5</em></div>
+        <div class="kpi"><span>Veces que has salido en Google</span><b>3.940</b><em class="up">▲ 22 %</em></div>
+        <div class="kpi"><span>Posición media</span><b>6,1</b><em class="up">▲ subes 1,4</em></div>
+        <div class="kpi"><span>Salud técnica de la web</span><b>96/100</b><em class="up">rápida y segura</em></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Búsquedas que te traen clientes</h2>
+          <table class="q"><thead><tr><th>Lo que escriben en Google</th><th>Tu posición</th><th>Visitas</th></tr></thead><tbody id="queries"></tbody></table>
+        </div>
+        <div class="card">
+          <h2>Lo que hemos hecho este mes</h2>
+          <ul class="done">
+            <li><i>✓</i>Fotos nuevas en tu ficha de Google</li>
+            <li><i>✓</i>Textos de servicios con las palabras que busca tu cliente</li>
+            <li><i>✓</i>Web más rápida en el móvil (carga en 1,2 s)</li>
+            <li><i>✓</i>Respuesta a las 6 reseñas nuevas</li>
+            <li class="todo"><i>○</i>Pedir reseña a los clientes de esta semana</li>
+          </ul>
+          <p class="hint">Cada semana te mandamos este resumen en palabras sencillas por correo o WhatsApp.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Tú y la competencia de la zona</h2>
+        <table class="q"><thead><tr><th>Negocio</th><th>Nota</th><th>Reseñas</th><th>Precio corte</th></tr></thead>
+          <tbody>
+            <tr class="me"><td>{negocio} (tú)</td><td>4,8</td><td>126</td><td>15 €</td></tr>
+            <tr><td>Peluquería A</td><td>4,6</td><td>212</td><td>17 €</td></tr>
+            <tr><td>Peluquería B</td><td>4,4</td><td>88</td><td>14 €</td></tr>
+            <tr><td>Peluquería C</td><td>4,9</td><td>41</td><td>19 €</td></tr>
+          </tbody></table>
+        <p class="hint">Competidores anonimizados. La ficha de Google da la nota y el total de reseñas de cada negocio.</p>
+      </div>
+    </section>
+
+    <!-- FECHAS -->
+    <section id="fechas" class="tab" hidden>
+      <header class="th"><div><h1>Fechas señaladas</h1><p>Tu web se decora sola en cada fecha. Elige cuáles quieres y qué oferta enseñar.</p></div>
+        <label class="sw"><input type="checkbox" id="auto" checked><span></span>Decoración automática</label></header>
+      <div class="grid2 wide">
+        <div class="card">
+          <h2>Calendario</h2>
+          <ul class="seasons" id="seasonList"></ul>
+        </div>
+        <div class="card">
+          <h2>Así se ve ahora: <span id="sName"></span></h2>
+          <div class="pv"><iframe id="sIf" title="Vista previa de tu web con la decoración"></iframe></div>
+          <label class="fld">Título del aviso<input id="sTitle" maxlength="40" placeholder="Especial Navidad"></label>
+          <label class="fld">Texto de la oferta<input id="sText" maxlength="110" placeholder="Regala una tarjeta regalo..."></label>
+          <div class="row"><button class="btn main" id="sSave">Guardar y publicar</button><button class="btn" id="sReset">Volver al texto propuesto</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITAR -->
+    <section id="editar" class="tab" hidden>
+      <header class="th"><div><h1>Editar mi web</h1><p>Cambia lo más habitual aquí. Para cambiar el diseño, abre el editor visual.</p></div></header>
+      <div class="grid2">
+        <div class="card">
+          <h2>Cambios rápidos</h2>
+          <label class="fld">Horario de hoy<input value="10:00 a 20:00"></label>
+          <label class="fld">Aviso en la portada<input value="Cerrado el 25 de diciembre"></label>
+          <label class="fld">Precio del corte<input value="15 €"></label>
+          <button class="btn main" data-toast="Guardado. Ya se ve en tu web.">Guardar</button>
+        </div>
+        <div class="card">
+          <h2>Editor visual</h2>
+          <p class="hint" style="margin-top:0">Arrastra bloques, cambia fotos y colores, y mira cómo queda en el móvil antes de publicar.</p>
+          <a class="btn main" href="/editor?plan=boutique">Abrir el editor</a>
+          <h2 style="margin-top:26px">O pídeselo a tu persona de contacto</h2>
+          <p class="hint" style="margin-top:0">Mándale la foto o el texto por WhatsApp y lo cambia por ti en el día.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONA -->
+    <section id="persona" class="tab" hidden>
+      <header class="th"><div><h1>Mi persona de contacto</h1><p>Siempre la misma persona, que conoce tu negocio.</p></div></header>
+      <div class="grid2">
+        <div class="card person">
+          <div class="av" aria-hidden="true">L</div>
+          <div><h2 style="margin:0">Laia</h2><p class="hint" style="margin:2px 0 14px">Te responde en menos de 2 horas, de lunes a sábado</p>
+            <div class="row"><a class="btn main" href={`https://wa.me/${marca.whatsapp}`}>Escribir por WhatsApp</a><button class="btn" data-toast={`Teléfono: ${marca.telefono}`}>Llamar</button></div></div>
+        </div>
+        <div class="card">
+          <h2>Próxima revisión mensual</h2>
+          <p><b>Martes 15 de diciembre, 10:30</b> · 20 minutos por videollamada o en tu local</p>
+          <p class="hint">Repasamos tus números, la competencia y la decoración de Navidad.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Tus peticiones</h2>
+        <table class="q"><thead><tr><th>Petición</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>
+          <tr><td>Cambiar fotos de la portada</td><td>4 dic</td><td><span class="st ok">✓ Hecho</span></td></tr>
+          <tr><td>Añadir tratamiento de queratina</td><td>2 dic</td><td><span class="st ok">✓ Hecho</span></td></tr>
+          <tr><td>Oferta de tarjetas regalo para Navidad</td><td>1 dic</td><td><span class="st ok">✓ Hecho</span></td></tr>
+          <tr><td>Horario especial de fiestas</td><td>8 dic</td><td><span class="st wip">● En marcha</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+  </main>
+</div>
+<script is:inline src="/js/volver.js"></script>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style is:global>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#14161f;--mute:#5d6275;--line:#e4e6ee;--acc:#ff4d2e;--s1:#3a63d8;--ok:#1d8a5b;--bad:#c2372b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.demo{background:#14161f;color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 37px)}
+.side{background:#0b0e1a;color:#dfe4f5;padding:24px 18px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.logo{color:#fff;text-decoration:none;font-weight:800;display:flex;gap:10px;align-items:center}
+.logo .dot{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,77,46,.25)}
+.biz{margin:0;display:grid}.biz small{color:#8f97b4}
+.side nav{display:grid;gap:4px}
+.side nav button{all:unset;cursor:pointer;padding:11px 12px;border-radius:10px;font-weight:500;white-space:nowrap}
+.side nav button:hover{background:rgba(255,255,255,.06)}
+.side nav button[aria-current=page]{background:#fff;color:#0b0e1a;font-weight:700}
+.side .see{margin-top:auto;color:#9fc3ff;text-decoration:none;font-weight:600}
+main{padding:clamp(18px,3vw,40px);display:grid;gap:20px;align-content:start}
+.tab{display:grid;gap:20px}
+.tab[hidden]{display:none}
+.th{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+h1{font-size:clamp(22px,2.4vw,30px);margin:0;letter-spacing:-.02em}
+.th p{margin:4px 0 0;color:var(--mute)}
+h2{font-size:17px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px}
+.kpi span{color:var(--mute);font-size:13px}.kpi b{font-size:30px;letter-spacing:-.03em}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute)}.kpi .up{color:var(--ok)}.kpi .dn{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+.grid2.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.hint{color:var(--mute);font-size:14px;margin:14px 0 0}
+.chart{height:240px;position:relative}
+.chart svg{width:100%;height:100%;overflow:visible}
+.tbl summary{cursor:pointer;color:var(--mute);font-size:13px;margin-top:8px}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.tbl td,.tbl th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--s1)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.idea{background:linear-gradient(120deg,#fff7f3,#fff)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:focus-visible,.side nav button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+.q th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+.q td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.q tr.me td{font-weight:700;background:#f3f6ff}
+.pos{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700;background:#eef2ff}
+.done{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.done i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e3f5ec;color:var(--ok);margin-right:10px;font-size:12px}
+.done .todo i{background:#eef0f5;color:var(--mute)}
+.seasons{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.seasons li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.seasons li[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.seasons .e{font-size:24px;text-align:center}
+.seasons small{display:block;color:var(--mute)}
+.seasons .now{font-size:11px;font-weight:700;background:#e3f5ec;color:var(--ok);border-radius:99px;padding:2px 8px;margin-left:6px}
+.sw{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.sw span{width:44px;height:26px;border-radius:99px;background:#cfd3e0;position:relative;transition:.2s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span::after{left:21px}
+.sw input:focus-visible+span{outline:2px solid var(--s1);outline-offset:2px}
+.mini{display:inline-flex}
+.pv{height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;background:#111}
+.pv iframe{position:absolute;left:0;top:0;width:1280px;height:1100px;border:0;transform-origin:0 0}
+.fld{display:grid;gap:6px;font-size:13px;color:var(--mute);margin-top:12px}
+.fld input{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.person{display:flex;gap:18px;align-items:center}
+.av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#ffb199);color:#fff;font:800 30px Inter;display:grid;place-items:center;flex:none}
+.st{font-size:13px;font-weight:600}.st.ok{color:var(--ok)}.st.wip{color:#9a6700}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;z-index:20;transform:translate(-50%,calc(-100% - 12px))}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:30}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side nav{grid-auto-flow:column;overflow-x:auto;width:100%}.side .see{margin:0}.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<script is:inline>
+(function(){
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
+
+/* pestañas */
+const tabs=$('tabs');
+function show(t){document.querySelectorAll('.tab').forEach(s=>{const on=s.id===t;s.hidden=!on});tabs.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.t===t));if(t==='fechas')fit();history.replaceState(null,'','#'+t)}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+
+/* visitas por semana (datos de ejemplo) */
+const ALL=[188,205,197,230,214,251,262,248,290,318,349,412];
+const tip=$('tip');
+function chart(n){
+  const d=ALL.slice(-n),el=$('visits'),W=el.clientWidth||600,H=240,pl=36,pr=12,pt=14,pb=26,max=Math.ceil(Math.max(...d)/100)*100;
+  const x=i=>pl+i*(W-pl-pr)/(d.length-1),y=v=>pt+(1-v/max)*(H-pt-pb);
+  const lab=i=>{const w=d.length-1-i;return w===0?'Esta semana':'Hace '+w+' sem.'};
+  let g='';for(let v=0;v<=max;v+=100)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e4e6ee"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#5d6275">${v}</text>`;
+  const pts=d.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}
+  <polygon points="${pl},${y(0)} ${pts} ${x(d.length-1)},${y(0)}" fill="#3a63d8" opacity=".08"/>
+  <polyline points="${pts}" fill="none" stroke="#3a63d8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x(d.length-1)}" cy="${y(d[d.length-1])}" r="5" fill="#3a63d8" stroke="#fff" stroke-width="2"/>
+  <text x="${x(d.length-1)-8}" y="${y(d[d.length-1])-12}" text-anchor="end" font-size="12" font-weight="700" fill="#14161f">${d[d.length-1]}</text>
+  <text x="${pl}" y="${H-6}" font-size="11" fill="#5d6275">${lab(0)}</text><text x="${W-pr}" y="${H-6}" font-size="11" text-anchor="end" fill="#5d6275">Esta semana</text>
+  <line id="xh" y1="${pt}" y2="${y(0)}" stroke="#14161f" stroke-opacity=".3" visibility="hidden"/><circle id="xd" r="5" fill="#3a63d8" stroke="#fff" stroke-width="2" visibility="hidden"/>
+  <rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="hit"/></svg>`;
+  const hit=el.querySelector('#hit'),xh=el.querySelector('#xh'),xd=el.querySelector('#xd');
+  hit.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(d.length-1,Math.round((px-pl)/((W-pl-pr)/(d.length-1)))));
+    xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('visibility','visible');xd.setAttribute('cx',x(i));xd.setAttribute('cy',y(d[i]));xd.setAttribute('visibility','visible');
+    tip.hidden=false;tip.textContent=`${lab(i)}: ${d[i]} visitas`;tip.style.left=(r.left+x(i)*r.width/W)+'px';tip.style.top=(r.top+y(d[i])*r.height/H)+'px'});
+  hit.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden');xd.setAttribute('visibility','hidden')});
+  $('visitsT').innerHTML='<tr><th>Semana</th><th>Visitas</th></tr>'+d.map((v,i)=>`<tr><td>${lab(i)}</td><td>${v}</td></tr>`).join('');
+}
+let range=12;chart(range);addEventListener('resize',()=>chart(range));
+$('range').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.r;$('range').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));chart(range)});
+
+const SRC=[['Google',47],['Google Maps',21],['Instagram',16],['Directo',11],['Otros',5]];
+$('sources').innerHTML=SRC.map(s=>`<div class="bar"><span>${s[0]}</span><i style="width:${s[1]/47*100}%" title="${s[0]}: ${s[1]} %"></i><b>${s[1]} %</b></div>`).join('');
+
+const Q=[['peluquería la seu d\'urgell',2,96],['perruqueria la seu',3,71],['mechas balayage seu d\'urgell',4,38],['corte de pelo hombre la seu',6,29],['peluquería abierta sábado',9,14]];
+$('queries').innerHTML=Q.map(q=>`<tr><td>${q[0]}</td><td><span class="pos">${q[1]}.º</span></td><td>${q[2]}</td></tr>`).join('');
+
+/* fechas señaladas: lee las mismas temporadas que la plantilla Boutique */
+const LIST=[['navidad','🎄','1 dic – 1 ene'],['reyes','👑','2 – 6 ene'],['rebajas','🏷️','7 – 31 ene y 1 – 15 jul'],['sanvalentin','💘','1 – 14 feb'],['santjordi','🌹','15 – 23 abr'],['madre','💐','24 abr – 1.er domingo de mayo'],['verano','☀️','21 jun – 31 ago'],['halloween','🎃','24 – 31 oct'],['blackfriday','⚡','Semana de Black Friday']];
+const KEY='wdw-temporada';
+const cfg=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}};
+const save=c=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
+const s=document.createElement('script');s.src='/plantillas/temporadas.js';s.onload=init;document.head.appendChild(s);
+let sel=null;
+function init(){
+  const T=window.WDW_TEMPORADAS,now=window.WDW_TEMPORADA_HOY();
+  // la propia página del panel no debe decorarse
+  window.WDW_APLICAR_TEMPORADA(null);
+  sel=now||'navidad';
+  $('seasonList').innerHTML=LIST.map(l=>`<li role="option" tabindex="0" data-k="${l[0]}"><span class="e">${l[1]}</span><span><b>${T[l[0]].n}</b>${l[0]===now?'<span class="now">Ahora</span>':''}<small>${l[2]}</small></span><span>›</span></li>`).join('');
+  $('seasonList').addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(li.dataset.k)});
+  $('seasonList').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li)pick(li.dataset.k)}});
+  $('auto').checked=!cfg().apagada;
+  $('auto').addEventListener('change',e=>{const c=cfg();c.apagada=!e.target.checked;save(c);toast(e.target.checked?'Decoración automática activada':'Decoración apagada: tu web se verá igual todo el año')});
+  $('sSave').onclick=()=>{const c=cfg();c.titulo=$('sTitle').value.trim();c.texto=$('sText').value.trim();c.forzar=sel;save(c);load();toast('Publicado. Ya se ve en tu web.')};
+  $('sReset').onclick=()=>{const c=cfg();delete c.titulo;delete c.texto;save(c);$('sTitle').value='';$('sText').value='';load()};
+  pick(sel);if(location.hash)show(location.hash.slice(1));
+}
+function pick(k){sel=k;const T=window.WDW_TEMPORADAS;$('sName').textContent=T[k].n;$('sTitle').placeholder=T[k].t;$('sText').placeholder=T[k].m;
+  document.querySelectorAll('#seasonList li').forEach(li=>li.setAttribute('aria-selected',li.dataset.k===k));load()}
+function load(){$('sIf').src='/plantillas/boutique.html?tipo=pelu&color=lila&nombre=Estudio%20Corte&temporada='+sel}
+function fit(){const pv=$('sIf').parentElement,s=pv.clientWidth/1280;$('sIf').style.transform=`scale(${s})`;pv.style.height=Math.min(1100*s,420)+'px'}
+addEventListener('resize',fit);
+})();
+</script>
+</Base>

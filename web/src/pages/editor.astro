@@ -1,0 +1,140 @@
+---
+// Editor visual (GrapesJS) para que el cliente cambie su web arrastrando bloques.
+// Esta versión guarda en el navegador (localStorage) y permite descargar el HTML.
+// En producción se guardará en el servidor (Coolify) por cliente.
+import { marca } from '../config/marca';
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor visual · {marca.nombre}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+</head>
+<body>
+<header class="ebar">
+  <a class="logo" href="/"><span class="dot"></span>{marca.nombre}</a>
+  <div class="seg" id="plan" role="group" aria-label="Plantilla">
+    <button data-p="basica">Básica</button><button data-p="recomendada">Recomendada</button><button data-p="boutique">Boutique</button>
+  </div>
+  <div class="seg" id="dev" role="group" aria-label="Ver en">
+    <button data-d="Ordenador" aria-pressed="true">🖥️ Ordenador</button><button data-d="Móvil">📱 Móvil</button>
+  </div>
+  <div class="acts">
+    <button id="undo" title="Deshacer">↶</button><button id="redo" title="Rehacer">↷</button>
+    <button id="reset">Empezar de nuevo</button>
+    <button id="dl">Descargar</button>
+    <button id="save" class="main">Guardar</button>
+  </div>
+</header>
+<div class="help" id="help">👉 Arrastra un bloque de la izquierda a tu web. Haz doble clic en un texto para cambiarlo. Toca una foto para cambiarla.<button id="helpX" aria-label="Cerrar ayuda">✕</button></div>
+<div class="ewrap">
+  <aside class="eside"><h2>Bloques</h2><div id="blocks"></div><h2>Estilo</h2><div id="styles"></div></aside>
+  <div id="gjs"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script is:inline src="/plantillas/negocios-extra.js"></script>
+<script is:inline src="/plantillas/datos.js"></script>
+<script is:inline src="/js/volver.js"></script>
+
+<style is:global>
+:root{--ink:#14161f;--line:#e4e6ee;--acc:#ff4d2e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px Inter,system-ui,sans-serif;color:var(--ink)}
+body{display:flex;flex-direction:column}
+.ebar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#0b0e1a;color:#fff;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;font-weight:800;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:10px;padding:3px}
+.seg button,.acts button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;font-weight:600;color:#cfd5ea}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.acts{display:flex;gap:6px}
+.acts button{background:rgba(255,255,255,.08)}
+.acts button.main{background:var(--acc);color:#fff}
+.seg button:focus-visible,.acts button:focus-visible{outline:2px solid #7cc4ff}
+.help{background:#fff7d6;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
+.help button{all:unset;cursor:pointer;padding:2px 6px}
+.ewrap{flex:1;display:grid;grid-template-columns:260px minmax(0,1fr);min-height:0}
+.eside{border-right:1px solid var(--line);overflow:auto;background:#f7f8fb;padding:12px}
+.eside h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#5d6275;margin:10px 4px}
+#gjs{height:100%;min-height:0}
+.gjs-one-bg{background:#f7f8fb}.gjs-two-color{color:#3a3f52}.gjs-three-bg{background:var(--acc);color:#fff}.gjs-four-color,.gjs-four-color-h:hover{color:var(--acc)}
+.gjs-blocks-c{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0}
+.gjs-block{width:auto!important;margin:0!important;min-height:64px;padding:10px 6px!important;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:none;font:600 12px Inter}
+.gjs-block:hover{border-color:var(--acc);color:var(--acc)}
+.gjs-block-label{font-weight:600;font-size:13px}
+.gjs-block-category .gjs-title{display:none}
+.gjs-blocks-c{gap:0}
+.gjs-pn-panels{display:none}
+.gjs-cv-canvas{width:100%;top:0;height:100%}
+.gjs-editor{background:#e9ebf2}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:100}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:800px){.ewrap{grid-template-columns:minmax(0,1fr)}.eside{display:none}}
+</style>
+
+<script>
+import grapesjs from 'grapesjs';
+import 'grapesjs/dist/css/grapes.min.css';
+import es from 'grapesjs/locale/es';
+import { plantilla, bloques, datos, CSS } from '../editor/bloques';
+
+const $ = (id: string) => document.getElementById(id)!;
+const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2400); };
+const q = new URLSearchParams(location.search);
+let plan = (q.get('plan') as 'basica' | 'recomendada' | 'boutique') || 'recomendada';
+const D = datos();
+const key = () => `wdw-editor-${plan}-${D.tipo}`;
+
+const editor = grapesjs.init({
+  container: '#gjs',
+  height: '100%',
+  fromElement: false,
+  i18n: { locale: 'es', detectLocale: false, messages: { es } },
+  storageManager: { type: 'local', autosave: true, stepsBeforeSave: 3, options: { local: { key: key() } } },
+  deviceManager: { devices: [{ id: 'Ordenador', name: 'Ordenador', width: '' }, { id: 'Móvil', name: 'Móvil', width: '390px', widthMedia: '600px' }] },
+  blockManager: { appendTo: '#blocks' },
+  styleManager: { appendTo: '#styles', sectors: [
+    { name: 'Texto', open: true, properties: ['font-size', 'font-weight', 'color', 'text-align'] },
+    { name: 'Fondo', open: false, properties: ['background-color', 'background-image'] },
+    { name: 'Espacios', open: false, properties: ['padding', 'margin'] },
+    { name: 'Bordes', open: false, properties: ['border-radius', 'border'] },
+  ] },
+  panels: { defaults: [] },
+  canvas: { styles: ['https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cormorant+Garamond:wght@600;700&display=swap'] },
+  assetManager: { upload: false, embedAsBase64: true },
+  plugins: [],
+});
+
+bloques(plan, D).forEach((b) => editor.Blocks.add(b.id, b));
+
+function cargar(p: typeof plan, limpio = false) {
+  plan = p;
+  editor.Storage.getStorageOptions('local').key = key();
+  const guardado = !limpio && localStorage.getItem(key());
+  editor.Blocks.getAll().reset();
+  bloques(plan, D).forEach((b) => editor.Blocks.add(b.id, b));
+  if (guardado) { editor.loadProjectData(JSON.parse(guardado)); }
+  else { editor.setComponents(plantilla(plan, D)); editor.setStyle(CSS); }
+  document.querySelectorAll('#plan button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.p === plan)));
+  const u = new URL(location.href); u.searchParams.set('plan', plan); history.replaceState(null, '', u);
+}
+editor.on('load', () => cargar(plan));
+
+$('plan').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) cargar(b.dataset.p as typeof plan); });
+$('dev').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (!b) return; editor.setDevice(b.dataset.d!); document.querySelectorAll('#dev button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+$('undo').onclick = () => editor.UndoManager.undo();
+$('redo').onclick = () => editor.UndoManager.redo();
+$('save').onclick = async () => { await editor.store(); toast('Guardado en este navegador'); };
+$('reset').onclick = () => { localStorage.removeItem(key()); cargar(plan, true); toast('Plantilla original recuperada'); };
+$('dl').onclick = () => {
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi web</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet"><style>${editor.getCss()}</style></head><body>${editor.getHtml()}</body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = `${D.nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${plan}.html`; a.click();
+};
+$('helpX').onclick = () => $('help').remove();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeBody from '../components/HomeBody.astro';
+import { planes, comparativa } from '../config/marca';
+import '../styles/home.css';
+const datos = { planes, comparativa };
+---
+<Base>
+  <HomeBody />
+  <script is:inline define:vars={{ datos }}>window.WDW = datos;</script>
+  <script is:inline src="/plantillas/negocios-extra.js"></script>
+  <script is:inline src="/js/home.js"></script>
+</Base>

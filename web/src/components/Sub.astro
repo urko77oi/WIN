@@ -1,0 +1,25 @@
+---
+// Cabecera y pie sencillos para las páginas interiores (planes, legales).
+import { marca } from '../config/marca';
+---
+<nav class="nav solid">
+<div class="wrap">
+<a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#7cc4ff" stroke-opacity=".35"/><path d="M20 4L34 28H6z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><path d="M20 36L6 12h28z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><circle cx="20" cy="20" r="5" fill="#ff4d2e"/></svg><span>{marca.nombre}</span></a>
+<ul>
+<li><a href="/planes/basica">Básica</a></li>
+<li><a href="/planes/recomendada">Recomendada</a></li>
+<li><a href="/planes/boutique">Boutique</a></li>
+<li><a href="/en-persona">En persona</a></li>
+</ul>
+<span data-lang-host></span>
+<a class="btn btn-main" href="/crear">Crear mi web</a>
+</div>
+</nav>
+<slot />
+<script is:inline src="/js/volver.js"></script>
+<footer class="band sub-foot"><div class="wrap"><span>© {new Date().getFullYear()} {marca.nombre}</span><span><a href={"mailto:"+marca.correo}>{marca.correo}</a> · {marca.telefono}</span><span><a href="/legal/aviso-legal">Aviso legal</a> · <a href="/legal/privacidad">Privacidad</a> · <a href="/legal/cookies">Cookies</a> · <a href="/legal/condiciones">Condiciones</a></span></div></footer>
+<style is:global>
+.sub-foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:32px}
+.sub-foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.sub-foot a{color:inherit}
+</style>

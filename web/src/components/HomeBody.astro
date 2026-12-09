@@ -1,0 +1,254 @@
+---
+import { marca } from '../config/marca';
+---
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="no" viewBox="0 0 20 20"><path d="M6 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#7cc4ff" stroke-opacity=".35"/><path d="M20 4L34 28H6z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><path d="M20 36L6 12h28z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><circle cx="20" cy="4" r="3" fill="#fff"/><circle cx="34" cy="28" r="3" fill="#fff"/><circle cx="6" cy="28" r="3" fill="#fff"/><circle cx="6" cy="12" r="2.4" fill="#7cc4ff"/><circle cx="34" cy="12" r="2.4" fill="#7cc4ff"/><circle cx="20" cy="36" r="2.4" fill="#7cc4ff"/><circle cx="20" cy="20" r="5" fill="#ff4d2e"/></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+<div class="wrap">
+<a class="logo" href="#top" aria-label={marca.nombre+", inicio"}><svg><use href="#mark"/></svg><span>{marca.nombre}</span></a>
+<ul>
+<li><a href="#como">Cómo funciona</a></li>
+<li><a href="#prueba">Pruébalo</a></li>
+<li><a href="#plantillas">Plantillas</a></li>
+<li><a href="#planes">Planes</a></li>
+<li><a href="#boutique">Boutique</a></li>
+<li><a href="/en-persona">En persona</a></li>
+</ul>
+<a class="btn btn-main" href="/crear">Crear mi web</a>
+</div>
+</nav>
+
+<header class="band hero" id="top">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<h1>Tu web, lista hoy. Sin saber nada de informática.</h1>
+<p class="lead">Contestas unas preguntas sencillas, como si hablaras con alguien, y nosotros montamos tu página: bonita, rápida y preparada para el móvil. Con tienda online si la necesitas.</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="/crear">Empezar gratis
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn btn-ghost" href="#planes">Ver planes y precios</a>
+</div>
+<div class="facts">
+<span><svg><use href="#ok"/></svg>Sin tarjeta para probar</span>
+<span><svg><use href="#ok"/></svg>Lista para móvil</span>
+<span><svg><use href="#ok"/></svg>Ayuda en español</span>
+</div>
+</div>
+<div class="stage" aria-label={"Ejemplos de webs creadas con "+marca.nombre+" girando alrededor de una red de estrellas"}>
+<canvas id="globe" aria-hidden="true"></canvas>
+<div class="orbit" data-t="0"></div>
+<div class="orbit" data-t="1"></div>
+<div class="orbit" data-t="2"></div>
+<span class="tag" style="top:3%;right:16%">Publicada en <b>8 min</b></span>
+<span class="tag" style="top:50%;left:0">Tienda online incluida</span>
+</div>
+</div>
+</header>
+
+<section class="band" id="como">
+<div class="wrap">
+<div class="sec-head">
+<h2>Tres pasos. Ni una palabra técnica.</h2>
+<p class="lead">Si sabes mandar un WhatsApp, sabes hacer tu web. Te guiamos con preguntas cortas y tú solo eliges lo que te gusta.</p>
+</div>
+<div class="steps">
+<article class="step">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<rect x="20" y="18" width="150" height="40" rx="20" fill="#16203a"/><text x="40" y="43" fill="#a3afcc" font-size="14" font-family="Inter">¿Cómo se llama tu negocio?</text>
+<rect x="70" y="72" width="150" height="40" rx="20" fill="#ff4d2e"/><text x="92" y="97" fill="#fff" font-size="14" font-weight="600" font-family="Inter">Panadería Lucía</text>
+<circle cx="40" cy="128" r="4" fill="#7cc4ff"/><circle cx="54" cy="128" r="4" fill="#7cc4ff" opacity=".6"/><circle cx="68" cy="128" r="4" fill="#7cc4ff" opacity=".3"/>
+</svg>
+<span class="n">Paso 1</span>
+<h3>Cuéntanos de tu negocio</h3>
+<p>Nombre, a qué te dedicas y cómo te encuentran tus clientes. Como una charla, sin formularios eternos.</p>
+</article>
+<article class="step">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<rect x="16" y="20" width="64" height="96" rx="10" fill="#16203a"/><rect x="26" y="30" width="44" height="28" rx="5" fill="#2f9e7a"/><rect x="26" y="66" width="34" height="6" rx="3" fill="#3a4766"/><rect x="26" y="78" width="24" height="6" rx="3" fill="#3a4766"/>
+<rect x="88" y="10" width="64" height="112" rx="10" fill="#1d2a4c" stroke="#ff4d2e" stroke-width="3"/><rect x="98" y="20" width="44" height="34" rx="5" fill="#ff4d2e"/><rect x="98" y="62" width="34" height="6" rx="3" fill="#56648a"/><rect x="98" y="74" width="24" height="6" rx="3" fill="#56648a"/>
+<rect x="160" y="20" width="64" height="96" rx="10" fill="#16203a"/><rect x="170" y="30" width="44" height="28" rx="5" fill="#7c5cff" opacity=".8"/><rect x="170" y="66" width="34" height="6" rx="3" fill="#3a4766"/><rect x="170" y="78" width="24" height="6" rx="3" fill="#3a4766"/>
+<circle cx="120" cy="136" r="9" fill="#ff4d2e"/><path d="M116 136l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+<span class="n">Paso 2</span>
+<h3>Elige el estilo</h3>
+<p>Te enseñamos diseños ya hechos con tu nombre puesto. Tocas el que más te gusta y cambias colores con un dedo.</p>
+</article>
+<article class="step">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<circle cx="120" cy="75" r="56" fill="none" stroke="#7cc4ff" stroke-opacity=".25" stroke-dasharray="3 6"/>
+<path d="M120 26c18 12 24 36 18 60h-36c-6-24 0-48 18-60z" fill="#eef2ff"/><circle cx="120" cy="56" r="8" fill="#7cc4ff"/>
+<path d="M102 76l-14 18 16-2zM138 76l14 18-16-2z" fill="#ff4d2e"/>
+<path d="M108 92h24l-6 26-6-10-6 10z" fill="#ff7a4d"/>
+<circle cx="42" cy="34" r="2" fill="#fff"/><circle cx="196" cy="44" r="2.5" fill="#fff"/><circle cx="204" cy="118" r="1.8" fill="#fff"/><circle cx="34" cy="112" r="2.2" fill="#fff"/>
+</svg>
+<span class="n">Paso 3</span>
+<h3>Publica con un botón</h3>
+<p>Tu web sale a internet con su dirección propia, lista para compartir. Si algo cambia, lo editas desde el móvil.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band" id="prueba" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+<div class="wrap">
+<div class="sec-head">
+<h2>Así quedaría tu web. Pruébalo.</h2>
+<p class="lead">Escribe el nombre de tu negocio, elige oficio, color y plan, y mira el esbozo de tu web real. Puedes moverte por ella, verla en móvil y abrirla en grande.</p>
+</div>
+<div class="builder">
+<form class="ctrl" id="ctrl" onsubmit="return false">
+<div class="q">
+<label for="fName">¿Cómo se llama tu negocio?</label>
+<input type="text" id="fName" value="Panadería Lucía" maxlength="40" autocomplete="off">
+</div>
+<div class="q">
+<span>¿A qué te dedicas?</span>
+<select class="sel" id="fKind" aria-label="Tipo de negocio"></select>
+<small class="hint24">24 tipos de negocio. <a href="/crear">Ver todos con su ejemplo</a></small>
+</div>
+<div class="q">
+<span>Elige un color <small>(lo puedes cambiar cuando quieras)</small></span>
+<div class="chips" id="fColor" role="group" aria-label="Color principal"></div>
+</div>
+<div class="q">
+<span>¿Qué plan te encaja?</span>
+<div class="chips" id="fPlan" role="group" aria-label="Plan"></div>
+</div>
+<div class="q inc"><span>Tu web incluye</span><ul id="pvInc"></ul></div>
+</form>
+<div class="preview">
+<div class="pv-top"><div class="seg" id="dev" role="group" aria-label="Ver en"><button type="button" data-d="pc" aria-pressed="true">Ordenador</button><button type="button" data-d="movil" aria-pressed="false">Móvil</button></div><a class="btn btn-ghost" id="pvOpen" href="plantillas/recomendada.html">Abrir en grande</a></div>
+<div class="frame live" id="pvBox"><div class="bar"><i></i><i></i><i></i><em id="pvUrl">panaderialucia.es</em></div><div class="vp" id="vp"><iframe id="pvIf" title="Esbozo de tu web" src="plantillas/recomendada.html?tipo=pan&amp;color=teja"></iframe></div></div>
+<div class="pv-foot"><span id="pvNote"></span><a class="btn btn-main" href="#planes">Quiero esta web</a></div>
+</div>
+</div>
+<div class="cmp-head" id="comparar">
+<h3>El mismo negocio, con cada plan</h3>
+<p>Así se vería <b id="cmpName">Panadería Lucía</b> con la web Básica, la Recomendada y la Boutique. Muévete dentro de cada una para compararlas.</p>
+</div>
+<div class="cmp3" id="cmp3"></div>
+</div>
+</section>
+
+<section class="band gal" id="plantillas">
+<div class="wrap">
+<div class="sec-head">
+<h2>Diseños listos para tu negocio</h2>
+<p class="lead">Cada plantilla está pensada para un oficio de verdad. Elige una, pon tus fotos y tus textos, y listo. Los negocios que ves son ejemplos.</p>
+</div>
+<div class="feat" id="feat">
+<div class="feat-pic"><div class="frame" id="featPv"></div></div>
+<div class="feat-info">
+<span class="plan" id="featPlan"></span>
+<h3 id="featName" style="font-size:clamp(26px,2.6vw,34px)"></h3>
+<p id="featDesc" style="color:var(--mute)"></p>
+<ul id="featList"></ul>
+<a class="btn btn-main" id="featGo" href="#prueba">Ver esta web en grande</a>
+</div>
+</div>
+<div class="thumbs" id="thumbs" role="tablist" aria-label="Plantillas"></div>
+</div>
+</section>
+
+<section class="band" id="planes">
+<div class="wrap">
+<div class="sec-head">
+<h2>Un plan para cada momento de tu negocio</h2>
+<p class="lead">Empieza con lo básico y sube de plan cuando crezcas. Tu web y tus datos se quedan contigo.</p>
+</div>
+<div class="plans" id="plans"></div>
+<p class="note">Sin IVA. Todo incluido en la cuota: diseño, dominio, alojamiento y cambios. Alta de 99 €, o 0 € de alta con permanencia de 12 meses. Puedes subir de plan cuando quieras.</p>
+<div class="scroll">
+<table id="cmp">
+<thead><tr><th>Qué incluye</th><th>Básica</th><th>Recomendada</th><th>Boutique</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band prem-band" id="boutique">
+<div class="wrap prem-grid">
+<div>
+<span class="kicker">Plan Boutique</span>
+<h2>Una persona que cuida tu web, y una web que cambia con el calendario.</h2>
+<p class="lead" style="margin-top:20px">La Recomendada ya se ve como la de una gran marca. La Boutique añade lo que no hace ninguna plantilla: alguien que te conoce, te lleva Google y te enseña tus números cada semana.</p>
+<div class="feats">
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 35c1-8 6-12 13-12s12 4 13 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="9" r="4" fill="#7cc4ff"/></svg><h3>Atención personalizada</h3><p>Tienes una persona de contacto con nombre y teléfono. Le escribes por WhatsApp y hace los cambios por ti.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 16h28M13 5v7M27 5v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 21l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#7cc4ff"/></svg><h3>Decoración por fechas</h3><p>Tu web se viste sola para Navidad, Sant Jordi, San Valentín, las rebajas o las fiestas del pueblo, con su oferta.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M25 25l9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 19l4-4 3 3 4-5" fill="none" stroke="#7cc4ff" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Te encuentran en Google</h3><p>Ficha de Google cuidada, textos con las palabras que busca tu cliente y revisión cada mes de dónde sales.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="9" y="20" width="5" height="11" rx="1.5" fill="currentColor"/><rect x="18" y="13" width="5" height="18" rx="1.5" fill="currentColor"/><rect x="27" y="7" width="5" height="24" rx="1.5" fill="#7cc4ff"/></svg><h3>Estadísticas de Google</h3><p>Cada semana, en palabras sencillas: cuánta gente te ha visto, cuántos te han llamado y qué ha funcionado.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 14h30" stroke="currentColor" stroke-width="3"/><rect x="10" y="18" width="8" height="8" rx="1.5" fill="#7cc4ff"/><path d="M22 19h8M22 24h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Panel de control</h3><p>Cambia fotos, precios y textos desde el móvil, mira tus visitas y compárate con la competencia de la zona.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 20l4 4 8-8" fill="none" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Mantenimiento y seguridad</h3><p>Copias diarias, actualizaciones y vigilancia. Tú no tocas nada técnico, nunca.</p></div>
+</div>
+<div class="hero-cta" style="margin-top:34px"><a class="btn btn-main" href="/panel">Ver el panel de control</a><a class="btn btn-ghost" href="/planes/boutique">Todo sobre la Boutique</a></div>
+</div>
+<div class="seasons">
+<div class="frame"><div class="bar"><i></i><i></i><i></i><em>tunegocio.es</em></div><div class="vp season-vp"><iframe id="seasonIf" title="La plantilla Boutique decorada por fechas" loading="lazy" data-src="plantillas/boutique.html?tipo=pelu&amp;color=lila&amp;nombre=Estudio%20Corte&amp;temporada=navidad"></iframe></div></div>
+<div class="chips season-chips" id="seasonChips" role="group" aria-label="Fecha señalada">
+<button type="button" data-t="navidad" aria-pressed="true">🎄 Navidad</button>
+<button type="button" data-t="reyes" aria-pressed="false">👑 Reyes</button>
+<button type="button" data-t="rebajas" aria-pressed="false">🏷️ Rebajas</button>
+<button type="button" data-t="sanvalentin" aria-pressed="false">💘 San Valentín</button>
+<button type="button" data-t="santjordi" aria-pressed="false">🌹 Sant Jordi</button>
+<button type="button" data-t="madre" aria-pressed="false">💐 Día de la Madre</button>
+<button type="button" data-t="verano" aria-pressed="false">☀️ Verano</button>
+<button type="button" data-t="halloween" aria-pressed="false">🎃 Halloween</button>
+<button type="button" data-t="blackfriday" aria-pressed="false">⚡ Black Friday</button>
+</div>
+<p class="note" style="text-align:left;margin-top:10px">Toca una fecha para ver cómo cambia la misma web. En la de verdad cambia sola el día que toca.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="preguntas">
+<div class="wrap faq">
+<div>
+<h2>Preguntas que nos hacen siempre</h2>
+<p class="lead" style="margin-top:20px">¿Te queda alguna duda? Escríbenos y te responde una persona, no un robot.</p>
+</div>
+<div>
+<details open><summary>¿De verdad no necesito saber nada de informática?</summary><p>De verdad. Todo funciona con preguntas y botones grandes. Si te atascas, nos escribes y te ayudamos paso a paso, en español y con paciencia.</p></details>
+<details><summary>¿Cuánto tardo en tener mi web?</summary><p>La mayoría de personas la publica en una tarde. Si tienes tus fotos y textos a mano, puede estar lista en menos de una hora.</p></details>
+<details><summary>¿Puedo vender por internet?</summary><p>Sí, con los planes Recomendada y Boutique. Subes tus productos con foto y precio, y cobras con tarjeta. Te avisamos de cada pedido.</p></details>
+<details><summary>¿Y si quiero cambiar de plan?</summary><p>Cambias cuando quieras desde tu panel, sin perder nada. Al subir de plan se activan las nuevas funciones al momento.</p></details>
+<details><summary>¿La dirección de mi web es mía?</summary><p>Sí. Te ayudamos a elegir y registrar tu dominio (tunegocio.es) y queda a tu nombre.</p></details>
+<details><summary>¿Qué tiene de especial la Boutique?</summary><p>Una persona de contacto que conoce tu negocio, decoración por fechas (Navidad, Sant Jordi, rebajas…), posicionamiento en Google, estadísticas cada semana y un panel de control para cambiar tus fotos y textos. Además del mantenimiento y las copias diarias.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>Con una cuota al mes que lo incluye todo: diseño, dominio, alojamiento, seguridad y cambios. Eliges cómo empezar: pagas un alta de 99 € y puedes dar de baja cuando quieras, o no pagas alta y te quedas al menos 12 meses. Básica 39 €, Recomendada 79 € y Boutique 149 € al mes, más IVA.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band final">
+<div class="wrap">
+<h2>Tu negocio merece estar en internet. Hoy.</h2>
+<p class="lead">Mira cómo quedaría tu web gratis y decide después. Sin compromiso.</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="#prueba">Ver mi web gratis</a>
+<a class="btn btn-ghost" href={"mailto:"+marca.correo}>Hablar con una persona</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="logo" href="#top"><svg><use href="#mark"/></svg>{marca.nombre}</a>
+<p style="margin-top:14px;max-width:24em">Webs profesionales para negocios de verdad, hechas con preguntas sencillas.</p>
+</div>
+<div><h4>Producto</h4><ul><li><a href="/planes/basica">Plan Básica</a></li><li><a href="/planes/recomendada">Plan Recomendada</a></li><li><a href="/planes/boutique">Plan Boutique</a></li><li><a href="/panel">Panel de control</a></li><li><a href="/editor">Editor visual</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#plantillas">Plantillas</a></li><li><a href="#planes">Planes</a></li></ul></div>
+<div><h4>Ayuda</h4><ul><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href={"mailto:"+marca.correo}>{marca.correo}</a></li><li>{marca.telefono}</li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="/legal/aviso-legal">Aviso legal</a></li><li><a href="/legal/privacidad">Privacidad</a></li><li><a href="/legal/cookies">Cookies</a></li><li><a href="/legal/condiciones">Condiciones</a></li></ul></div>
+</div>
+<div class="legal"><span>© {new Date().getFullYear()} {marca.nombre}</span><span>Correo y teléfono de ejemplo, pendientes del definitivo.</span></div>
+</div>
+</footer>
+

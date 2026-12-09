@@ -1,0 +1,56 @@
+---
+import { marca, planes } from '../config/marca';
+interface Props { title?: string; description?: string; noindex?: boolean; fonts?: string; }
+const { title, description = 'Webs para negocios hechas con preguntas sencillas: Básica, Recomendada con tienda online y Boutique con atención personal, SEO, estadísticas y panel de control.', noindex = false,
+  fonts = '/fonts/fonts.css' } = Astro.props;
+const fullTitle = title ? `${title} · ${marca.nombre}` : `${marca.nombre}: tu web profesional sin saber informática`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: marca.nombre,
+  url: Astro.site?.toString(),
+  email: marca.correo,
+  telephone: marca.telefono,
+  areaServed: marca.zona,
+  description,
+  makesOffer: planes.map(p => ({ '@type': 'Offer', name: `Web ${p.nombre}`, description: p.quien, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.precio.replace(/[^0-9]/g, ''), priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: false } })),
+};
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={marca.nombre}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content={new URL('/og.jpg', Astro.site).toString()}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content={new URL('/og.jpg', Astro.site).toString()}>
+<meta name="theme-color" content="#04060d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href={fonts} rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<slot name="head" />
+</head>
+<body>
+<slot />
+<div class="ck" id="ck" hidden role="region" aria-label="Cookies"><p>Esta web no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador lo que tú eliges (como tu web de prueba). <a href="/legal/cookies">Más información</a></p><button type="button" id="ckOk">Entendido</button></div>
+<script is:inline>{const k=document.getElementById('ck');let v;try{v=localStorage.getItem('wdw-ck')}catch(e){}
+if(!v&&k&&window.top===window){k.hidden=false;document.getElementById('ckOk').onclick=()=>{k.hidden=true;try{localStorage.setItem('wdw-ck','1')}catch(e){}}}}</script>
+<style is:global>.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:560px;margin:0 auto;display:flex;gap:14px;align-items:center;background:#0d1426;color:#eef2ff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px 12px 18px;box-shadow:0 20px 50px -20px #000;font:400 14px/1.45 Inter,system-ui,sans-serif}.ck[hidden]{display:none}body:has(.cw) .ck{top:76px;bottom:auto}@media(max-width:700px){.has-volver body:not(:has(.cw)) .ck{bottom:80px}}.ck p{margin:0}.ck a{color:#7cc4ff}.ck button{flex:none;font:700 14px Inter,sans-serif;background:#ff4d2e;color:#fff;border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}</style>
+</body>
+</html>
