@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sub from '../../components/Sub.astro';
+import { planes, comparativa, type Plan } from '../../config/marca';
+import '../../styles/home.css';
+
+export function getStaticPaths() {
+  return planes.map((p) => ({ params: { plan: p.id }, props: { plan: p } }));
+}
+const { plan } = Astro.props as { plan: Plan };
+const idx = planes.findIndex((p) => p.id === plan.id);
+const ejemplo: Record<string, string> = {
+  basica: 'tipo=pan&color=teja&nombre=Horno%20de%20Luc%C3%ADa',
+  recomendada: 'tipo=ropa&color=lila&nombre=Moda%20Aurora',
+  boutique: 'tipo=pelu&color=negro&nombre=Estudio%20Corte',
+};
+const textos: Record<string, { h: string; p: string; extra: [string, string][] }> = {
+  basica: {
+    h: 'Tu carta de presentación en internet.',
+    p: 'Una web de una página, rápida y bonita, con todo lo que un cliente busca: qué haces, cuándo abres, dónde estás y cómo llamarte.',
+    extra: [['Lista en días', 'Nos das tus fotos y textos (o te ayudamos a hacerlos) y la publicamos.'], ['Con movimiento', 'Portada que se acerca, titulares que aparecen y carrusel de fotos.'], ['Para el móvil', 'La mayoría de tus clientes te mirará desde el teléfono: está pensada para eso.']],
+  },
+  recomendada: {
+    h: 'Una tienda online que parece de gran marca.',
+    p: 'Todo lo de la Básica, una tienda con cesta y pago con tarjeta, y un diseño de primer nivel: escaparate 3D, cifras que cuentan solas, tarjetas con relieve y ofertas con cuenta atrás.',
+    extra: [['Escaparate 3D', 'Tus productos giran en un carrusel con reflejo. Se toca, se desliza y engancha.'], ['Vende sola', 'Cesta, pago con tarjeta y Bizum, aviso de envío gratis y oferta del día.'], ['Mismo nivel visual que la Boutique', 'Lo que cambia en la Boutique no es el aspecto: es el cuidado continuo.']],
+  },
+  boutique: {
+    h: 'Una persona que cuida tu web. Y una web que cambia con el calendario.',
+    p: 'Todo lo de la Recomendada, más atención personalizada, decoración automática por fechas, posicionamiento en Google, estadísticas cada semana y un panel de control.',
+    extra: [['Atención personalizada', 'Siempre la misma persona, con nombre y WhatsApp. Le pides un cambio y lo hace en el día.'], ['Decoración por fechas', 'Navidad, Reyes, rebajas, San Valentín, Sant Jordi, Día de la Madre, verano, Halloween y Black Friday. Con su oferta.'], ['SEO y estadísticas de Google', 'Cada mes mejoramos dónde sales. Cada semana te contamos visitas, llamadas y reservas.'], ['Panel de control', 'Cambia fotos, precios y horario; mira tus números y compárate con la zona.'], ['Reservas y tarjeta regalo', 'Tus clientes piden hora y regalan tus servicios desde la web.'], ['Mantenimiento y seguridad', 'Copias diarias, actualizaciones y vigilancia. Tú no tocas nada técnico.']],
+  },
+};
+const t = textos[plan.id];
+const src = `/plantillas/${plan.id}.html?${ejemplo[plan.id]}`;
+---
+<Base title={`Plan ${plan.nombre}`} description={`${plan.nombre}: ${plan.quien}`}>
+<Sub>
+<header class="band plan-hero">
+<div class="wrap ph-grid">
+<div>
+<span class="kicker">Plan {plan.nombre}</span>
+<h1>{t.h}</h1>
+<p class="lead" style="margin-top:20px">{t.p}</p>
+<div class="ph-price"><b>{plan.precio}</b><span>{plan.unidad}</span></div>
+<div class="hero-cta"><a class="btn btn-main" href={`/#prueba`}>Ver mi web con este plan</a><a class="btn btn-ghost" href={src} target="_blank" rel="noopener">Abrir la plantilla en grande</a></div>
+<p class="note" style="text-align:left">Precio orientativo pendiente de confirmar.</p>
+</div>
+<div class="frame ph-frame"><div class="bar"><i></i><i></i><i></i><em>tunegocio.es</em></div><div class="vp" id="phVp"><iframe id="phIf" title={`Plantilla de ejemplo del plan ${plan.nombre}`} src={src}></iframe></div></div>
+</div>
+</header>
+
+<section class="band"><div class="wrap">
+<div class="feats ph-feats">{t.extra.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
+{plan.id === 'boutique' && <div class="hero-cta" style="margin-top:36px"><a class="btn btn-main" href="/panel">Ver el panel de control</a><a class="btn btn-ghost" href="/#boutique">Ver la decoración por fechas</a></div>}
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:24px">Qué incluye</h2>
+<ul class="ph-list">{plan.incluye.map((x) => <li class={x.startsWith('+') ? 'plus' : ''}>{x.replace(/^\+ /, '')}</li>)}</ul>
+<div class="scroll" style="margin-top:40px"><table id="cmp">
+<thead><tr><th>Comparado con los otros planes</th>{planes.map((p) => <th class={p.id === plan.id ? 'cur' : ''}>{p.nombre}</th>)}</tr></thead>
+<tbody>{comparativa.map((r) => <tr><td>{r[0]}</td>{r.slice(1).map((v, i) => <td class={(i === idx ? 'cur ' : '') + (v === 1 ? 'y' : v === 0 ? 'no' : '')}>{v === 1 ? '✓' : v === 0 ? '—' : v}</td>)}</tr>)}</tbody>
+</table></div>
+<div class="ph-nav">{planes.filter((p) => p.id !== plan.id).map((p) => <a class="btn btn-ghost" href={`/planes/${p.id}`}>Ver plan {p.nombre}</a>)}</div>
+</div></section>
+</Sub>
+<style is:global>
+.plan-hero{padding-top:140px}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.plan-hero h1{font-size:clamp(36px,4.6vw,64px)}
+.ph-price{display:flex;align-items:baseline;gap:12px;margin:28px 0 24px}
+.ph-price b{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(40px,5vw,60px);font-stretch:125%;line-height:1}
+.ph-price span{color:var(--mute)}
+.ph-frame .vp{height:520px}
+.ph-frame iframe{width:1280px;height:1500px}
+.ph-feats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.ph-list li{padding-left:30px;position:relative}
+.ph-list li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.ph-list li.plus{color:var(--mute)}
+#cmp .cur{background:rgba(124,196,255,.08);color:var(--ink);font-weight:700}
+#cmp td.y{color:var(--ok)}
+.ph-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+@media(max-width:900px){.ph-grid,.ph-feats,.ph-list{grid-template-columns:minmax(0,1fr)}.ph-frame .vp{height:420px}}
+</style>
+<script is:inline>
+(function(){const vp=document.getElementById('phVp'),f=document.getElementById('phIf');function fit(){const W=vp.clientWidth,s=W/1280;f.style.transform='scale('+s+')';vp.style.height=Math.min(1500*s,innerWidth<900?420:520)+'px'}new ResizeObserver(fit).observe(vp)})();
+</script>
+</Base>

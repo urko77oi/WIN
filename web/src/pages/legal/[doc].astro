@@ -1,0 +1,24 @@
+---
+// Páginas legales. PENDIENTE: completar con los datos fiscales de la empresa (razón social, NIF,
+// dirección) y revisar con un asesor. Hay borradores de RGPD en output/autonomotools/productos/pack_premium.
+import Base from '../../layouts/Base.astro';
+import Sub from '../../components/Sub.astro';
+import { marca } from '../../config/marca';
+import '../../styles/home.css';
+export function getStaticPaths() {
+  return [
+    { params: { doc: 'aviso-legal' }, props: { t: 'Aviso legal' } },
+    { params: { doc: 'privacidad' }, props: { t: 'Política de privacidad' } },
+    { params: { doc: 'cookies' }, props: { t: 'Política de cookies' } },
+  ];
+}
+const { t } = Astro.props;
+---
+<Base title={t} noindex>
+<Sub>
+<section class="band" style="padding-top:140px"><div class="wrap" style="max-width:760px">
+<h1 style="font-size:clamp(32px,4vw,48px)">{t}</h1>
+<p class="lead" style="margin-top:20px">Texto pendiente de redactar con los datos fiscales de {marca.nombre}. Mientras tanto, para cualquier consulta escríbenos a <a href={"mailto:"+marca.correo} style="color:var(--ice)">{marca.correo}</a>.</p>
+</div></section>
+</Sub>
+</Base>

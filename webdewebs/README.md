@@ -1,3 +1,5 @@
+> **Sustituido por `web/`** (Astro). Este prototipo de un solo archivo se mantiene como referencia.
+
 # Web de Webs: página principal
 
 Diseño de la web pública de Web de Webs (carta de presentación). Un solo archivo, `index.html`, sin dependencias salvo Google Fonts (Archivo e Inter).
