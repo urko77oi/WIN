@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla Básica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plantilla Básica de Web de Webs: carta de presentación.
+   Una sola página, clara y ordenada: quién eres, qué ofreces, cuándo y dónde, y cómo contactar. */
+:root{--c:#e4572e;--c2:#ffe3d8;--c3:#7a2410;--ink:#17171c;--mute:#5d5f6b;--line:#e7e7ec;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.sec{padding:clamp(56px,8vw,96px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--c);cursor:pointer}
+.btn.f{background:var(--c);color:#fff}
+.btn.o{color:var(--c);background:#fff}
+.btn:hover{filter:brightness(1.06)}
+.btn svg{width:18px;height:18px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:24px;min-height:68px}
+.brand{font:800 22px Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header nav{display:flex;gap:22px}
+header nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+header nav a:hover{color:var(--c)}
+header .btn{min-height:42px;padding:0 16px;font-size:15px}
+.hero{background:var(--c2)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:clamp(48px,7vw,88px)}
+.since{display:inline-block;font-weight:600;font-size:14px;color:var(--c3);background:#fff;border-radius:99px;padding:5px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(42px,6vw,72px);margin-bottom:18px}
+.hero .tag{font-size:clamp(19px,1.8vw,22px);font-weight:600;color:var(--c3);margin-bottom:12px}
+.hero .sub{color:var(--mute);margin-bottom:28px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pic{border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px var(--c3)}
+.pic svg{display:block;width:100%;height:100%}
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:8px;align-content:start}
+.card i{width:44px;height:44px;border-radius:12px;background:var(--c2);display:grid;place-items:center;color:var(--c);font:800 18px Outfit,sans-serif;font-style:normal}
+.card p{color:var(--mute);font-size:15px}
+.card b{color:var(--c);font-size:15px;white-space:nowrap}
+.about{background:#fafafb}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.about .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5}
+.why{display:grid;gap:18px}
+.why div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px}
+.why svg{width:28px;height:28px;color:var(--c);grid-row:span 2}
+.why p{color:var(--mute);font-size:15px}
+.where .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:600}
+.map{border-radius:20px;overflow:hidden;position:relative;min-height:300px;background:#eef0f3}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .addr{position:absolute;left:16px;bottom:16px;right:16px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.25);font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.map .addr a{color:var(--c);text-decoration:none;white-space:nowrap}
+.contact{background:var(--c3);color:#fff}
+.contact .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.contact p{opacity:.85}
+.lines{display:grid;gap:12px;margin-top:28px;font-size:18px;font-weight:600}
+.lines a{text-decoration:none;display:flex;gap:12px;align-items:center}
+.lines svg{width:22px;height:22px;flex:none}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:28px;display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:16px Inter,sans-serif;border:1.5px solid #cfd2da;border-radius:10px;padding:12px 14px;width:100%;color:var(--ink)}
+input:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;background:var(--c2);color:var(--c3);border-radius:10px;padding:12px 14px;font-weight:600}
+.ok.on{display:block}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35);z-index:6}
+.wa svg{width:30px;height:30px}
+@media(max-width:900px){
+header nav{display:none}
+.hero .w,.about .w,.where .w,.contact .w{grid-template-columns:minmax(0,1fr)}
+.serv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+.serv{grid-template-columns:minmax(0,1fr)}
+.cta .btn{flex:1 1 100%}
+header .btn span{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" fill="currentColor"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="chk" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="currentColor" opacity=".14"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div id="app"></div>
+<script src="datos.js"></script>
+<script>
+{
+const {esc,SCENES,KINDS,slug,boot,fit}=WDW;
+const app=document.getElementById('app');
+function render(o){
+  const k=KINDS[o.tipo],n=esc(o.nombre),tel=k.tel.replace(/\s/g,''),mail='hola@'+slug(o.nombre)+'.es';
+  document.title=o.nombre;
+  app.innerHTML=`
+<header><div class="w"><a class="brand" href="#inicio">${n}</a>
+<nav><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#horario">Horario</a><a href="#contacto">Contacto</a></nav>
+<a class="btn f" href="tel:${tel}"><svg><use href="#tel"/></svg><span>Llamar</span></a></div></header>
+<section class="hero" id="inicio"><div class="w">
+<div><span class="since">${esc(k.since)}</span><h1>${n}</h1><p class="tag">${esc(k.tag)}</p><p class="sub">${esc(k.sub)}</p>
+<div class="cta"><a class="btn f" href="#contacto">${esc(k.cta)}</a><a class="btn o" href="https://wa.me/${tel.replace('+','')}"><svg><use href="#wa"/></svg>WhatsApp</a></div></div>
+<div class="pic"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de ${esc(k.label.toLowerCase())}">${SCENES[o.tipo]}</svg></div>
+</div></section>
+<section class="sec" id="servicios"><div class="w">
+<h2>Qué hacemos</h2><p style="color:var(--mute);max-width:36em">Todo lo que puedes encontrar en ${n}.</p>
+<div class="serv">${k.services.map((s,i)=>`<div class="card"><i>${i+1}</i><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${s[2]?`<b>${esc(s[2])}</b>`:''}</div>`).join('')}</div>
+</div></section>
+<section class="sec about" id="nosotros"><div class="w">
+<div><h2>Quiénes somos</h2><p class="lead">${esc(k.about)}</p></div>
+<div class="why">${k.why.map(w=>`<div><svg><use href="#chk"/></svg><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('')}</div>
+</div></section>
+<section class="sec where" id="horario"><div class="w">
+<div><h2>Horario</h2><table>${k.hours.map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td></tr>`).join('')}</table></div>
+<div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="300" fill="#eef0f3"/><g stroke="#fff" stroke-width="16" fill="none"><path d="M-10 90h420M-10 210h420M120-10v320M290-10v320"/></g>
+<g stroke="#fff" stroke-width="7" fill="none"><path d="M-10 150h420M200-10v320M40 -10l120 320"/></g>
+<rect x="210" y="40" width="70" height="40" rx="6" fill="#d7efd9"/><rect x="20" y="230" width="90" height="50" rx="6" fill="#d7efd9"/>
+<path d="M240 160c0-22 36-22 36 0 0 16-18 30-18 30s-18-14-18-30z" fill="var(--c)"/><circle cx="258" cy="160" r="7" fill="#fff"/></svg>
+<div class="addr"><span>${esc(k.dir)}</span><a href="#contacto">Cómo llegar</a></div></div>
+</div></section>
+<section class="sec contact" id="contacto"><div class="w">
+<div><h2>Hablemos</h2><p>Escríbenos o llámanos. Respondemos el mismo día.</p>
+<div class="lines"><a href="tel:${tel}"><svg><use href="#tel"/></svg>${esc(k.tel)}</a><a href="https://wa.me/${tel.replace('+','')}"><svg><use href="#wa"/></svg>WhatsApp</a><a href="mailto:${mail}"><svg><use href="#mail"/></svg>${esc(mail)}</a></div></div>
+<form id="f"><label>Tu nombre<input id="cName" required autocomplete="name"></label>
+<label>Teléfono o correo<input id="cWay" required></label>
+<label>¿En qué podemos ayudarte?<textarea id="cMsg"></textarea></label>
+<button class="btn f" type="submit">Enviar mensaje</button><p class="ok" id="ok" role="status">Mensaje recibido. Te contestamos muy pronto.</p></form>
+</div></section>
+<footer><div class="w"><span>© 2026 ${n} · ${esc(k.dir)}</span><span>Web de ejemplo creada con Web de Webs</span></div></footer>
+<a class="wa" href="https://wa.me/${tel.replace('+','')}" aria-label="Escribir por WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>`;
+  fh();
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').classList.add('on');e.target.reset()});
+}
+const fh=()=>{const h=app.querySelector('.hero h1');if(h)fit(h,Math.min(72,Math.max(42,innerWidth*.06)),26)};
+boot(render);WDW.onFonts(fh);addEventListener('resize',fh);
+}
+</script>
+</body>
+</html>
