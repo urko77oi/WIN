@@ -136,6 +136,24 @@ p{margin:0}
 .vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
 .live.phone{border-radius:36px;border:10px solid #1b1f2b;max-width:max-content;margin:0 auto}
 .live.phone .bar{display:none}
+.cmp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin:clamp(56px,7vw,96px) 0 28px;padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.cmp-head h3{font-size:clamp(28px,3.2vw,40px)}
+.cmp-head p{color:var(--mute)}
+.cmp-head b{color:var(--ink)}
+.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.c3{margin:0;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s}
+.c3.on{border-color:var(--acc)}
+.c3 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.c3 header b{font:800 22px Archivo,sans-serif;font-stretch:112%}
+.c3 header span{color:var(--mute);white-space:nowrap}
+.c3 header span strong{color:var(--ink);font-size:18px}
+.c3 .frame{border-radius:12px}
+.c3 .bar em{font-size:9px}
+.c3 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--mute);font-size:14px}
+.c3 li{display:flex;gap:8px}
+.c3 li svg{width:18px;height:18px;flex:none;color:var(--ok);margin-top:2px}
+.c3 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.c3 .btn{min-height:44px;padding:0 16px;font-size:14px;flex:1 1 auto;justify-content:center}
 .pv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;color:var(--mute);font-size:15px}
 .pv-foot b{color:var(--ink)}
 
@@ -228,6 +246,9 @@ footer{border-top:1px solid var(--line);padding:48px max(5vw,16px) 36px;color:va
 .plans{max-width:600px;margin:0 auto;gap:36px}
 .builder,.feat,.prem-grid,.faq,.sec-head{grid-template-columns:minmax(0,1fr)}
 .preview{position:static;order:-1}
+.cmp-head{grid-template-columns:minmax(0,1fr)}
+.cmp3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.c3{scroll-snap-align:start}
 .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shield{max-width:420px;margin:0 auto}
@@ -376,6 +397,11 @@ body{font-size:16px}
 <div class="pv-foot"><span id="pvNote"></span><a class="btn btn-main" href="#planes">Quiero esta web</a></div>
 </div>
 </div>
+<div class="cmp-head" id="comparar">
+<h3>El mismo negocio, con cada plan</h3>
+<p>Así se vería <b id="cmpName">Panadería Lucía</b> con la web Básica, la Recomendada y la Premium. Muévete dentro de cada una para compararlas.</p>
+</div>
+<div class="cmp3" id="cmp3"></div>
 </div>
 </section>
 
@@ -558,9 +584,34 @@ const send=()=>{try{pvIf.contentWindow.postMessage({wdw:{nombre:st.name,tipo:st.
 pvIf.addEventListener('load',send);
 document.getElementById('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.d;document.querySelectorAll('#dev button').forEach(x=>x.setAttribute('aria-pressed',x===b));layout()});
 new ResizeObserver(layout).observe(pvBox.parentElement);
+/* the same business with each plan, side by side */
+const cmp3=document.getElementById('cmp3');
+const PERKS={basica:['Web de presentación','Contacto, mapa y WhatsApp','Lista para móvil'],recomendada:['Todo lo de Básica','Tienda online con cesta','Pago con tarjeta'],premium:['Todo lo de Recomendada','Diseño a medida y reservas','Google, seguridad y mantenimiento']};
+cmp3.innerHTML=PLANS.map(p=>`<figure class="c3" data-p="${p.id}"><header><b>${p.name}</b><span><strong>${p.price} €</strong> / mes</span></header>
+<div class="frame"><div class="bar"><i></i><i></i><i></i><em class="cu">tunegocio.es</em></div><div class="vp"><iframe title="Web de ejemplo con el plan ${p.name}" data-p="${p.id}"></iframe></div></div>
+<ul>${PERKS[p.id].map(x=>`<li>${OK}${x}</li>`).join('')}</ul>
+<div class="acts"><button class="btn ${p.id==='premium'?'btn-main':'btn-ghost'}" type="button" data-pick="${p.id}">Elegir ${p.name}</button><a class="btn btn-ghost" data-open="${p.id}" href="plantillas/${p.id}.html">Abrir en grande</a></div></figure>`).join('');
+const cIfs=[...cmp3.querySelectorAll('iframe')];
+let cmpLoaded=false;
+function cmpLayout(){cmp3.querySelectorAll('.c3').forEach(f=>{const vp=f.querySelector('.vp'),fr=f.querySelector('iframe'),W=f.clientWidth-32,ph=innerWidth<700,iw=ph?390:1280,ih=ph?720:1500,s=W/iw;
+  fr.style.width=iw+'px';fr.style.height=ih+'px';fr.style.transform=`scale(${s})`;vp.style.width=W+'px';vp.style.height=Math.min(ih*s,ph?520:560)+'px'})}
+function cmpSync(){
+  if(!cmpLoaded)return;
+  const msg={wdw:{nombre:st.name,tipo:st.kind,color:st.c[3]}};
+  cIfs.forEach(f=>{try{f.contentWindow.postMessage(msg,'*')}catch(e){}});
+  cmp3.querySelectorAll('[data-open]').forEach(a=>a.href=`plantillas/${a.dataset.open}.html`+qs());
+  const u=(st.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'tunegocio')+'.es';cmp3.querySelectorAll('.cu').forEach(e=>e.textContent=u);
+  cmp3.querySelectorAll('.c3').forEach(f=>f.classList.toggle('on',f.dataset.p===st.plan));
+  document.getElementById('cmpName').textContent=st.name.trim()||'tu negocio';
+}
+cIfs.forEach(f=>f.addEventListener('load',()=>{try{f.contentWindow.postMessage({wdw:{nombre:st.name,tipo:st.kind,color:st.c[3]}},'*')}catch(e){}}));
+new IntersectionObserver((es,io)=>{if(es[0].isIntersecting&&!cmpLoaded){cmpLoaded=true;cIfs.forEach(f=>f.src=`plantillas/${f.dataset.p}.html`+qs());cmpSync();io.disconnect()}},{rootMargin:'600px'}).observe(cmp3);
+cmp3.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){st.plan=b.dataset.pick;render();document.getElementById('prueba').scrollIntoView({behavior:'smooth'})}});
+const cro=new ResizeObserver(cmpLayout);cro.observe(cmp3);
 function render(){
   if(st.plan!==lastPlan){lastPlan=st.plan;pvIf.src=`plantillas/${st.plan}.html`+qs()}else send();
   document.getElementById('pvOpen').href=`plantillas/${st.plan}.html`+qs();
+  cmpSync();
   document.getElementById('pvUrl').textContent=(st.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'tunegocio')+'.es';
   fKind.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.kind));
   fColor.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',COLORS[b.dataset.i]===st.c));
