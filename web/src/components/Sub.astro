@@ -15,6 +15,7 @@ import { marca } from '../config/marca';
 </div>
 </nav>
 <slot />
+<script is:inline src="/js/volver.js"></script>
 <footer class="band sub-foot"><div class="wrap"><span>© {new Date().getFullYear()} {marca.nombre}</span><span><a href={"mailto:"+marca.correo}>{marca.correo}</a> · {marca.telefono}</span><span><a href="/legal/aviso-legal">Aviso legal</a> · <a href="/legal/privacidad">Privacidad</a> · <a href="/legal/cookies">Cookies</a></span></div></footer>
 <style is:global>
 .sub-foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:32px}

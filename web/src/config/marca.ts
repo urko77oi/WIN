@@ -29,24 +29,25 @@ export interface Plan {
   ventajas: string[];   // 3 líneas cortas para la comparativa
 }
 
-// Precios del plan de visitas de La Seu (pago único, sin IVA). Sin confirmar.
+// Solo cuota mensual (decidido 2026-12-09, sin IVA): alta de 99 € o, sin alta, permanencia de 12 meses.
+export const alta = { precio: '99 €', permanencia: 12 };
 export const planes: Plan[] = [
   {
-    id: 'basica', nombre: 'Básica', precio: '399 €', unidad: '+ IVA, pago único',
+    id: 'basica', nombre: 'Básica', precio: '39 €', unidad: '/ mes + IVA',
     quien: 'Tu carta de presentación: clara, bonita y lista para el móvil.',
     boton: 'btn-ghost',
-    incluye: ['Web de una página con tus servicios', 'Diseño adaptado a móvil', 'Portada animada y carrusel de fotos', 'Mapa, horario, llamada y WhatsApp', 'Certificado de seguridad (candado)', 'Ayuda por correo'],
+    incluye: ['Web de una página con tus servicios', 'Dominio y alojamiento incluidos', 'Diseño adaptado a móvil', 'Portada animada y carrusel de fotos', 'Mapa, horario, llamada y WhatsApp', 'Certificado de seguridad (candado)', 'Ayuda por correo'],
     ventajas: ['Web de presentación', 'Contacto, mapa y WhatsApp', 'Lista para móvil'],
   },
   {
-    id: 'recomendada', nombre: 'Recomendada', precio: '899 €', unidad: '+ IVA, pago único',
+    id: 'recomendada', nombre: 'Recomendada', precio: '79 €', unidad: '/ mes + IVA',
     quien: 'Para vender por internet, con un diseño tan cuidado como el de las grandes marcas.',
     boton: 'btn-ghost', cinta: 'El más elegido', clase: 'mid',
     incluye: ['+ Todo lo del plan Básica', 'Tienda online con cesta y pago con tarjeta', 'Diseño de alto nivel: carruseles, 3D y animaciones', 'Ofertas con cuenta atrás', 'Pedidos, stock y envíos', 'Ayuda por chat'],
     ventajas: ['Tienda online con cesta', 'Diseño de alto nivel con movimiento', 'Pago con tarjeta'],
   },
   {
-    id: 'boutique', nombre: 'Boutique', precio: 'A medida', unidad: 'te hacemos presupuesto',
+    id: 'boutique', nombre: 'Boutique', precio: '149 €', unidad: '/ mes + IVA',
     quien: 'Para crecer sin preocuparte: una persona que te cuida la web, Google y tus números.',
     boton: 'btn-main', cinta: 'Atención personal', clase: 'top',
     incluye: ['+ Todo lo del plan Recomendada', 'Una persona de contacto que te conoce', 'Decoración por fechas: Navidad, Sant Jordi, rebajas…', 'Posicionamiento en Google (SEO)', 'Estadísticas de Google cada semana', 'Panel de control para editar fotos y textos', 'Reservas online y tarjeta regalo', 'Mantenimiento, seguridad y copias diarias'],
