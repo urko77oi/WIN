@@ -6,6 +6,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://webdewebs.es',
   trailingSlash: 'ignore',
-  build: { format: process.env.PREVIEW ? 'file' : 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/editor') && !page.includes('/panel') })],
+  build: { format: 'file' }, // /panel -> panel.html (nginx sirve /panel con try_files $uri.html)
+  integrations: [sitemap({ filter: (page) => !page.includes('/editor') && !page.includes('/panel') && !page.includes('/legal/') && !page.includes('/404') })],
 });

@@ -12,7 +12,17 @@ export const marca = {
   whatsapp: '34600000000',
   zona: "La Seu d'Urgell y Pirineu",
   provisional: true,
+  // Dónde llegan los formularios (Formspree, n8n, Make, un endpoint propio en Coolify...).
+  // Vacío = se abre el correo del visitante con el mensaje ya escrito.
+  formulario: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
 };
+
+// Países para los que preparamos la web (prefijo y dominio sugerido).
+export const paises: [string, string, string][] = [
+  ['ES', 'España', '.es'], ['AD', 'Andorra', '.ad'], ['FR', 'Francia', '.fr'], ['PT', 'Portugal', '.pt'],
+  ['MX', 'México', '.mx'], ['AR', 'Argentina', '.com.ar'], ['CO', 'Colombia', '.co'], ['CL', 'Chile', '.cl'],
+  ['PE', 'Perú', '.pe'], ['US', 'Estados Unidos', '.com'], ['GB', 'Reino Unido', '.co.uk'], ['XX', 'Otro país', '.com'],
+];
 
 export type PlanId = 'basica' | 'recomendada' | 'boutique';
 
@@ -30,6 +40,12 @@ export interface Plan {
 }
 
 // Solo cuota mensual (decidido 2026-12-09, sin IVA): alta de 99 € o, sin alta, permanencia de 12 meses.
+// Datos fiscales para los textos legales. PENDIENTE: rellenar antes de publicar.
+export const empresa = {
+  razon: '[RAZÓN SOCIAL]', nif: '[NIF/CIF]', domicilio: '[DOMICILIO FISCAL]',
+  registro: '[DATOS DEL REGISTRO MERCANTIL, si es sociedad]', proveedorFormularios: '[PROVEEDOR DEL FORMULARIO, p. ej. Formspree]',
+};
+
 export const alta = { precio: '99 €', permanencia: 12 };
 export const planes: Plan[] = [
   {

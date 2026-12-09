@@ -21,10 +21,13 @@ Necesita Node 22.12 o más nuevo.
 |---|---|
 | `/` | Página principal: globo animado, demo en directo, comparativa del mismo negocio con los tres planes, planes, sección Boutique con la decoración por fechas, preguntas |
 | `/planes/basica`, `/planes/recomendada`, `/planes/boutique` | Una página por plan con su plantilla en directo y la comparativa |
-| `/plantillas/basica.html` · `recomendada.html` · `boutique.html` | Las plantillas. Aceptan `?tipo=pan\|pelu\|taller\|ropa\|rest\|foto&color=teja\|verde\|azul\|lila\|negro&nombre=...` |
+| `/crear` | Asistente «Crear mi web» en 5 pasos (negocio, datos, colores, plan, enviar) con la web al lado cambiando en directo. En castellano, català e inglés |
+| `/en-persona` | La parte física: pedir que vayamos al negocio a hacer fotos y dejar la web hecha |
+| `/plantillas/basica.html` · `recomendada.html` · `boutique.html` | Las plantillas. Aceptan `?tipo=...&color=teja\|verde\|azul\|lila\|negro&nombre=...&tag=&tel=&dir=&mail=`. 24 tipos: los 6 de `datos.js` y 18 de `negocios-extra.js` |
 | `/panel` | Panel de control de la Boutique (demo con datos de ejemplo) |
-| `/editor` | Editor visual con GrapesJS: arrastrar bloques, cambiar textos y fotos, ver en móvil, guardar y descargar |
-| `/legal/*` | Aviso legal, privacidad y cookies (pendientes de redactar) |
+| `/editor` | Editor visual con GrapesJS: arrastrar bloques, cambiar textos y fotos, ver en móvil, guardar y descargar. Con `?plan=&tipo=&nombre=` arranca con la web de ese negocio |
+| `/legal/*` | Aviso legal, privacidad, cookies y condiciones de contratación (borrador; faltan los datos fiscales de `empresa` en `marca.ts`) |
+| `/404` | Página de error (nginx la usa con `error_page`) |
 
 Todo lo que es de la empresa (nombre, dominio, correo, teléfono, precios, qué incluye cada plan
 y la tabla comparativa) está en **`src/config/marca.ts`**. Se cambia ahí y se actualiza toda la web.
@@ -75,9 +78,34 @@ El `Dockerfile` construye con Node y sirve con nginx (`nginx.conf`: compresión,
 - `webdewebs.es`, `webdewebs.cat` no tienen web activa, pero hay que confirmar en un registrador si están libres.
 - Antes de registrar nada, buscar el nombre elegido en la OEPM (marcas) y en Google.
 
+## Formularios
+
+El asistente y «En persona» envían los datos con `public/js/enviar.js`. Pon en Coolify la variable
+`PUBLIC_FORM_ENDPOINT` con la URL de un servicio de formularios (Formspree, Getform o el tuyo) que acepte
+JSON por POST. Sin ella, se abre el correo del visitante con todo rellenado hacia `marca.correo`.
+
+## Idiomas
+
+`public/js/idioma.js` traduce el asistente, «En persona» y la 404 a català e inglés (elige solo según el
+navegador, o con el selector). Para traducir otra página, carga el script y añade la frase al diccionario.
+Las webs de ejemplo de las plantillas siguen en castellano.
+
+## Privacidad
+
+Las fuentes (Archivo e Inter, licencia OFL) se sirven desde `public/fonts`: la web no pide nada a Google
+y no usa cookies, solo almacenamiento local para lo que el visitante elige (ver `/legal/cookies`).
+
+## Vista previa en Claude
+
+`scripts/relativize.py` convierte el `dist/` en rutas relativas para verlo fuera de un servidor.
+`scripts/og.html` es la imagen para redes (`public/og.jpg`): se saca con una captura de 1200×630.
+
 ## Pendiente
 
-- Confirmar nombre, dominio, correo, teléfono y precios (`src/config/marca.ts`).
-- Textos legales con los datos fiscales.
+- Confirmar nombre, dominio, correo y teléfono (`src/config/marca.ts`).
+- Rellenar los datos fiscales (`empresa` en `marca.ts`) y que un asesor revise los textos legales.
+- Dar de alta el servicio de formularios y poner `PUBLIC_FORM_ENDPOINT`.
+- Traducir la portada y las plantillas de ejemplo a català e inglés.
+- Fuentes propias también en las plantillas y en el editor (hoy piden Google Fonts).
 - Conectar el panel a Google (Analytics, Search Console, Business Profile) y el editor a un guardado en servidor.
 - Las fotos de las plantillas son de Unsplash (ver `public/plantillas/fotos/CREDITOS.md`).

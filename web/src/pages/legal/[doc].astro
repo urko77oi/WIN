@@ -1,24 +1,111 @@
 ---
-// Páginas legales. PENDIENTE: completar con los datos fiscales de la empresa (razón social, NIF,
-// dirección) y revisar con un asesor. Hay borradores de RGPD en output/autonomotools/productos/pack_premium.
+// Textos legales (borrador base para España: LSSI-CE, RGPD/LOPDGDD, consumo). Los datos fiscales
+// salen de `empresa` en src/config/marca.ts. Revisar con un asesor antes de publicar.
 import Base from '../../layouts/Base.astro';
 import Sub from '../../components/Sub.astro';
-import { marca } from '../../config/marca';
+import { marca, empresa, alta, planes } from '../../config/marca';
 import '../../styles/home.css';
 export function getStaticPaths() {
   return [
     { params: { doc: 'aviso-legal' }, props: { t: 'Aviso legal' } },
     { params: { doc: 'privacidad' }, props: { t: 'Política de privacidad' } },
     { params: { doc: 'cookies' }, props: { t: 'Política de cookies' } },
+    { params: { doc: 'condiciones' }, props: { t: 'Condiciones de contratación' } },
   ];
 }
 const { t } = Astro.props;
+const { doc } = Astro.params;
+const titular = `${empresa.razon}, con NIF ${empresa.nif} y domicilio en ${empresa.domicilio}`;
+const cuotas = planes.map((p) => `${p.nombre} ${p.precio} ${p.unidad}`).join(', ');
+const hoy = '9 de diciembre de 2026';
 ---
 <Base title={t} noindex>
 <Sub>
-<section class="band" style="padding-top:140px"><div class="wrap" style="max-width:760px">
-<h1 style="font-size:clamp(32px,4vw,48px)">{t}</h1>
-<p class="lead" style="margin-top:20px">Texto pendiente de redactar con los datos fiscales de {marca.nombre}. Mientras tanto, para cualquier consulta escríbenos a <a href={"mailto:"+marca.correo} style="color:var(--ice)">{marca.correo}</a>.</p>
-</div></section>
+<article class="band legal" style="padding-top:140px"><div class="wrap">
+<h1>{t}</h1>
+<p class="upd">Última actualización: {hoy}</p>
+
+{doc === 'aviso-legal' && <>
+<h2>1. Quiénes somos</h2>
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), te informamos de que esta web, {marca.dominio}, es de {titular}. {empresa.registro}.</p>
+<p>Contacto: <a href={'mailto:'+marca.correo}>{marca.correo}</a> · {marca.telefono}.</p>
+<h2>2. Para qué sirve esta web</h2>
+<p>Desde aquí ofrecemos el diseño, la publicación y el mantenimiento de webs para negocios, con los planes y precios que se indican en cada página.</p>
+<h2>3. Uso de la web</h2>
+<p>Te comprometes a usar la web de buena fe y a no hacer nada que pueda dañarla o impedir que otras personas la usen. Podemos cambiar sus contenidos o su diseño cuando lo creamos necesario.</p>
+<h2>4. Propiedad intelectual</h2>
+<p>Los textos, diseños, código y logotipos de esta web son nuestros o tenemos permiso para usarlos. Las fotografías de las webs de ejemplo son de Unsplash y se usan con su licencia; los negocios, nombres, precios y datos de los ejemplos son ficticios.</p>
+<h2>5. Responsabilidad</h2>
+<p>Ponemos todo el cuidado en que la información sea correcta y la web funcione bien, pero no podemos garantizar que no haya interrupciones o errores puntuales. No respondemos de los contenidos de webs de terceros a las que enlacemos.</p>
+<h2>6. Ley aplicable</h2>
+<p>Se aplica la ley española. Si eres consumidor, podrás reclamar ante los juzgados de tu domicilio. También puedes usar la plataforma europea de resolución de litigios en línea: ec.europa.eu/consumers/odr.</p>
+</>}
+
+{doc === 'privacidad' && <>
+<h2>1. Responsable</h2>
+<p>El responsable de tus datos es {titular}. Puedes escribirnos a <a href={'mailto:'+marca.correo}>{marca.correo}</a>.</p>
+<h2>2. Qué datos tratamos y para qué</h2>
+<ul>
+<li><b>Formularios «Crear mi web» y «Pide tu visita»:</b> tu nombre, correo, teléfono, población y los datos de tu negocio que nos des. Los usamos para contactarte, preparar tu web y, si lo pides, ir a verte.</li>
+<li><b>Clientes:</b> los datos necesarios para dar el servicio, facturar y atenderte.</li>
+<li><b>Correos y WhatsApp que nos envíes:</b> para contestarte.</li>
+</ul>
+<h2>3. Base legal</h2>
+<p>Tu consentimiento al enviar un formulario (puedes retirarlo cuando quieras), la ejecución del contrato si eres cliente y el cumplimiento de obligaciones legales, como las fiscales.</p>
+<h2>4. Cuánto tiempo los guardamos</h2>
+<p>Las peticiones que no acaben en contrato, un máximo de 12 meses. Los datos de clientes, mientras dure el servicio y después el tiempo que exija la ley (por ejemplo, 6 años para la documentación contable).</p>
+<h2>5. Quién más los ve</h2>
+<p>No vendemos ni cedemos tus datos. Solo los tratan, por encargo nuestro y con contrato, los proveedores imprescindibles: el alojamiento de la web, el servicio de correo y el que recibe los formularios ({empresa.proveedorFormularios}). Si alguno está fuera del Espacio Económico Europeo, lo hará con las garantías del RGPD (cláusulas contractuales tipo o decisión de adecuación).</p>
+<h2>6. Tus derechos</h2>
+<p>Puedes pedir ver, corregir o borrar tus datos, limitar u oponerte a su uso y llevártelos a otro sitio, escribiendo a <a href={'mailto:'+marca.correo}>{marca.correo}</a>. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<h2>7. Lo que se guarda en tu navegador</h2>
+<p>El asistente y el editor guardan tu progreso solo en tu navegador, para que no lo pierdas. No nos llega nada hasta que envías el formulario. Lo explicamos en la <a href="/legal/cookies">política de cookies</a>.</p>
+</>}
+
+{doc === 'cookies' && <>
+<h2>1. Resumen</h2>
+<p>Esta web no usa cookies de publicidad, de analítica de terceros ni de redes sociales. Tampoco carga fuentes ni servicios de Google: las tipografías están alojadas en nuestro propio servidor.</p>
+<h2>2. Qué guardamos en tu navegador</h2>
+<p>Usamos el almacenamiento local del navegador (no cookies) solo para cosas que tú pides, y que la LSSI considera exentas de consentimiento por ser necesarias para el servicio:</p>
+<table>
+<thead><tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr></thead>
+<tbody>
+<tr><td>wdw-crear</td><td>Recordar los pasos del asistente «Crear mi web»</td><td>Hasta que lo borres</td></tr>
+<tr><td>wdw-editor-…</td><td>Guardar los cambios que haces en el editor</td><td>Hasta que lo borres</td></tr>
+<tr><td>wdw-lang</td><td>Recordar el idioma que eliges</td><td>Hasta que lo borres</td></tr>
+<tr><td>wdw-ck</td><td>Recordar que has cerrado este aviso</td><td>Hasta que lo borres</td></tr>
+<tr><td>wdw-envios</td><td>Copia de lo que nos envías por si falla la conexión</td><td>Hasta que lo borres</td></tr>
+<tr><td>wdw-temporada</td><td>Demo del panel: decoración por fechas elegida</td><td>Hasta que lo borres</td></tr>
+</tbody></table>
+<h2>3. Cómo borrarlo</h2>
+<p>Desde los ajustes de tu navegador, en «Borrar datos de navegación» o «Datos de sitios web». Si algún día añadimos estadísticas o cualquier otra herramienta que necesite tu permiso, te lo pediremos antes con un aviso.</p>
+</>}
+
+{doc === 'condiciones' && <>
+<h2>1. Qué contratas</h2>
+<p>El diseño, la publicación, el alojamiento, el dominio y el mantenimiento de la web de tu negocio, según el plan elegido: {cuotas}.</p>
+<h2>2. Precio y forma de pago</h2>
+<p>Pagas una cuota mensual por adelantado. Puedes empezar de dos formas: con un alta de {alta.precio} + IVA y sin permanencia, o sin alta y con una permanencia mínima de {alta.permanencia} meses. Si te das de baja antes de ese plazo, se abonarán las cuotas que falten hasta completarlo.</p>
+<h2>3. Plazos</h2>
+<p>Publicamos tu web en un plazo orientativo de 48 horas desde que tenemos tus fotos, textos y el pago de la primera cuota.</p>
+<h2>4. Cambios de plan y baja</h2>
+<p>Puedes subir o bajar de plan cuando quieras; el cambio se aplica en la siguiente cuota. Para darte de baja, escríbenos a <a href={'mailto:'+marca.correo}>{marca.correo}</a> antes del día de renovación. Al darte de baja te entregamos una copia de tu web y, si es tuyo, te ayudamos a llevarte el dominio.</p>
+<h2>5. Tus contenidos</h2>
+<p>Las fotos, textos y logotipos que nos das siguen siendo tuyos, y nos confirmas que puedes usarlos. Nos das permiso para publicarlos en tu web mientras dure el servicio.</p>
+<h2>6. Desistimiento</h2>
+<p>Si eres consumidor tienes 14 días naturales para desistir desde la contratación. Si nos pides empezar a trabajar antes de que pase ese plazo, pagarás la parte del servicio ya hecha.</p>
+<h2>7. Ley aplicable</h2>
+<p>Se aplica la ley española. Para cualquier duda o reclamación, escríbenos a <a href={'mailto:'+marca.correo}>{marca.correo}</a>.</p>
+</>}
+
+<p class="todo">Borrador pendiente de revisión: faltan los datos fiscales entre corchetes y la revisión de un asesor.</p>
+</div></article>
+<style is:global>
+.legal .wrap{max-width:780px}.legal h1{font-size:clamp(32px,4vw,48px)}.legal .upd{color:var(--mute);margin:12px 0 28px}
+.legal h2{font-size:22px;margin:32px 0 10px}.legal p,.legal li{color:#c9d2e6;line-height:1.7}.legal ul{padding-left:20px;display:grid;gap:8px}.legal a{color:var(--ice)}
+.legal table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.legal th,.legal td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.legal th{color:var(--mute);font-weight:600}
+.legal .todo{margin-top:40px;padding:14px 16px;border:1px dashed rgba(255,77,46,.5);border-radius:12px;color:#ffb3a3}
+@media(max-width:600px){.legal table{font-size:13px}}
+</style>
 </Sub>
 </Base>

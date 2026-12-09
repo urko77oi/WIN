@@ -107,7 +107,7 @@ const prodImg=(tipo,i,cls='')=>pimg(tipo,PPH[tipo][i],cls);
 
 /* which drawing of THINGS goes with each product, in product order */
 const IMG={pan:[0,3,1,3,4,2],pelu:[1,5,1,2,4,5],taller:[0,1,3,2,5,4],ropa:[0,1,0,3,2,5],rest:[0,0,1,3,2,4],foto:[2,2,1,5,3,0]};
-const thingOf=(tipo,i)=>THINGS[tipo][IMG[tipo][i%6]];
+const thingOf=(tipo,i)=>THINGS[tipo]&&IMG[tipo]?THINGS[tipo][IMG[tipo][i%6]]:'';
 
 const KINDS={
 pan:{label:'Panadería',nombre:'Panadería Lucía',dominio:'panaderialucia',
@@ -178,10 +178,16 @@ dir:'Calle Uría 40, Oviedo',tel:'+34 600 555 045',
 cta:'Reservar sesión',why:[['Natural','Fotos que se parecen a ti, sin poses raras.'],['Entrega rápida','Galería online en 7 días.'],['Todo incluido','Edición, galería y derechos de uso.']]}
 };
 
+/* más tipos de negocio (negocios-extra.js, cargado antes) */
+const X=window.WDW_EXTRA||{};
+Object.assign(KINDS,X.KINDS||{});Object.assign(PHOTOS,X.PHOTOS||{});Object.assign(PPH,X.PPH||{});
+const DEFCOLOR=Object.assign({foto:'azul',taller:'azul',rest:'verde',ropa:'lila'},X.COLOR||{});
+const GRUPOS=X.GRUPOS||[['Negocios',Object.keys(KINDS)]];
+
 function read(){
   const q=new URLSearchParams(location.search);
   const tipo=KINDS[q.get('tipo')]?q.get('tipo'):'pan';
-  const color=COLORS[q.get('color')]?q.get('color'):(tipo==='foto'||tipo==='taller'?'azul':tipo==='rest'?'verde':tipo==='ropa'?'lila':'teja');
+  const color=COLORS[q.get('color')]?q.get('color'):(DEFCOLOR[tipo]||'teja');
   const nombre=(q.get('nombre')||'').trim().slice(0,40)||KINDS[tipo].nombre;
   return {tipo,color,nombre};
 }
@@ -192,16 +198,28 @@ function apply(o){
 function slug(n){return n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,24)||'tunegocio'}
 const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
 
+/* datos propios del cliente (asistente «Crear mi web»): lema, texto, teléfono, dirección, correo.
+   Se aplican encima del ejemplo del tipo de negocio sin tocar el original. */
+const ORIG={};
+const CUSTOM=['tag','sub','tel','dir','mail','about'];
+function custom(o){
+  const k=KINDS[o.tipo];if(!ORIG[o.tipo])ORIG[o.tipo]=Object.assign({},k);
+  Object.assign(k,ORIG[o.tipo]);
+  if(o.custom&&String(o.custom.tag||"").trim()&&!String(o.custom.sub||"").trim())o.custom=Object.assign({},o.custom,{sub:o.custom.tag});
+  const c=o.custom||{};CUSTOM.forEach(f=>{const v=String(c[f]||'').trim();if(v)k[f]=v.slice(0,f==='sub'||f==='about'?280:120)});
+}
+function fromQuery(){const q=new URLSearchParams(location.search),c={};CUSTOM.forEach(f=>{if(q.get(f))c[f]=q.get(f)});return c}
 /* render(o) is defined by each template; this wires params and live preview messages */
 function boot(render){
-  let o=read();apply(o);render(o);
+  let o=read();o.custom=fromQuery();apply(o);custom(o);render(o);
   addEventListener('message',e=>{const d=e.data&&e.data.wdw;if(!d)return;
-    o={tipo:KINDS[d.tipo]?d.tipo:o.tipo,color:COLORS[d.color]?d.color:o.color,nombre:String(d.nombre||'').trim().slice(0,40)||KINDS[KINDS[d.tipo]?d.tipo:o.tipo].nombre};
-    apply(o);render(o);});
+    const t=KINDS[d.tipo]?d.tipo:o.tipo;
+    o={tipo:t,color:COLORS[d.color]?d.color:o.color,nombre:String(d.nombre||'').trim().slice(0,40)||KINDS[t].nombre,custom:d.custom||{}};
+    apply(o);custom(o);render(o);});
 }
 /* shrink a heading until its longest word fits its box */
 function fit(el,max,min){if(!el)return;let s=max;el.style.fontSize=s+'px';while(s>min&&el.scrollWidth>el.clientWidth+1){s-=2;el.style.fontSize=s+'px'}}
 /* run fn now and again whenever web fonts finish loading */
 function onFonts(fn){fn();if(document.fonts){document.fonts.addEventListener('loadingdone',fn);document.fonts.ready.then(fn)}addEventListener('load',fn)}
-window.WDW={PHOTOS,photo,pimg,prodImg,onFonts,esc,COLORS,SCENES,THINGS,thingOf,fit,KINDS,read,apply,slug,eur,boot};
+window.WDW={GRUPOS,DEFCOLOR,PPH,PHOTOS,photo,pimg,prodImg,onFonts,esc,COLORS,SCENES,THINGS,thingOf,fit,KINDS,read,apply,slug,eur,boot};
 })();

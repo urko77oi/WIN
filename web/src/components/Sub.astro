@@ -9,14 +9,15 @@ import { marca } from '../config/marca';
 <li><a href="/planes/basica">Básica</a></li>
 <li><a href="/planes/recomendada">Recomendada</a></li>
 <li><a href="/planes/boutique">Boutique</a></li>
-<li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/en-persona">En persona</a></li>
 </ul>
-<a class="btn btn-main" href="/#prueba">Ver mi web gratis</a>
+<span data-lang-host></span>
+<a class="btn btn-main" href="/crear">Crear mi web</a>
 </div>
 </nav>
 <slot />
 <script is:inline src="/js/volver.js"></script>
-<footer class="band sub-foot"><div class="wrap"><span>© {new Date().getFullYear()} {marca.nombre}</span><span><a href={"mailto:"+marca.correo}>{marca.correo}</a> · {marca.telefono}</span><span><a href="/legal/aviso-legal">Aviso legal</a> · <a href="/legal/privacidad">Privacidad</a> · <a href="/legal/cookies">Cookies</a></span></div></footer>
+<footer class="band sub-foot"><div class="wrap"><span>© {new Date().getFullYear()} {marca.nombre}</span><span><a href={"mailto:"+marca.correo}>{marca.correo}</a> · {marca.telefono}</span><span><a href="/legal/aviso-legal">Aviso legal</a> · <a href="/legal/privacidad">Privacidad</a> · <a href="/legal/cookies">Cookies</a> · <a href="/legal/condiciones">Condiciones</a></span></div></footer>
 <style is:global>
 .sub-foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:32px}
 .sub-foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}

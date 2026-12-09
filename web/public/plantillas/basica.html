@@ -162,6 +162,7 @@ header .btn span{display:none}
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app"></div>
+<script src="negocios-extra.js"></script>
 <script src="datos.js"></script>
 <script src="fx.js"></script>
 <script src="../js/volver.js"></script>
@@ -171,7 +172,7 @@ const {esc,KINDS,PHOTOS,slug,boot,fit,pimg,onFonts}=WDW;
 const app=document.getElementById('app');
 function render(o){
   FX.reset();
-  const k=KINDS[o.tipo],n=esc(o.nombre),tel=k.tel.replace(/\s/g,''),wa=tel.replace('+',''),mail='hola@'+slug(o.nombre)+'.es',N=PHOTOS[o.tipo].length,yr=k.since.replace(/\D/g,'');
+  const k=KINDS[o.tipo],n=esc(o.nombre),tel=k.tel.replace(/\s/g,''),wa=tel.replace('+',''),mail=k.mail||('hola@'+slug(o.nombre)+'.es'),N=PHOTOS[o.tipo].length,yr=k.since.replace(/\D/g,'');
   document.title=o.nombre;
   const words=[...k.services.map(s=>s[0]),...k.why.map(w=>w[0])];
   app.innerHTML=`

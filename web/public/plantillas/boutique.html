@@ -264,6 +264,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 <div class="db" id="db"></div><div class="df" id="df"></div></aside></div>
 <div class="ov" id="qvOv" aria-hidden="true"><div class="bg" data-close></div><div class="modal" role="dialog" aria-label="Vista rápida" id="qv"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="negocios-extra.js"></script>
 <script src="datos.js"></script>
 <script src="fx.js"></script>
 <script src="../js/volver.js"></script>
@@ -279,7 +280,7 @@ const scene=(n=1,eager)=>pimg(O.tipo,n,'',eager);
 const DAYS=['dom','lun','mar','mié','jue','vie','sáb'];
 function render(o){
   FX.reset();O=o;K=KINDS[o.tipo];cat='Todo';q='';cart={};fav=new Set();fq=1;bk={s:0,d:0,h:''};
-  const n=esc(o.nombre),tel=K.tel.replace(/\s/g,''),mail='hola@'+slug(o.nombre)+'.es',city=esc(K.dir.split(',').pop().trim());
+  const n=esc(o.nombre),tel=K.tel.replace(/\s/g,''),mail=K.mail||('hola@'+slug(o.nombre)+'.es'),city=esc(K.dir.split(',').pop().trim());
   document.title=o.nombre;
   const top=K.products.reduce((a,p,i)=>p[2]>K.products[a][2]?i:a,0),NP=PHOTOS[o.tipo].length,yr=+K.since.replace(/\D/g,'')||2000;
   const hot=K.products.map((p,i)=>i).filter(i=>i!==top).slice(0,3);

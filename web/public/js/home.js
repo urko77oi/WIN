@@ -18,6 +18,13 @@ pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><circle cx="50" c
 foto:{label:'Fotógrafo',tag:'Bodas, retratos y empresa. Mira mi trabajo.',items:[['Retrato','90 €'],['Boda','900 €'],['Empresa','250 €']],info:[['Sesiones','A domicilio'],['Entrega','7 días'],['Zona','Toda la provincia']],
 pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><rect x="18" y="36" width="64" height="42" rx="7" fill="#fff"/><rect x="36" y="28" width="20" height="10" rx="3" fill="#fff"/><circle cx="50" cy="57" r="14" fill="#222"/><circle cx="50" cy="57" r="8" fill="#555"/><circle cx="46" cy="53" r="3" fill="#fff" opacity=".7"/>'}
 };
+/* los otros tipos de negocio (plantillas/negocios-extra.js) */
+const X=window.WDW_EXTRA||{KINDS:{},GRUPOS:[]};
+const ICON=t=>`<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><circle cx="50" cy="56" r="26" fill="#fff"/><text x="50" y="66" text-anchor="middle" font-size="28" font-family="Archivo,Inter,sans-serif" font-weight="800" fill="#999">${esc(t.charAt(0))}</text>`;
+Object.entries(X.KINDS).forEach(([k,v])=>{if(KINDS[k])return;
+  KINDS[k]={label:v.label,tag:v.tag,items:v.services.slice(0,3).map(s=>[s[0].split(' ').slice(0,2).join(' '),s[2]||'']),
+    info:[['Horario',v.hours[0][1].split(' y ')[0]],['Teléfono',v.tel.replace('+34 ','')],['Dónde',v.dir.split(',').pop().trim()]],pic:ICON(v.label)}});
+const GRUPOS=X.GRUPOS.length?X.GRUPOS:[['Negocios',Object.keys(KINDS)]];
 const COLORS=[['#e4572e','#ffe3d8','Teja','teja'],['#1f8f6a','#d8f3e8','Verde','verde'],['#2d6cdf','#dde8ff','Azul','azul'],['#7b46d1','#ece2ff','Lila','lila'],['#1a1a1a','#ececec','Negro','negro']];
 const PLANS=window.WDW.planes.map(p=>({id:p.id,name:p.nombre,price:p.precio,unit:p.unidad,who:p.quien,btn:p.boton,ribbon:p.cinta,cls:p.clase,f:p.incluye,v:p.ventajas}));
 const OK='<svg aria-hidden="true"><use href="#ok"/></svg>';
@@ -45,7 +52,7 @@ document.querySelectorAll('.orbit').forEach(el=>{el.innerHTML=site(HERO[+el.data
 /* ---------- builder ---------- */
 const st={name:'Panadería Lucía',kind:'pan',c:COLORS[0],plan:'recomendada'};
 const fKind=document.getElementById('fKind'),fColor=document.getElementById('fColor'),fPlan=document.getElementById('fPlan'),pv=document.getElementById('pv'),pvNote=document.getElementById('pvNote');
-fKind.innerHTML=Object.entries(KINDS).map(([k,v])=>`<button type="button" data-k="${k}">${v.label}</button>`).join('');
+fKind.innerHTML=GRUPOS.map(([g,ks])=>`<optgroup label="${esc(g)}">${ks.filter(k=>KINDS[k]).map(k=>`<option value="${k}">${esc(KINDS[k].label)}</option>`).join('')}</optgroup>`).join('');
 fColor.innerHTML=COLORS.map((c,i)=>`<button type="button" class="sw" data-i="${i}" style="--c:${c[0]}" aria-label="${c[2]}"></button>`).join('');
 fPlan.innerHTML=PLANS.map(p=>`<button type="button" data-p="${p.id}">${p.name}</button>`).join('');
 const pvIf=document.getElementById('pvIf'),vp=document.getElementById('vp'),pvBox=document.getElementById('pvBox');
@@ -90,7 +97,7 @@ function render(){
   document.getElementById('pvOpen').href=`plantillas/${st.plan}.html`+qs();
   cmpSync();
   document.getElementById('pvUrl').textContent=(st.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'tunegocio')+'.es';
-  fKind.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.kind));
+  fKind.value=st.kind;
   fColor.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',COLORS[b.dataset.i]===st.c));
   fPlan.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.plan));
   const p=PLANS.find(x=>x.id===st.plan);
@@ -98,7 +105,7 @@ function render(){
   document.getElementById('pvInc').innerHTML=p.f.slice(0,5).map(x=>`<li>${OK}${x.replace(/^\+ /,'')}</li>`).join('');
 }
 document.getElementById('fName').addEventListener('input',e=>{st.name=e.target.value;render()});
-fKind.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.kind=b.dataset.k;render()}});
+fKind.addEventListener('change',()=>{st.kind=fKind.value;if(window.WDW_EXTRA&&X.COLOR[st.kind]){const c=COLORS.find(c=>c[3]===X.COLOR[st.kind]);if(c)st.c=c}render()});
 fColor.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.c=COLORS[b.dataset.i];render()}});
 fPlan.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.plan=b.dataset.p;render()}});
 render();

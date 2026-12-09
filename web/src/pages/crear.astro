@@ -1,0 +1,162 @@
+---
+// Asistente «Crear mi web»: cinco pasos con la web de verdad al lado, cambiando en directo.
+// 1 tipo de negocio (24) · 2 nombre y datos · 3 color · 4 plan · 5 publicar (o editor, o en persona).
+import Base from '../layouts/Base.astro';
+import { marca, planes, alta, paises } from '../config/marca';
+import '../styles/home.css';
+const cfg = { planes: planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, unidad: p.unidad, quien: p.quien, ventajas: p.ventajas })), alta, paises, correo: marca.correo, endpoint: marca.formulario, marca: marca.nombre };
+---
+<Base title="Crea tu web" description="Elige tu tipo de negocio entre 24, pon tu nombre y tus datos, y mira tu web al momento. Sin saber informática.">
+<div class="cw">
+  <header class="cw-top">
+    <a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#7cc4ff" stroke-opacity=".35"/><path d="M20 4L34 28H6z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><path d="M20 36L6 12h28z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><circle cx="20" cy="20" r="5" fill="#ff4d2e"/></svg><span>{marca.nombre}</span></a>
+    <ol class="steps" id="steps" aria-label="Pasos">
+      <li data-s="1">Negocio</li><li data-s="2">Tus datos</li><li data-s="3">Estilo</li><li data-s="4">Plan</li><li data-s="5">¡Lista!</li>
+    </ol>
+    <span data-lang-host></span>
+  </header>
+
+  <div class="cw-body">
+    <section class="cw-form" aria-live="polite">
+      <!-- 1 -->
+      <div class="st" data-s="1">
+        <h1>¿A qué se dedica tu negocio?</h1>
+        <p class="lead">Elige el que más se parezca. Verás una web de ejemplo al momento, y luego la cambias a tu gusto.</p>
+        <input class="srch" id="q" type="search" placeholder="Busca: peluquería, dentista, hotel…" aria-label="Buscar tipo de negocio" autocomplete="off">
+        <div id="kinds"></div>
+      </div>
+      <!-- 2 -->
+      <div class="st" data-s="2" hidden>
+        <h1>Cuéntanos de tu negocio</h1>
+        <p class="lead">Solo el nombre es obligatorio. Lo demás lo puedes cambiar cuando quieras.</p>
+        <div class="flds">
+          <label class="f full">Nombre del negocio<input id="nombre" maxlength="40" required autocomplete="organization"></label>
+          <label class="f full">Frase corta que te describa<input id="tag" maxlength="110" placeholder=""></label>
+          <label class="f">País<select id="pais"></select></label>
+          <label class="f">Teléfono<input id="tel" type="tel" maxlength="20" autocomplete="tel"></label>
+          <label class="f full">Dirección<input id="dir" maxlength="90" autocomplete="street-address"></label>
+          <label class="f full">Correo del negocio<input id="mail" type="email" maxlength="80" autocomplete="email"></label>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="st" data-s="3" hidden>
+        <h1>Elige tus colores</h1>
+        <p class="lead">Los de tu logo o tu local. Mira cómo cambia tu web al lado.</p>
+        <div class="cols" id="cols" role="radiogroup" aria-label="Color"></div>
+        <h2 class="h2s">Míralo en</h2>
+        <div class="seg2" id="dev" role="group" aria-label="Ver en"><button data-d="pc" aria-pressed="true">Ordenador</button><button data-d="movil" aria-pressed="false">Móvil</button></div>
+      </div>
+      <!-- 4 -->
+      <div class="st" data-s="4" hidden>
+        <h1>Elige tu plan</h1>
+        <p class="lead">Todos incluyen diseño, dominio, alojamiento y cambios. Puedes subir de plan cuando quieras.</p>
+        <div class="pl" id="plans" role="radiogroup" aria-label="Plan"></div>
+        <p class="note">Precios sin IVA. Alta de {alta.precio}, o 0 € de alta con permanencia de {alta.permanencia} meses.</p>
+      </div>
+      <!-- 5 -->
+      <div class="st" data-s="5" hidden>
+        <h1>¡Tu web está lista para salir!</h1>
+        <p class="lead">Así quedaría su dirección: <b id="dom"></b>. Déjanos tus datos y la publicamos por ti en 48 horas, con tus fotos y textos.</p>
+        <form id="fin" class="flds" novalidate>
+          <label class="f full">Tu nombre<input id="pNombre" required maxlength="60" autocomplete="name"></label>
+          <label class="f">Correo<input id="pMail" type="email" required maxlength="80" autocomplete="email"></label>
+          <label class="f">Teléfono o WhatsApp<input id="pTel" type="tel" maxlength="20" autocomplete="tel"></label>
+          <fieldset class="f full alta"><legend>¿Cómo quieres empezar?</legend>
+            <label><input type="radio" name="alta" value="alta" checked> Alta de {alta.precio} y sin permanencia</label>
+            <label><input type="radio" name="alta" value="permanencia"> Sin alta, con permanencia de {alta.permanencia} meses</label>
+          </fieldset>
+          <label class="chk full"><input type="checkbox" id="ok" required><span>He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que me contactéis para preparar mi web.</span></label>
+          <p class="err full" id="err" role="alert"></p>
+          <button class="btn btn-main full" type="submit">Quiero publicar mi web</button>
+        </form>
+        <div class="done" id="done" hidden></div>
+        <div class="alt">
+          <a class="btn btn-ghost" id="toEditor" href="/editor">Prefiero cambiarla yo en el editor</a>
+          <a class="btn btn-ghost" href="/en-persona">Prefiero que vengáis a verme</a>
+        </div>
+      </div>
+
+      <nav class="cw-nav">
+        <button class="btn btn-ghost" id="prev" type="button">← Atrás</button>
+        <span class="cnt" id="cnt"></span>
+        <button class="btn btn-main" id="next" type="button">Siguiente →</button>
+      </nav>
+    </section>
+
+    <aside class="cw-pv" aria-label="Vista previa de tu web">
+      <div class="frame" id="pvBox"><div class="bar"><i></i><i></i><i></i><em id="url">tunegocio.es</em></div><div class="vp" id="vp"><iframe id="pv" title="Vista previa de tu web"></iframe></div></div>
+      <p class="pvn" id="pvn"></p>
+    </aside>
+  </div>
+</div>
+
+<script is:inline define:vars={{ cfg }}>window.WDW_CFG = cfg;</script>
+<script is:inline src="/plantillas/negocios-extra.js"></script>
+<script is:inline src="/plantillas/datos.js"></script>
+<script is:inline src="/js/enviar.js"></script>
+<script is:inline src="/js/crear.js"></script>
+<script is:inline src="/js/idioma.js"></script>
+
+<style is:global>
+.cw{min-height:100vh;display:flex;flex-direction:column}
+.cw-top{display:flex;align-items:center;gap:28px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);background:rgba(4,6,13,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.cw-top .logo svg{width:30px;height:30px}
+.steps{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;font-weight:600;padding:6px 12px 6px 6px;border-radius:99px;cursor:pointer}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:13px}
+.steps li.on{color:var(--ink);background:rgba(255,255,255,.06)}.steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps li.ok::before{content:"✓";background:rgba(91,224,166,.15);color:var(--ok);border-color:transparent}
+.cw-body{flex:1;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0;min-height:0}
+.cw-form{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line);min-height:calc(100vh - 66px)}
+.cw-form h1{font-size:clamp(28px,3vw,40px)}
+.cw-form .lead{font-size:17px;margin-top:-4px}
+.st{display:grid;gap:16px;align-content:start;flex:1}
+.st[hidden]{display:none}
+.srch{font:500 17px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;min-height:52px;padding:0 16px}
+.grp{margin:6px 0 2px;color:var(--mute);font-size:13px;font-weight:600}
+.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kc{all:unset;cursor:pointer;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#111;box-shadow:0 0 0 1px var(--line)}
+.kc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.kc:hover img{transform:scale(1.06)}
+.kc span{position:absolute;inset:auto 0 0 0;padding:22px 10px 8px;font-weight:700;font-size:14px;line-height:1.15;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);color:#fff}
+.kc[aria-checked=true]{box-shadow:0 0 0 3px var(--acc)}
+.kc[aria-checked=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.kc:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:500}
+.full{grid-column:1/-1}
+.f input,.f select{font:400 16px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px}
+.f select option{background:#0d1426}
+.f input:focus,.f select:focus,.srch:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(124,196,255,.2)}
+.alta{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;display:grid;gap:4px}.alta legend{padding:0 6px}
+.alta label{display:flex;gap:10px;align-items:center;color:var(--ink);min-height:36px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}.chk input{margin-top:3px;width:18px;height:18px}.chk a{color:var(--ice)}
+.err{color:#ff8a73;font-size:14px;margin:0;min-height:1em}
+.cols{display:flex;gap:12px;flex-wrap:wrap}
+.cols button{all:unset;cursor:pointer;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--c) 55%,var(--c2) 55%);box-shadow:0 0 0 1px var(--line)}
+.cols button[aria-checked=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.cols button:focus-visible{outline:3px solid var(--ice);outline-offset:4px}
+.h2s{font-size:18px;margin-top:10px}
+.seg2{display:flex;gap:8px}.seg2 button{all:unset;cursor:pointer;padding:10px 16px;border-radius:12px;border:1px solid var(--line);font-weight:600}.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pl{display:grid;gap:12px}
+.pc{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pc b{font:800 20px Archivo,sans-serif;font-stretch:112%}.pc .pr{text-align:right;font-weight:700;font-size:22px}.pc .pr small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.pc p{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0}
+.pc ul{grid-column:1/-1;margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}.pc li{font-size:12.5px;padding:3px 10px;border-radius:99px;background:rgba(124,196,255,.1);color:var(--ice)}
+.pc[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:rgba(255,77,46,.06)}
+.pc:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.done{border:1px solid rgba(91,224,166,.4);background:rgba(91,224,166,.08);border-radius:16px;padding:18px}
+.alt{display:flex;flex-wrap:wrap;gap:10px}.alt .btn{min-height:46px;font-size:15px}
+.cw-nav{display:flex;align-items:center;gap:12px;position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(0deg,var(--bg) 70%,transparent)}
+.cw-nav .cnt{margin:0 auto;color:var(--mute);font-size:14px}
+.cw-nav .btn{min-height:48px}
+.cw-nav [hidden]{display:none!important}
+.cw-nav .btn[disabled]{opacity:.35;pointer-events:none}
+.cw-pv{padding:clamp(16px,2vw,28px);position:sticky;top:66px;height:calc(100vh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(60% 60% at 50% 40%,rgba(124,196,255,.08),transparent)}
+.cw-pv .frame{transition:width .3s}
+.cw-pv .frame.phone{border-radius:34px;border:8px solid #1a2140}.cw-pv .frame.phone .bar{display:none}
+.pvn{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:980px){.cw-body{grid-template-columns:minmax(0,1fr)}.cw-pv{position:static;height:auto;order:-1;padding:12px}.cw-form{border-right:0;min-height:0}.steps li{font-size:0;padding:4px}.steps li::before{font-size:13px}.kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flds{grid-template-columns:minmax(0,1fr)}.cw-top{gap:12px}.cw-top .logo span{display:none}}
+</style>
+</Base>

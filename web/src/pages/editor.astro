@@ -12,7 +12,7 @@ import { marca } from '../config/marca';
 <meta name="robots" content="noindex">
 <title>Editor visual · {marca.nombre}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 </head>
 <body>
 <header class="ebar">
@@ -36,6 +36,8 @@ import { marca } from '../config/marca';
   <div id="gjs"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script is:inline src="/plantillas/negocios-extra.js"></script>
+<script is:inline src="/plantillas/datos.js"></script>
 <script is:inline src="/js/volver.js"></script>
 
 <style is:global>
@@ -78,13 +80,14 @@ body{display:flex;flex-direction:column}
 import grapesjs from 'grapesjs';
 import 'grapesjs/dist/css/grapes.min.css';
 import es from 'grapesjs/locale/es';
-import { plantilla, bloques, CSS } from '../editor/bloques';
+import { plantilla, bloques, datos, CSS } from '../editor/bloques';
 
 const $ = (id: string) => document.getElementById(id)!;
 const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2400); };
 const q = new URLSearchParams(location.search);
 let plan = (q.get('plan') as 'basica' | 'recomendada' | 'boutique') || 'recomendada';
-const key = () => `wdw-editor-${plan}`;
+const D = datos();
+const key = () => `wdw-editor-${plan}-${D.tipo}`;
 
 const editor = grapesjs.init({
   container: '#gjs',
@@ -106,16 +109,16 @@ const editor = grapesjs.init({
   plugins: [],
 });
 
-bloques(plan).forEach((b) => editor.Blocks.add(b.id, b));
+bloques(plan, D).forEach((b) => editor.Blocks.add(b.id, b));
 
 function cargar(p: typeof plan, limpio = false) {
   plan = p;
   editor.Storage.getStorageOptions('local').key = key();
   const guardado = !limpio && localStorage.getItem(key());
   editor.Blocks.getAll().reset();
-  bloques(plan).forEach((b) => editor.Blocks.add(b.id, b));
+  bloques(plan, D).forEach((b) => editor.Blocks.add(b.id, b));
   if (guardado) { editor.loadProjectData(JSON.parse(guardado)); }
-  else { editor.setComponents(plantilla(plan)); editor.setStyle(CSS); }
+  else { editor.setComponents(plantilla(plan, D)); editor.setStyle(CSS); }
   document.querySelectorAll('#plan button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.p === plan)));
   const u = new URL(location.href); u.searchParams.set('plan', plan); history.replaceState(null, '', u);
 }
@@ -129,7 +132,7 @@ $('save').onclick = async () => { await editor.store(); toast('Guardado en este 
 $('reset').onclick = () => { localStorage.removeItem(key()); cargar(plan, true); toast('Plantilla original recuperada'); };
 $('dl').onclick = () => {
   const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi web</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet"><style>${editor.getCss()}</style></head><body>${editor.getHtml()}</body></html>`;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = `mi-web-${plan}.html`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = `${D.nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${plan}.html`; a.click();
 };
 $('helpX').onclick = () => $('help').remove();
 </script>

@@ -1,0 +1,105 @@
+---
+// La parte física: vamos a ver al negocio, hacemos las fotos y le dejamos la web hecha.
+import Base from '../layouts/Base.astro';
+import Sub from '../components/Sub.astro';
+import { marca, planes, alta } from '../config/marca';
+import '../styles/home.css';
+const pasos: [string, string][] = [
+  ['Te llamamos o pasamos por tu local', 'Quedamos el día y la hora que te vaya bien. Media hora basta para conocer tu negocio.'],
+  ['Hacemos las fotos y los textos', 'Traemos cámara y te ayudamos a escribir lo que tus clientes quieren leer. Tú no tienes que preparar nada.'],
+  ['Te enseñamos tu web en el móvil', 'En 48 horas te la enseñamos terminada. Cambiamos lo que quieras hasta que te guste.'],
+  ['La publicamos y te enseñamos a usarla', 'Dominio, correo y ficha de Google listos. Te enseñamos a cambiar fotos y precios en cinco minutos.'],
+];
+const cfg = { correo: marca.correo, endpoint: marca.formulario };
+---
+<Base title="Te la hacemos en persona" description={`Vamos a tu negocio, hacemos las fotos y te dejamos la web publicada. ${marca.zona}.`}>
+<Sub>
+<header class="band ep-hero">
+  <div class="wrap ep-grid">
+    <div>
+      <span class="kicker">En persona · {marca.zona}</span>
+      <h1>¿Sin tiempo? Vamos a tu negocio y te la dejamos hecha.</h1>
+      <p class="lead" style="margin-top:20px">Hay quien prefiere hacerlo desde el sofá y quien prefiere un café y una persona delante. Para lo segundo estamos nosotros: vamos a tu local, hacemos las fotos y te enseñamos la web terminada.</p>
+      <div class="hero-cta" style="margin-top:28px"><a class="btn btn-main" href="#cita">Pedir una visita</a><a class="btn btn-ghost" href={`https://wa.me/${marca.whatsapp}`}>Escribir por WhatsApp</a></div>
+      <p class="note" style="text-align:left">Teléfono y WhatsApp: {marca.telefono}</p>
+    </div>
+    <div class="ep-pic" aria-hidden="true">
+      <img src="/plantillas/fotos/cafe-3.webp" alt="" class="a">
+      <img src="/plantillas/fotos/pelu-1.webp" alt="" class="b">
+      <img src="/plantillas/fotos/flor-1.webp" alt="" class="c">
+      <div class="tag">📍 Visita gratis y sin compromiso</div>
+    </div>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:28px">Así funciona</h2>
+  <ol class="ep-steps">{pasos.map(([h, p], i) => <li><b>{i + 1}</b><h3>{h}</h3><p>{p}</p></li>)}</ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap ep-two">
+  <div>
+    <h2 style="font-size:clamp(28px,3.4vw,42px)">Mismos planes, mismo precio</h2>
+    <p class="lead" style="margin-top:14px">Hacerlo en persona no cuesta más. Eliges el plan y nosotros hacemos el trabajo.</p>
+    <ul class="ep-pl">{planes.map((p) => <li><b>{p.nombre}</b><span>{p.precio} {p.unidad}</span></li>)}</ul>
+    <p class="note" style="text-align:left">Alta de {alta.precio}, o sin alta con permanencia de {alta.permanencia} meses.</p>
+  </div>
+  <form id="cita" class="ep-form" novalidate>
+    <h2 style="font-size:26px">Pide tu visita</h2>
+    <label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="name"></label>
+    <label>Nombre del negocio<input name="negocio" required maxlength="60" autocomplete="organization"></label>
+    <label>Teléfono o WhatsApp<input name="telefono" type="tel" required maxlength="20" autocomplete="tel"></label>
+    <label>Población<input name="poblacion" maxlength="60" autocomplete="address-level2"></label>
+    <label>¿Cuándo te va mejor?<select name="cuando"><option>Por la mañana</option><option>A mediodía</option><option>Por la tarde</option><option>Me da igual</option></select></label>
+    <label class="chk"><input type="checkbox" name="ok" required><span>Acepto la <a href="/legal/privacidad">política de privacidad</a> para que me llaméis.</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn btn-main" type="submit">Pedir visita gratis</button>
+    <div class="done" id="done" hidden></div>
+  </form>
+</div></section>
+
+<script is:inline define:vars={{ cfg }}>window.WDW_CFG = cfg;</script>
+<script is:inline src="/js/enviar.js"></script>
+<script is:inline src="/js/idioma.js"></script>
+<script is:inline>
+{
+const f=document.getElementById('cita'),err=document.getElementById('err'),C=window.WDW_CFG;
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';const d=Object.fromEntries(new FormData(f));
+  if(!d.nombre||!d.negocio||!d.telefono){err.textContent='Faltan tu nombre, el del negocio o el teléfono.';return}
+  if(!d.ok){err.textContent='Necesitamos que aceptes la política de privacidad.';return}
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';delete d.ok;
+  const r=await window.WDW_ENVIAR(Object.assign({asunto:'Visita en persona: '+d.negocio},d),C.endpoint,C.correo);
+  const done=document.getElementById('done');done.hidden=false;b.hidden=true;
+  done.textContent=r.ok?'¡Recibido! Te llamamos en menos de 24 horas para quedar.':'Se ha abierto tu correo con la petición preparada. Si no, llámanos o escríbenos a '+C.correo+'.';
+});
+}
+</script>
+<style is:global>
+.ep-hero{padding-top:130px}
+.ep-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ep-hero h1{font-size:clamp(36px,4.6vw,62px)}
+.ep-pic{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.ep-pic img{position:absolute;object-fit:cover;border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
+.ep-pic .a{left:0;top:6%;width:58%;height:62%;transform:rotate(-4deg)}
+.ep-pic .b{right:0;top:0;width:48%;height:48%;transform:rotate(5deg)}
+.ep-pic .c{right:8%;bottom:0;width:54%;height:46%;transform:rotate(-2deg)}
+.ep-pic .tag{position:absolute;left:6%;bottom:8%;background:var(--ink);color:var(--bg);font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 20px 40px -14px rgba(0,0,0,.8)}
+.ep-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ep-steps li{border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(255,255,255,.02);display:grid;gap:8px;align-content:start}
+.ep-steps b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:800 18px Archivo,sans-serif}
+.ep-steps h3{font-size:20px}.ep-steps p{color:var(--mute);margin:0;font-size:16px}
+.ep-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.ep-pl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.ep-pl li{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:14px}.ep-pl span{color:var(--mute)}
+.ep-form{display:grid;gap:14px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.ep-form label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.ep-form input:not([type=checkbox]),.ep-form select{font:400 16px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px}
+.ep-form select option{background:#0d1426}
+.ep-form .chk{display:flex;gap:10px;align-items:flex-start}.ep-form .chk input{margin-top:3px;width:18px;height:18px}.ep-form a{color:var(--ice)}
+.ep-form .err{color:#ff8a73;margin:0;min-height:1em;font-size:14px}
+.ep-form .done{border:1px solid rgba(91,224,166,.4);background:rgba(91,224,166,.08);border-radius:14px;padding:14px}
+.ep-form .btn[hidden]{display:none}
+@media(max-width:900px){.ep-grid,.ep-two{grid-template-columns:minmax(0,1fr)}.ep-steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</Sub>
+</Base>

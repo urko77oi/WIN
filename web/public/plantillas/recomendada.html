@@ -254,6 +254,7 @@ header nav{display:none}
 <div class="sum"><p class="free" id="free"></p><div><span>Subtotal</span><span id="sub"></span></div><div><span>Envío</span><span id="ship"></span></div><div class="tot"><span>Total</span><span id="tot"></span></div>
 <button class="btn c" id="pay" type="button">Pagar con tarjeta</button><p style="color:var(--mute);font-size:13px">Tienda de ejemplo: no se cobra nada.</p></div></aside></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="negocios-extra.js"></script>
 <script src="datos.js"></script>
 <script src="fx.js"></script>
 <script src="../js/volver.js"></script>
@@ -270,7 +271,7 @@ const card=(p,i,hot)=>`<article class="prod"><div class="ph"><em>${esc(p[1])}</e
 const arrows=(a,b,cls='')=>`<div class="arrows"><button class="arr ${cls}" type="button" ${a} aria-label="Anterior"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="arr ${cls}" type="button" ${b} aria-label="Siguiente"><svg><use href="#arr"/></svg></button></div>`;
 function render(o){
   FX.reset();O=o;K=KINDS[o.tipo];cat='Todo';cart={};
-  const n=esc(o.nombre),tel=K.tel.replace(/\s/g,''),mail='hola@'+slug(o.nombre)+'.es',city=K.dir.split(',').pop().trim(),N=PHOTOS[o.tipo].length;
+  const n=esc(o.nombre),tel=K.tel.replace(/\s/g,''),mail=K.mail||('hola@'+slug(o.nombre)+'.es'),city=K.dir.split(',').pop().trim(),N=PHOTOS[o.tipo].length;
   document.title=o.nombre;
   const perks=['Envío gratis desde 40 €','Pago seguro con tarjeta',K.why[0][0],K.why[1][0],'Atención por WhatsApp',K.why[2][0]];
   const top=K.products.map((p,i)=>i).sort((a,b)=>K.products[b][2]-K.products[a][2]);

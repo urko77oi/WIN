@@ -269,3 +269,7 @@ body{font-size:16px}
 .season-chips{margin-top:18px}
 .season-chips button{font-size:14px;min-height:40px;padding:0 13px}
 @media (max-width:980px){.seasons{position:static}.season-vp{height:440px}}
+.sel{appearance:none;width:100%;font:500 17px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23a3afcc' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid var(--line);border-radius:14px;min-height:52px;padding:0 44px 0 16px;cursor:pointer}
+.sel:hover{border-color:var(--ice)}
+.sel option,.sel optgroup{background:#0d1426;color:var(--ink)}
+.hint24{display:block;margin-top:8px;color:var(--mute);font-size:14px}.hint24 a{color:var(--ice)}
