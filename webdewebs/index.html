@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web de Webs</title>
+<meta name="description" content="Crea tu página web respondiendo preguntas sencillas. Sin saber informática. Planes Básica, Recomendada con tienda online y Premium con SEO, seguridad y mantenimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;125,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a launch, cinematic and confident, but plain words for people who fear computers
+   IDEA mission control: every website is a launch, the brand is a constellation, a web made of webs
+   PICTURE a living globe of linked stars with real mini websites orbiting it; below, a live builder you can type into
+   COLOUR deep space #04060d, starlight ink, launch red #ff4d2e, ice blue #7cc4ff for light and links
+   TYPE Archivo expanded 800 for titles + Inter for text
+   LAYOUT laptop: title left third, globe bleeding right; phone: title, globe, buttons */
+:root{color-scheme:dark;--bg:#04060d;--bg2:#080d1a;--panel:#0d1426;--ink:#eef2ff;--mute:#a3afcc;--line:rgba(190,210,255,.13);--acc:#ff4d2e;--acc2:#ff7a4d;--ice:#7cc4ff;--ok:#5be0a6;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 17px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.btn-main{background:var(--acc);color:#fff;box-shadow:0 10px 30px -12px var(--acc)}
+.btn-main:hover{background:var(--acc2)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--ice)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:14px max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(4,6,13,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{min-height:min(100svh,980px);display:grid;align-items:center;overflow:hidden;padding-top:110px;background:radial-gradient(120% 80% at 75% 45%,#0c1838 0%,var(--bg) 62%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,80px);font-stretch:125%;font-weight:900;margin:0 0 26px}
+.hero .lead{margin-bottom:34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--mute);font-size:15px}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--ok);flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:760px;margin-right:-6vw}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit{position:absolute;width:34%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);animation:float 9s ease-in-out infinite}
+.orbit:nth-of-type(1){top:8%;left:2%}
+.orbit:nth-of-type(2){top:38%;right:4%;width:38%;animation-delay:-3s}
+.orbit:nth-of-type(3){bottom:6%;left:14%;width:31%;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+.tag{position:absolute;z-index:2;font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(4,6,13,.85);border:1px solid var(--line);white-space:nowrap}
+.tag b{color:var(--acc)}
+
+/* mini site (shared by hero, builder, gallery) */
+.bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#e9ecf3}
+.bar i{width:8px;height:8px;border-radius:50%;background:#c5cad6}
+.bar i:first-child{background:#ff6159}.bar i:nth-child(2){background:#ffbd2e}.bar i:nth-child(3){background:#28c840}
+.bar em{flex:1;margin-left:8px;background:#fff;border-radius:6px;font:500 10px Inter,sans-serif;color:#555;padding:3px 8px;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms{--c:#e4572e;--c2:#ffd8c9;color:#1b1b1f;background:#fff;font-family:Inter,sans-serif;container-type:inline-size}
+.ms-nav{display:flex;align-items:center;gap:4cqw;padding:3cqw 5cqw;font-size:max(7px,2.6cqw);color:#555}
+.ms-nav b{font:800 max(9px,3.6cqw) Archivo,sans-serif;color:#111;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-nav .cart{display:flex;align-items:center;gap:1cqw;background:var(--c);color:#fff;padding:.8cqw 2.2cqw;border-radius:99px}
+.ms-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:4cqw;align-items:center;padding:4cqw 5cqw 6cqw;background:linear-gradient(135deg,var(--c2),#fff 70%)}
+.ms.prem .ms-hero{background:radial-gradient(90% 120% at 90% 10%,var(--c) 0%,#14131a 65%);color:#fff}
+.ms-hero h4{font:800 max(12px,6.4cqw)/1.02 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 2cqw;overflow-wrap:anywhere}
+.ms-hero p{font-size:max(7px,2.5cqw);line-height:1.45;opacity:.75;margin:0 0 3cqw}
+.ms-hero .go{display:inline-block;background:var(--c);color:#fff;font-weight:600;font-size:max(7px,2.5cqw);padding:1.6cqw 3.6cqw;border-radius:99px}
+.ms.prem .ms-hero .go{background:#fff;color:#111}
+.ms-pic{aspect-ratio:1/.82;border-radius:3cqw;background:var(--c);position:relative;overflow:hidden}
+.ms-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ms-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;padding:4cqw 5cqw 5cqw}
+.ms-card{border-radius:2cqw;background:#f4f5f8;padding:2cqw;font-size:max(7px,2.3cqw)}
+.ms-card i{display:block;aspect-ratio:4/3;border-radius:1.5cqw;background:var(--c2);margin-bottom:1.6cqw;position:relative}
+.ms-card i{overflow:hidden}
+.ms-card i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ms-card b{display:flex;justify-content:space-between;gap:4px;font-weight:600}
+.ms-card s{text-decoration:none;color:var(--c);white-space:nowrap}
+.ms-info{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;padding:4cqw 5cqw 5cqw;font-size:max(7px,2.3cqw);color:#444}
+.ms-info div{border-top:2px solid var(--c);padding-top:1.6cqw}
+.ms-info b{display:block;color:#111;font-size:max(7px,2.5cqw)}
+.ms-seo{display:flex;flex-wrap:wrap;gap:2cqw;padding:0 5cqw 4cqw;font-size:max(7px,2.2cqw)}
+.ms-seo span{background:#111;color:#fff;border-radius:99px;padding:.8cqw 2.4cqw}
+@container (max-width:300px){.ms-nav span:not(.cart){display:none}.ms-hero p{display:none}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
+.step svg{width:100%;height:150px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:16px}
+.step .n{font:800 15px Archivo,sans-serif;color:var(--acc)}
+
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:26px}
+.q{display:grid;gap:10px}
+.q>label,.q>span{font-weight:600;font-size:16px}
+.q small{color:var(--mute);font-size:14px;font-weight:400}
+.q input[type=text]{font:500 17px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid rgba(190,210,255,.28);border-radius:12px;padding:14px 16px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button:hover{border-color:var(--ice)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;background:var(--c)}
+.chips .sw[aria-pressed=true]{background:var(--c);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+.preview{position:sticky;top:96px}
+.inc{border-top:1px solid var(--line);padding-top:22px}
+.inc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--mute);font-size:15px}
+.inc li{display:flex;gap:10px}
+.inc li svg{width:20px;height:20px;flex:none;color:var(--ok);margin-top:2px}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14);background:#fff}
+.frame .ms{transition:opacity .25s}
+.pv-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.pv-top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.live .bar{background:#e9ecf3}
+.vp{position:relative;overflow:hidden;background:#fff;margin:0 auto}
+.vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.live.phone{border-radius:36px;border:10px solid #1b1f2b;max-width:max-content;margin:0 auto}
+.live.phone .bar{display:none}
+.cmp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin:clamp(56px,7vw,96px) 0 28px;padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.cmp-head h3{font-size:clamp(28px,3.2vw,40px)}
+.cmp-head p{color:var(--mute)}
+.cmp-head b{color:var(--ink)}
+.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.c3{margin:0;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s}
+.c3.on{border-color:var(--acc)}
+.c3 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.c3 header b{font:800 22px Archivo,sans-serif;font-stretch:112%}
+.c3 header span{color:var(--mute);white-space:nowrap}
+.c3 header span strong{color:var(--ink);font-size:18px}
+.c3 .frame{border-radius:12px}
+.c3 .bar em{font-size:9px}
+.c3 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--mute);font-size:14px}
+.c3 li{display:flex;gap:8px}
+.c3 li svg{width:18px;height:18px;flex:none;color:var(--ok);margin-top:2px}
+.c3 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.c3 .btn{min-height:44px;padding:0 16px;font-size:14px;flex:1 1 auto;justify-content:center}
+.pv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;color:var(--mute);font-size:15px}
+.pv-foot b{color:var(--ink)}
+
+/* gallery (featured carousel) */
+.gal{background:linear-gradient(180deg,var(--bg),#0a1226 40%,var(--bg))}
+.feat{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.feat-pic{position:relative;padding:clamp(16px,2.6vw,36px);background:radial-gradient(100% 100% at 30% 0%,#16244a,#0a1020)}
+.feat-pic .frame{transition:opacity .35s}
+.feat-info{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:16px}
+.feat-info .plan{align-self:flex-start;font:700 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.feat-info ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute);font-size:16px}
+.feat-info li{display:flex;gap:10px}
+.feat-info li svg{width:20px;height:20px;flex:none;color:var(--ok);margin-top:3px}
+.feat-info .btn{margin-top:auto;align-self:flex-start}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.thumbs button{position:relative;padding:0;aspect-ratio:1/1.05;align-self:start;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:#fff;opacity:.55;transition:opacity .2s,border-color .2s}
+.thumbs button:hover{opacity:.85}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--acc)}
+.thumbs .ms{pointer-events:none}
+.thumbs button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+.thumbs button[aria-current=true].run::after{animation:prog 7s linear forwards}
+@keyframes prog{to{width:100%}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan-card{border-radius:24px;padding:32px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:20px;position:relative}
+.plan-card .who{color:var(--mute);font-size:16px;min-height:3.2em}
+.price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.price b{font:900 clamp(48px,5vw,64px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em}
+.price span{color:var(--mute)}
+.plan-card ul{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:12px;font-size:16px}
+.plan-card li{display:flex;gap:10px}
+.plan-card li svg{width:20px;height:20px;flex:none;color:var(--ok);margin-top:3px}
+.plan-card li.plus{font-weight:600}
+.plan-card .btn{margin-top:auto;justify-content:center}
+.plan-card.mid{border-color:rgba(124,196,255,.5)}
+.plan-card.mid .ribbon{background:var(--ice);color:#04101f}
+.plan-card.top{background:linear-gradient(160deg,#2a0e08 0%,#120a14 45%,var(--panel) 100%);border:1px solid rgba(255,77,46,.6);box-shadow:0 40px 90px -40px rgba(255,77,46,.55)}
+.ribbon{position:absolute;top:-14px;left:32px;font:700 13px Inter,sans-serif;padding:6px 14px;border-radius:999px;background:var(--acc);color:#fff}
+.see{text-align:center;color:var(--ice);font-size:15px;font-weight:500;margin-top:-8px}
+.note{color:var(--mute);font-size:14px;margin-top:20px}
+.scroll{overflow-x:auto;margin-top:56px;border:1px solid var(--line);border-radius:20px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:560px}
+th,td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font:800 17px Archivo,sans-serif;font-stretch:112%;background:var(--bg2)}
+tbody tr:last-child td{border-bottom:0}
+td svg{width:20px;height:20px;vertical-align:middle}
+.y{color:var(--ok)}.no{color:#4a5675}
+
+/* premium band */
+.prem-band{background:radial-gradient(80% 120% at 85% 50%,#3a1208 0%,#12070a 45%,var(--bg) 80%);overflow:hidden}
+.prem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.feats div{display:grid;gap:8px;align-content:start}
+.feats svg{width:40px;height:40px;color:var(--acc)}
+.feats p{color:var(--mute);font-size:16px}
+.shield{width:100%;aspect-ratio:1/1;max-height:560px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 Inter,sans-serif;color:var(--acc);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 22px;max-width:40em}
+
+/* final cta + footer */
+.final{text-align:left;overflow:hidden;background:radial-gradient(70% 140% at 50% 120%,#1b2d63 0%,var(--bg) 60%)}
+.final h2{font-size:clamp(40px,6vw,84px);font-stretch:125%;font-weight:900;max-width:12em;margin-bottom:24px}
+.final .hero-cta{margin:36px 0 0}
+footer{border-top:1px solid var(--line);padding:48px max(5vw,16px) 36px;color:var(--mute);font-size:15px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h4{color:var(--ink);font-size:15px;margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+
+@media(max-width:1020px){
+.nav ul{display:none}
+.nav .btn{margin-left:auto}
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.stage{margin:0 auto;width:min(100%,640px);max-height:none}
+.steps,.plans{grid-template-columns:minmax(0,1fr)}
+.steps{max-width:640px}
+.step{grid-template-columns:150px minmax(0,1fr);align-items:center}
+.step svg{grid-row:span 3;height:120px;margin:0}
+.plans{max-width:600px;margin:0 auto;gap:36px}
+.builder,.feat,.prem-grid,.faq,.sec-head{grid-template-columns:minmax(0,1fr)}
+.preview{position:static;order:-1}
+.cmp-head{grid-template-columns:minmax(0,1fr)}
+.cmp3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.c3{scroll-snap-align:start}
+.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shield{max-width:420px;margin:0 auto}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.hero{padding-top:96px}
+.hero-cta .btn{flex:1 1 100%;justify-content:center}
+.step{grid-template-columns:minmax(0,1fr)}
+.step svg{grid-row:auto;height:130px}
+.feats{grid-template-columns:minmax(0,1fr)}
+.foot{grid-template-columns:minmax(0,1fr)}
+.logo span{display:none}
+.plan-card{padding:26px 22px}
+.tag{font-size:12px}
+.orbit:nth-of-type(1){width:50%;top:6%;left:0}
+.orbit:nth-of-type(2){width:54%;top:34%;right:0}
+.orbit:nth-of-type(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="no" viewBox="0 0 20 20"><path d="M6 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#7cc4ff" stroke-opacity=".35"/><path d="M20 4L34 28H6z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><path d="M20 36L6 12h28z" fill="none" stroke="#7cc4ff" stroke-opacity=".55"/><circle cx="20" cy="4" r="3" fill="#fff"/><circle cx="34" cy="28" r="3" fill="#fff"/><circle cx="6" cy="28" r="3" fill="#fff"/><circle cx="6" cy="12" r="2.4" fill="#7cc4ff"/><circle cx="34" cy="12" r="2.4" fill="#7cc4ff"/><circle cx="20" cy="36" r="2.4" fill="#7cc4ff"/><circle cx="20" cy="20" r="5" fill="#ff4d2e"/></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="Web de Webs, inicio"><svg><use href="#mark"/></svg><span>Web de Webs</span></a>
+<ul>
+<li><a href="#como">Cómo funciona</a></li>
+<li><a href="#prueba">Pruébalo</a></li>
+<li><a href="#plantillas">Plantillas</a></li>
+<li><a href="#planes">Planes</a></li>
+<li><a href="#preguntas">Preguntas</a></li>
+</ul>
+<a class="btn btn-main" href="#prueba">Crear mi web</a>
+</div>
+</nav>
+
+<header class="band hero" id="top">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<h1>Tu web, lista hoy. Sin saber nada de informática.</h1>
+<p class="lead">Contestas unas preguntas sencillas, como si hablaras con alguien, y nosotros montamos tu página: bonita, rápida y preparada para el móvil. Con tienda online si la necesitas.</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="#prueba">Empezar gratis
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn btn-ghost" href="#planes">Ver planes y precios</a>
+</div>
+<div class="facts">
+<span><svg><use href="#ok"/></svg>Sin tarjeta para probar</span>
+<span><svg><use href="#ok"/></svg>Lista para móvil</span>
+<span><svg><use href="#ok"/></svg>Ayuda en español</span>
+</div>
+</div>
+<div class="stage" aria-label="Ejemplos de webs creadas con Web de Webs girando alrededor de una red de estrellas">
+<canvas id="globe" aria-hidden="true"></canvas>
+<div class="orbit" data-t="0"></div>
+<div class="orbit" data-t="1"></div>
+<div class="orbit" data-t="2"></div>
+<span class="tag" style="top:3%;right:16%">Publicada en <b>8 min</b></span>
+<span class="tag" style="top:50%;left:0">Tienda online incluida</span>
+</div>
+</div>
+</header>
+
+<section class="band" id="como">
+<div class="wrap">
+<div class="sec-head">
+<h2>Tres pasos. Ni una palabra técnica.</h2>
+<p class="lead">Si sabes mandar un WhatsApp, sabes hacer tu web. Te guiamos con preguntas cortas y tú solo eliges lo que te gusta.</p>
+</div>
+<div class="steps">
+<article class="step">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<rect x="20" y="18" width="150" height="40" rx="20" fill="#16203a"/><text x="40" y="43" fill="#a3afcc" font-size="14" font-family="Inter">¿Cómo se llama tu negocio?</text>
+<rect x="70" y="72" width="150" height="40" rx="20" fill="#ff4d2e"/><text x="92" y="97" fill="#fff" font-size="14" font-weight="600" font-family="Inter">Panadería Lucía</text>
+<circle cx="40" cy="128" r="4" fill="#7cc4ff"/><circle cx="54" cy="128" r="4" fill="#7cc4ff" opacity=".6"/><circle cx="68" cy="128" r="4" fill="#7cc4ff" opacity=".3"/>
+</svg>
+<span class="n">Paso 1</span>
+<h3>Cuéntanos de tu negocio</h3>
+<p>Nombre, a qué te dedicas y cómo te encuentran tus clientes. Como una charla, sin formularios eternos.</p>
+</article>
+<article class="step">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<rect x="16" y="20" width="64" height="96" rx="10" fill="#16203a"/><rect x="26" y="30" width="44" height="28" rx="5" fill="#2f9e7a"/><rect x="26" y="66" width="34" height="6" rx="3" fill="#3a4766"/><rect x="26" y="78" width="24" height="6" rx="3" fill="#3a4766"/>
+<rect x="88" y="10" width="64" height="112" rx="10" fill="#1d2a4c" stroke="#ff4d2e" stroke-width="3"/><rect x="98" y="20" width="44" height="34" rx="5" fill="#ff4d2e"/><rect x="98" y="62" width="34" height="6" rx="3" fill="#56648a"/><rect x="98" y="74" width="24" height="6" rx="3" fill="#56648a"/>
+<rect x="160" y="20" width="64" height="96" rx="10" fill="#16203a"/><rect x="170" y="30" width="44" height="28" rx="5" fill="#7c5cff" opacity=".8"/><rect x="170" y="66" width="34" height="6" rx="3" fill="#3a4766"/><rect x="170" y="78" width="24" height="6" rx="3" fill="#3a4766"/>
+<circle cx="120" cy="136" r="9" fill="#ff4d2e"/><path d="M116 136l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+<span class="n">Paso 2</span>
+<h3>Elige el estilo</h3>
+<p>Te enseñamos diseños ya hechos con tu nombre puesto. Tocas el que más te gusta y cambias colores con un dedo.</p>
+</article>
+<article class="step">
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<circle cx="120" cy="75" r="56" fill="none" stroke="#7cc4ff" stroke-opacity=".25" stroke-dasharray="3 6"/>
+<path d="M120 26c18 12 24 36 18 60h-36c-6-24 0-48 18-60z" fill="#eef2ff"/><circle cx="120" cy="56" r="8" fill="#7cc4ff"/>
+<path d="M102 76l-14 18 16-2zM138 76l14 18-16-2z" fill="#ff4d2e"/>
+<path d="M108 92h24l-6 26-6-10-6 10z" fill="#ff7a4d"/>
+<circle cx="42" cy="34" r="2" fill="#fff"/><circle cx="196" cy="44" r="2.5" fill="#fff"/><circle cx="204" cy="118" r="1.8" fill="#fff"/><circle cx="34" cy="112" r="2.2" fill="#fff"/>
+</svg>
+<span class="n">Paso 3</span>
+<h3>Publica con un botón</h3>
+<p>Tu web sale a internet con su dirección propia, lista para compartir. Si algo cambia, lo editas desde el móvil.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band" id="prueba" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+<div class="wrap">
+<div class="sec-head">
+<h2>Así quedaría tu web. Pruébalo.</h2>
+<p class="lead">Escribe el nombre de tu negocio, elige oficio, color y plan, y mira el esbozo de tu web real. Puedes moverte por ella, verla en móvil y abrirla en grande.</p>
+</div>
+<div class="builder">
+<form class="ctrl" id="ctrl" onsubmit="return false">
+<div class="q">
+<label for="fName">¿Cómo se llama tu negocio?</label>
+<input type="text" id="fName" value="Panadería Lucía" maxlength="40" autocomplete="off">
+</div>
+<div class="q">
+<span>¿A qué te dedicas?</span>
+<div class="chips" id="fKind" role="group" aria-label="Tipo de negocio"></div>
+</div>
+<div class="q">
+<span>Elige un color <small>(lo puedes cambiar cuando quieras)</small></span>
+<div class="chips" id="fColor" role="group" aria-label="Color principal"></div>
+</div>
+<div class="q">
+<span>¿Qué plan te encaja?</span>
+<div class="chips" id="fPlan" role="group" aria-label="Plan"></div>
+</div>
+<div class="q inc"><span>Tu web incluye</span><ul id="pvInc"></ul></div>
+</form>
+<div class="preview">
+<div class="pv-top"><div class="seg" id="dev" role="group" aria-label="Ver en"><button type="button" data-d="pc" aria-pressed="true">Ordenador</button><button type="button" data-d="movil" aria-pressed="false">Móvil</button></div><a class="btn btn-ghost" id="pvOpen" href="plantillas/recomendada.html">Abrir en grande</a></div>
+<div class="frame live" id="pvBox"><div class="bar"><i></i><i></i><i></i><em id="pvUrl">panaderialucia.es</em></div><div class="vp" id="vp"><iframe id="pvIf" title="Esbozo de tu web" src="plantillas/recomendada.html?tipo=pan&amp;color=teja"></iframe></div></div>
+<div class="pv-foot"><span id="pvNote"></span><a class="btn btn-main" href="#planes">Quiero esta web</a></div>
+</div>
+</div>
+<div class="cmp-head" id="comparar">
+<h3>El mismo negocio, con cada plan</h3>
+<p>Así se vería <b id="cmpName">Panadería Lucía</b> con la web Básica, la Recomendada y la Premium. Muévete dentro de cada una para compararlas.</p>
+</div>
+<div class="cmp3" id="cmp3"></div>
+</div>
+</section>
+
+<section class="band gal" id="plantillas">
+<div class="wrap">
+<div class="sec-head">
+<h2>Diseños listos para tu negocio</h2>
+<p class="lead">Cada plantilla está pensada para un oficio de verdad. Elige una, pon tus fotos y tus textos, y listo. Los negocios que ves son ejemplos.</p>
+</div>
+<div class="feat" id="feat">
+<div class="feat-pic"><div class="frame" id="featPv"></div></div>
+<div class="feat-info">
+<span class="plan" id="featPlan"></span>
+<h3 id="featName" style="font-size:clamp(26px,2.6vw,34px)"></h3>
+<p id="featDesc" style="color:var(--mute)"></p>
+<ul id="featList"></ul>
+<a class="btn btn-main" id="featGo" href="#prueba">Ver esta web en grande</a>
+</div>
+</div>
+<div class="thumbs" id="thumbs" role="tablist" aria-label="Plantillas"></div>
+</div>
+</section>
+
+<section class="band" id="planes">
+<div class="wrap">
+<div class="sec-head">
+<h2>Un plan para cada momento de tu negocio</h2>
+<p class="lead">Empieza con lo básico y sube de plan cuando crezcas. Tu web y tus datos se quedan contigo.</p>
+</div>
+<div class="plans" id="plans"></div>
+<p class="note">Precios orientativos sin IVA, pendientes de confirmar. Sin permanencia: puedes cambiar o cancelar cuando quieras.</p>
+<div class="scroll">
+<table id="cmp">
+<thead><tr><th>Qué incluye</th><th>Básica</th><th>Recomendada</th><th>Premium</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band prem-band" id="premium">
+<div class="wrap prem-grid">
+<div>
+<h2>Premium: tu web cuidada por expertos, cada día.</h2>
+<p class="lead" style="margin-top:20px">Para negocios que quieren aparecer en Google, vender más y olvidarse de lo técnico. Nosotros nos ocupamos de todo.</p>
+<div class="feats">
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M25 25l9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 19l4-4 3 3 4-5" fill="none" stroke="#7cc4ff" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Te encuentran en Google</h3><p>Preparamos tu web para buscadores: textos, velocidad, ficha en el mapa y palabras que busca tu cliente.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 20l4 4 8-8" fill="none" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Seguridad reforzada</h3><p>Copias de seguridad diarias, protección contra ataques y vigilancia continua de tu tienda.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30l16-16M22 8a7 7 0 009 9l-4 4-9-9z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9" cy="31" r="3" fill="#7cc4ff"/></svg><h3>Mantenimiento incluido</h3><p>Actualizaciones, cambios de textos y fotos, y revisión mensual. Tú nos lo pides, nosotros lo hacemos.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 24l6-6 5 4 8-9" fill="none" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Diseño de otro nivel</h3><p>Animaciones, efectos y un acabado a medida para que tu marca se vea como las grandes.</p></div>
+</div>
+</div>
+<svg class="shield" viewBox="0 0 400 400" aria-hidden="true">
+<defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#b8240f"/></linearGradient>
+<linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2342"/><stop offset="1" stop-color="#0a0f1e"/></linearGradient>
+</defs>
+<g fill="none" stroke="#7cc4ff" stroke-opacity=".18"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150" stroke-dasharray="2 8"/><circle cx="200" cy="200" r="110"/></g>
+<g class="spin"><circle cx="200" cy="10" r="6" fill="#7cc4ff"/><circle cx="390" cy="200" r="4" fill="#fff"/><circle cx="66" cy="334" r="5" fill="#ff4d2e"/></g>
+<path d="M200 70l100 36v76c0 72-46 118-100 140-54-22-100-68-100-140v-76z" fill="url(#sg)"/>
+<path d="M200 70l100 36v76c0 72-46 118-100 140z" fill="#000" opacity=".18"/>
+<path d="M200 96l76 27v59c0 56-34 92-76 110-42-18-76-54-76-110v-59z" fill="url(#sg2)"/>
+<path d="M164 196l26 26 50-56" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 110l88-32" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+</section>
+
+<section class="band" id="preguntas">
+<div class="wrap faq">
+<div>
+<h2>Preguntas que nos hacen siempre</h2>
+<p class="lead" style="margin-top:20px">¿Te queda alguna duda? Escríbenos y te responde una persona, no un robot.</p>
+</div>
+<div>
+<details open><summary>¿De verdad no necesito saber nada de informática?</summary><p>De verdad. Todo funciona con preguntas y botones grandes. Si te atascas, nos escribes y te ayudamos paso a paso, en español y con paciencia.</p></details>
+<details><summary>¿Cuánto tardo en tener mi web?</summary><p>La mayoría de personas la publica en una tarde. Si tienes tus fotos y textos a mano, puede estar lista en menos de una hora.</p></details>
+<details><summary>¿Puedo vender por internet?</summary><p>Sí, con los planes Recomendada y Premium. Subes tus productos con foto y precio, y cobras con tarjeta. Te avisamos de cada pedido.</p></details>
+<details><summary>¿Y si quiero cambiar de plan?</summary><p>Cambias cuando quieras desde tu panel, sin perder nada. Al subir de plan se activan las nuevas funciones al momento.</p></details>
+<details><summary>¿La dirección de mi web es mía?</summary><p>Sí. Te ayudamos a elegir y registrar tu dominio (tunegocio.es) y queda a tu nombre.</p></details>
+<details><summary>¿Qué hace el mantenimiento del plan Premium?</summary><p>Revisamos tu web cada mes, la mantenemos actualizada y segura, hacemos copias diarias y aplicamos los cambios que nos pidas.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band final">
+<div class="wrap">
+<h2>Tu negocio merece estar en internet. Hoy.</h2>
+<p class="lead">Empieza gratis, mira cómo queda y decide después. Sin tarjeta, sin compromiso.</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="#prueba">Crear mi web gratis</a>
+<a class="btn btn-ghost" href="mailto:hola@webdewebs.es">Hablar con una persona</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="logo" href="#top"><svg><use href="#mark"/></svg>Web de Webs</a>
+<p style="margin-top:14px;max-width:24em">Webs profesionales para negocios de verdad, hechas con preguntas sencillas.</p>
+</div>
+<div><h4>Producto</h4><ul><li><a href="#como">Cómo funciona</a></li><li><a href="#plantillas">Plantillas</a></li><li><a href="#planes">Planes</a></li></ul></div>
+<div><h4>Ayuda</h4><ul><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="mailto:hola@webdewebs.es">hola@webdewebs.es</a></li><li>+34 900 555 555</li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="#">Aviso legal</a></li><li><a href="#">Privacidad</a></li><li><a href="#">Cookies</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Web de Webs</span><span>Correo y teléfono de ejemplo, pendientes del definitivo.</span></div>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- business kinds and their little pictures ---------- */
+const KINDS={
+pan:{label:'Panadería',tag:'Pan de masa madre, hecho cada mañana en el barrio.',items:[['Hogaza','3,90 €'],['Croissant','1,60 €'],['Tarta','18 €']],info:[['Horario','7:00 a 14:00'],['Encargos','Por WhatsApp'],['Dónde','Calle Mayor 12']],
+pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><ellipse cx="50" cy="64" rx="34" ry="20" fill="#f3c98b"/><path d="M28 58q8-8 14 0M44 54q8-8 14 0M60 58q6-6 10 2" stroke="#b07a3a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="84" rx="40" ry="5" fill="#000" opacity=".15"/>'},
+pelu:{label:'Peluquería',tag:'Cortes, color y peinados con cita en dos toques.',items:[['Corte','15 €'],['Color','35 €'],['Peinado','20 €']],info:[['Cita','Online 24 h'],['Horario','10:00 a 20:00'],['Dónde','Plaza Nueva 3']],
+pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><circle cx="36" cy="64" r="11" fill="none" stroke="#fff" stroke-width="5"/><circle cx="64" cy="64" r="11" fill="none" stroke="#fff" stroke-width="5"/><path d="M42 55L66 22M58 55L34 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
+taller:{label:'Taller',tag:'Revisiones y reparaciones con presupuesto claro.',items:[['ITV','45 €'],['Aceite','59 €'],['Frenos','90 €']],info:[['Presupuesto','Gratis'],['Horario','8:00 a 18:00'],['Dónde','Polígono Sur 7']],
+pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><path d="M24 62h52l-6-16H34z" fill="#fff"/><rect x="18" y="60" width="64" height="14" rx="5" fill="#fff"/><circle cx="32" cy="76" r="8" fill="#222"/><circle cx="68" cy="76" r="8" fill="#222"/><rect x="40" y="48" width="18" height="10" rx="2" fill="#9fd3ff"/>'},
+ropa:{label:'Tienda de ropa',tag:'Moda de temporada con envío a casa en 48 h.',items:[['Camisa','29 €'],['Vestido','45 €'],['Bolso','39 €']],info:[['Envío','48 horas'],['Cambios','30 días'],['Pago','Tarjeta']],
+pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><path d="M36 22l14 6 14-6 16 12-8 12-6-4v38H34V42l-6 4-8-12z" fill="#fff"/><path d="M44 24q6 8 12 0" stroke="#999" stroke-width="2" fill="none"/>'},
+rest:{label:'Restaurante',tag:'Cocina de mercado. Reserva tu mesa en un momento.',items:[['Menú día','14 €'],['Arroz','16 €'],['Postre','6 €']],info:[['Reservas','Online'],['Horario','13:00 a 23:30'],['Dónde','Paseo del Mar 5']],
+pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><circle cx="50" cy="58" r="26" fill="#fff"/><circle cx="50" cy="58" r="18" fill="none" stroke="#ddd" stroke-width="2"/><path d="M14 36v18M10 36v10q4 6 8 0V36M16 54v24M86 36q-8 6-6 22h6v20" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'},
+foto:{label:'Fotógrafo',tag:'Bodas, retratos y empresa. Mira mi trabajo.',items:[['Retrato','90 €'],['Boda','900 €'],['Empresa','250 €']],info:[['Sesiones','A domicilio'],['Entrega','7 días'],['Zona','Toda la provincia']],
+pic:'<circle cx="50" cy="96" r="60" fill="#fff" opacity=".15"/><rect x="18" y="36" width="64" height="42" rx="7" fill="#fff"/><rect x="36" y="28" width="20" height="10" rx="3" fill="#fff"/><circle cx="50" cy="57" r="14" fill="#222"/><circle cx="50" cy="57" r="8" fill="#555"/><circle cx="46" cy="53" r="3" fill="#fff" opacity=".7"/>'}
+};
+const COLORS=[['#e4572e','#ffe3d8','Teja','teja'],['#1f8f6a','#d8f3e8','Verde','verde'],['#2d6cdf','#dde8ff','Azul','azul'],['#7b46d1','#ece2ff','Lila','lila'],['#1a1a1a','#ececec','Negro','negro']];
+const PLANS=[
+{id:'basica',name:'Básica',price:'9',who:'Para darte a conocer: tu web de presentación, clara y profesional.',btn:'btn-ghost',
+f:['Web de hasta 5 páginas','Diseño adaptado a móvil','Dominio propio gratis el primer año','Formulario de contacto, mapa y WhatsApp','Certificado de seguridad (candado)','Ayuda por correo']},
+{id:'recomendada',name:'Recomendada',price:'24',who:'Para vender por internet: todo lo de Básica y tu tienda online.',btn:'btn-ghost',ribbon:'El más elegido',cls:'mid',
+f:['+ Todo lo del plan Básica','Tienda online hasta 100 productos','Cobro con tarjeta','Pedidos, stock y envíos','Cupones de descuento','Ayuda por chat']},
+{id:'premium',name:'Premium',price:'59',who:'Para crecer sin preocuparte: tienda, Google, seguridad y mantenimiento.',btn:'btn-main',ribbon:'Todo incluido',cls:'top',
+f:['+ Todo lo del plan Recomendada','Productos ilimitados','Diseño a medida con animaciones','Posicionamiento en Google (SEO)','Seguridad reforzada y copias diarias','Mantenimiento y actualizaciones','Persona de contacto dedicada']}
+];
+const OK='<svg aria-hidden="true"><use href="#ok"/></svg>';
+
+/* a mini website, drawn in HTML so it scales anywhere */
+function site(o){
+  const k=KINDS[o.kind],shop=o.plan!=='basica',prem=o.plan==='premium';
+  const slug=esc(o.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,22)||'tunegocio');
+  const nm=esc(o.name.trim()||'Tu negocio');
+  return `<div class="bar"><i></i><i></i><i></i><em>${slug}.es</em></div>
+<div class="ms${prem?' prem':''}" style="--c:${o.c[0]};--c2:${o.c[1]}">
+<div class="ms-nav"><b>${nm}</b><span>Inicio</span><span>${shop?'Tienda':'Servicios'}</span><span>Contacto</span>${shop?'<span class="cart">Cesta 2</span>':''}</div>
+<div class="ms-hero"><div><h4>${nm}</h4><p>${esc(k.tag)}</p><span class="go">${shop?'Comprar ahora':'Contactar'}</span></div>
+<div class="ms-pic"><img src="plantillas/fotos/${o.kind}-1.webp" alt="" loading="lazy" decoding="async"></div></div>
+${shop?`<div class="ms-row">${k.items.map(i=>`<div class="ms-card"><i><img src="plantillas/fotos/${o.kind}-${3+k.items.indexOf(i)}.webp" alt="" loading="lazy" decoding="async"></i><b>${esc(i[0])}<s>${esc(i[1])}</s></b></div>`).join('')}</div>`
+:`<div class="ms-info">${k.info.map(i=>`<div><b>${esc(i[0])}</b>${esc(i[1])}</div>`).join('')}</div>`}
+${prem?'<div class="ms-seo"><span>1.º en Google</span><span>Copia diaria</span><span>Web protegida</span></div>':''}
+</div>`;
+}
+
+/* ---------- hero orbiting sites ---------- */
+const HERO=[{name:'Panadería Lucía',kind:'pan',c:COLORS[0],plan:'basica'},{name:'Moda Aurora',kind:'ropa',c:COLORS[3],plan:'premium'},{name:'Taller Ruiz',kind:'taller',c:COLORS[2],plan:'recomendada'}];
+document.querySelectorAll('.orbit').forEach(el=>{el.innerHTML=site(HERO[+el.dataset.t])});
+
+/* ---------- builder ---------- */
+const st={name:'Panadería Lucía',kind:'pan',c:COLORS[0],plan:'recomendada'};
+const fKind=document.getElementById('fKind'),fColor=document.getElementById('fColor'),fPlan=document.getElementById('fPlan'),pv=document.getElementById('pv'),pvNote=document.getElementById('pvNote');
+fKind.innerHTML=Object.entries(KINDS).map(([k,v])=>`<button type="button" data-k="${k}">${v.label}</button>`).join('');
+fColor.innerHTML=COLORS.map((c,i)=>`<button type="button" class="sw" data-i="${i}" style="--c:${c[0]}" aria-label="${c[2]}"></button>`).join('');
+fPlan.innerHTML=PLANS.map(p=>`<button type="button" data-p="${p.id}">${p.name}</button>`).join('');
+const pvIf=document.getElementById('pvIf'),vp=document.getElementById('vp'),pvBox=document.getElementById('pvBox');
+let dev=innerWidth<600?'movil':'pc',lastPlan='';
+document.querySelectorAll('#dev button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dev));
+const qs=()=>`?tipo=${st.kind}&color=${st.c[3]}&nombre=${encodeURIComponent(st.name.trim())}`;
+function layout(){
+  const W=pvBox.parentElement.clientWidth,ph=dev==='movil';
+  const iw=ph?390:1280,ih=ph?780:860,s=ph?Math.min(1,Math.min(W-20,420)/iw,560/ih):W/iw;
+  pvIf.style.width=iw+'px';pvIf.style.height=ih+'px';pvIf.style.transform=`scale(${s})`;
+  vp.style.width=(iw*s)+'px';vp.style.height=(ih*s)+'px';pvBox.classList.toggle('phone',ph);
+}
+const send=()=>{try{pvIf.contentWindow.postMessage({wdw:{nombre:st.name,tipo:st.kind,color:st.c[3]}},'*')}catch(e){}};
+pvIf.addEventListener('load',send);
+document.getElementById('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.d;document.querySelectorAll('#dev button').forEach(x=>x.setAttribute('aria-pressed',x===b));layout()});
+new ResizeObserver(layout).observe(pvBox.parentElement);
+/* the same business with each plan, side by side */
+const cmp3=document.getElementById('cmp3');
+const PERKS={basica:['Web de presentación','Contacto, mapa y WhatsApp','Lista para móvil'],recomendada:['Todo lo de Básica','Tienda online con cesta','Pago con tarjeta'],premium:['Todo lo de Recomendada','Diseño a medida y reservas','Google, seguridad y mantenimiento']};
+cmp3.innerHTML=PLANS.map(p=>`<figure class="c3" data-p="${p.id}"><header><b>${p.name}</b><span><strong>${p.price} €</strong> / mes</span></header>
+<div class="frame"><div class="bar"><i></i><i></i><i></i><em class="cu">tunegocio.es</em></div><div class="vp"><iframe title="Web de ejemplo con el plan ${p.name}" data-p="${p.id}"></iframe></div></div>
+<ul>${PERKS[p.id].map(x=>`<li>${OK}${x}</li>`).join('')}</ul>
+<div class="acts"><button class="btn ${p.id==='premium'?'btn-main':'btn-ghost'}" type="button" data-pick="${p.id}">Elegir ${p.name}</button><a class="btn btn-ghost" data-open="${p.id}" href="plantillas/${p.id}.html">Abrir en grande</a></div></figure>`).join('');
+const cIfs=[...cmp3.querySelectorAll('iframe')];
+let cmpLoaded=false;
+function cmpLayout(){cmp3.querySelectorAll('.c3').forEach(f=>{const vp=f.querySelector('.vp'),fr=f.querySelector('iframe'),W=f.clientWidth-32,ph=innerWidth<700,iw=ph?390:1280,ih=ph?720:1500,s=W/iw;
+  fr.style.width=iw+'px';fr.style.height=ih+'px';fr.style.transform=`scale(${s})`;vp.style.width=W+'px';vp.style.height=Math.min(ih*s,ph?520:560)+'px'})}
+function cmpSync(){
+  if(!cmpLoaded)return;
+  const msg={wdw:{nombre:st.name,tipo:st.kind,color:st.c[3]}};
+  cIfs.forEach(f=>{try{f.contentWindow.postMessage(msg,'*')}catch(e){}});
+  cmp3.querySelectorAll('[data-open]').forEach(a=>a.href=`plantillas/${a.dataset.open}.html`+qs());
+  const u=(st.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'tunegocio')+'.es';cmp3.querySelectorAll('.cu').forEach(e=>e.textContent=u);
+  cmp3.querySelectorAll('.c3').forEach(f=>f.classList.toggle('on',f.dataset.p===st.plan));
+  document.getElementById('cmpName').textContent=st.name.trim()||'tu negocio';
+}
+cIfs.forEach(f=>f.addEventListener('load',()=>{try{f.contentWindow.postMessage({wdw:{nombre:st.name,tipo:st.kind,color:st.c[3]}},'*')}catch(e){}}));
+new IntersectionObserver((es,io)=>{if(es[0].isIntersecting&&!cmpLoaded){cmpLoaded=true;cIfs.forEach(f=>f.src=`plantillas/${f.dataset.p}.html`+qs());cmpSync();io.disconnect()}},{rootMargin:'600px'}).observe(cmp3);
+cmp3.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){st.plan=b.dataset.pick;render();document.getElementById('prueba').scrollIntoView({behavior:'smooth'})}});
+const cro=new ResizeObserver(cmpLayout);cro.observe(cmp3);
+function render(){
+  if(st.plan!==lastPlan){lastPlan=st.plan;pvIf.src=`plantillas/${st.plan}.html`+qs()}else send();
+  document.getElementById('pvOpen').href=`plantillas/${st.plan}.html`+qs();
+  cmpSync();
+  document.getElementById('pvUrl').textContent=(st.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'tunegocio')+'.es';
+  fKind.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.kind));
+  fColor.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',COLORS[b.dataset.i]===st.c));
+  fPlan.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.plan));
+  const p=PLANS.find(x=>x.id===st.plan);
+  pvNote.innerHTML=`Plan <b>${p.name}</b> · <b>${p.price} €/mes</b>`;
+  document.getElementById('pvInc').innerHTML=p.f.slice(0,5).map(x=>`<li>${OK}${x.replace(/^\+ /,'')}</li>`).join('');
+}
+document.getElementById('fName').addEventListener('input',e=>{st.name=e.target.value;render()});
+fKind.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.kind=b.dataset.k;render()}});
+fColor.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.c=COLORS[b.dataset.i];render()}});
+fPlan.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.plan=b.dataset.p;render()}});
+render();
+
+/* ---------- featured templates carousel ---------- */
+const TPL=[
+{name:'Horno de Lucía',kind:'pan',c:COLORS[0],plan:'basica',d:'Para panaderías y obradores que quieren contar su historia y recibir encargos.',f:['Horario y ubicación con mapa','Botón de encargo por WhatsApp','Galería de productos del día']},
+{name:'Moda Aurora',kind:'ropa',c:COLORS[3],plan:'premium',d:'Tienda de moda con escaparate animado, pensada para vender y salir en Google.',f:['Catálogo con tallas y colores','Pago con tarjeta y envíos','Optimizada para Google']},
+{name:'Taller Ruiz',kind:'taller',c:COLORS[2],plan:'recomendada',d:'Para talleres que venden revisiones y piezas, y dan presupuesto online.',f:['Servicios con precio cerrado','Reserva de cita','Venta de recambios']},
+{name:'Casa Marea',kind:'rest',c:COLORS[1],plan:'recomendada',d:'Restaurantes con carta siempre al día, reservas y comida para llevar.',f:['Carta editable desde el móvil','Reservas de mesa','Pedidos para recoger']},
+{name:'Estudio Corte',kind:'pelu',c:COLORS[4],plan:'basica',d:'Peluquerías y centros de estética con citas y lista de precios.',f:['Lista de servicios y precios','Cita con un toque','Enlace a Instagram']},
+{name:'Luz Norte Foto',kind:'foto',c:COLORS[2],plan:'premium',d:'Portafolio a pantalla completa para fotógrafos, con venta de sesiones.',f:['Galerías a pantalla completa','Venta de sesiones y bonos','Diseño a medida']}
+];
+const featPv=document.getElementById('featPv'),thumbs=document.getElementById('thumbs');
+thumbs.innerHTML=TPL.map((t,i)=>`<button type="button" role="tab" data-i="${i}" aria-label="${esc(t.name)}">${site(t)}</button>`).join('');
+let cur=0,timer;
+function show(i){
+  cur=i;const t=TPL[i],p=PLANS.find(x=>x.id===t.plan);
+  featPv.style.opacity=0;
+  setTimeout(()=>{featPv.innerHTML=site(t);featPv.style.opacity=1},reduce?0:180);
+  document.getElementById('featName').textContent=t.name;
+  document.getElementById('featDesc').textContent=t.d;
+  const fp=document.getElementById('featPlan');fp.textContent='Plan '+p.name;fp.style.color=t.plan==='premium'?'var(--acc)':t.plan==='recomendada'?'var(--ice)':'var(--ink)';
+  document.getElementById('featGo').href=`plantillas/${t.plan}.html?tipo=${t.kind}&color=${t.c[3]}&nombre=${encodeURIComponent(t.name)}`;
+  document.getElementById('featList').innerHTML=t.f.map(x=>`<li>${OK}${esc(x)}</li>`).join('');
+  thumbs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-current',j===i);b.classList.remove('run');if(j===i&&!reduce){void b.offsetWidth;b.classList.add('run')}});
+}
+function auto(){clearInterval(timer);if(!reduce)timer=setInterval(()=>show((cur+1)%TPL.length),7000)}
+thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);auto()}});
+show(0);auto();
+
+/* ---------- plans + comparison ---------- */
+document.getElementById('plans').innerHTML=PLANS.map(p=>`<article class="plan-card ${p.cls||''}">
+${p.ribbon?`<span class="ribbon">${p.ribbon}</span>`:''}
+<h3 style="font-size:28px">${p.name}</h3><p class="who">${p.who}</p>
+<div class="price"><b>${p.price} €</b><span>/ mes</span></div>
+<ul>${p.f.map(x=>`<li class="${x[0]==='+'?'plus':''}">${OK}${x.replace(/^\+ /,'')}</li>`).join('')}</ul>
+<a class="btn ${p.btn}" href="#prueba" data-pick="${p.id}">Elegir ${p.name}</a><a class="see" href="plantillas/${p.id}.html">Ver su plantilla de ejemplo</a></article>`).join('');
+const CMP=[['Web adaptada a móvil',1,1,1],['Dominio propio',1,1,1],['Certificado de seguridad',1,1,1],['Formulario, mapa y WhatsApp',1,1,1],['Tienda online',0,'100 productos','Ilimitada'],['Cobro con tarjeta',0,1,1],['Diseño a medida con animaciones',0,0,1],['Posicionamiento en Google (SEO)',0,0,1],['Copias de seguridad',0,'Semanales','Diarias'],['Mantenimiento y actualizaciones',0,0,1],['Ayuda','Correo','Chat','Persona dedicada']];
+const cell=v=>v===1?`<td class="y">${OK}<span hidden>Sí</span></td>`:v===0?`<td class="no"><svg aria-label="No"><use href="#no"/></svg></td>`:`<td>${v}</td>`;
+document.querySelector('#cmp tbody').innerHTML=CMP.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(cell).join('')}</tr>`).join('');
+
+document.getElementById('plans').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){st.plan=b.dataset.pick;render()}});
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- starfield ---------- */
+const sky=document.getElementById('sky'),sx=sky.getContext('2d');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const STARS=Array.from({length:260},()=>({x:rnd(),y:rnd(),r:rnd()*1.3+.2,a:rnd()*.7+.2,t:rnd()*6}));
+function drawSky(time){
+  const w=sky.clientWidth,h=sky.clientHeight,d=devicePixelRatio||1;
+  if(sky.width!==w*d||sky.height!==h*d){sky.width=w*d;sky.height=h*d}
+  sx.setTransform(d,0,0,d,0,0);sx.clearRect(0,0,w,h);
+  for(const s of STARS){sx.globalAlpha=s.a*(.65+.35*Math.sin(time/900+s.t));sx.fillStyle='#dfe8ff';sx.beginPath();sx.arc(s.x*w,s.y*h,s.r,0,7);sx.fill()}
+  sx.globalAlpha=1;
+}
+
+/* ---------- globe: a web of webs ---------- */
+const gl=document.getElementById('globe'),gx=gl.getContext('2d');
+const N=180,P=[];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.399963;P.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+const E=[];
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],dz=P[i][2]-P[j][2];if(dx*dx+dy*dy+dz*dz<.075)E.push([i,j])}
+const HOT=[3,41,77,102,139,166];
+function drawGlobe(time){
+  const w=gl.clientWidth,h=gl.clientHeight,d=devicePixelRatio||1;
+  if(!w)return;
+  if(gl.width!==w*d||gl.height!==h*d){gl.width=w*d;gl.height=h*d}
+  gx.setTransform(d,0,0,d,0,0);gx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,R=Math.min(w,h)*.36,a=time/14000,tilt=.38;
+  const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),stl=Math.sin(tilt);
+  const Q=P.map(p=>{const x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1]*ct-z*stl,z2=p[1]*stl+z*ct;return[cx+x*R,cy+y*R,z2]});
+  const g=gx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R*1.25);
+  g.addColorStop(0,'rgba(60,110,220,.35)');g.addColorStop(.7,'rgba(14,30,80,.25)');g.addColorStop(1,'rgba(4,6,13,0)');
+  gx.fillStyle=g;gx.beginPath();gx.arc(cx,cy,R*1.25,0,7);gx.fill();
+  gx.lineWidth=1;
+  for(const [i,j] of E){const z=(Q[i][2]+Q[j][2])/2;gx.strokeStyle=`rgba(124,196,255,${.05+.3*Math.max(0,z+.2)})`;gx.beginPath();gx.moveTo(Q[i][0],Q[i][1]);gx.lineTo(Q[j][0],Q[j][1]);gx.stroke()}
+  for(let i=0;i<N;i++){const q=Q[i],f=Math.max(0,q[2]+.4);gx.fillStyle=`rgba(230,240,255,${.15+.75*f/1.4})`;gx.beginPath();gx.arc(q[0],q[1],.8+1.6*f/1.4,0,7);gx.fill()}
+  HOT.forEach((k,n)=>{const q=Q[k];if(q[2]<-.1)return;const pulse=(time/1600+n*.4)%1;
+    gx.strokeStyle=`rgba(255,77,46,${(1-pulse)*.8})`;gx.lineWidth=2;gx.beginPath();gx.arc(q[0],q[1],4+pulse*18,0,7);gx.stroke();
+    gx.fillStyle='#ff4d2e';gx.beginPath();gx.arc(q[0],q[1],4.5,0,7);gx.fill()});
+  gx.strokeStyle='rgba(124,196,255,.22)';gx.lineWidth=1.2;gx.beginPath();gx.ellipse(cx,cy,R*1.42,R*.42,-.3,0,7);gx.stroke();
+  const oa=time/5000;gx.fillStyle='#7cc4ff';gx.beginPath();gx.arc(cx+Math.cos(oa)*R*1.42*Math.cos(-.3)-Math.sin(oa)*R*.42*Math.sin(-.3),cy+Math.cos(oa)*R*1.42*Math.sin(-.3)+Math.sin(oa)*R*.42*Math.cos(-.3),4,0,7);gx.fill();
+}
+let vis=true;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(document.querySelector('.hero'));
+function loop(t){if(vis){drawSky(t);drawGlobe(t)}if(!reduce)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const ro=new ResizeObserver(()=>{const t=performance.now();drawSky(t);drawGlobe(t)});ro.observe(gl);ro.observe(sky);
+}
+</script>
+</body>
+</html>
