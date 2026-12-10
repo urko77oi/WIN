@@ -26,7 +26,7 @@ Object.entries(X.KINDS).forEach(([k,v])=>{if(KINDS[k])return;
     info:[['Horario',v.hours[0][1].split(' y ')[0]],['Teléfono',v.tel.replace('+34 ','')],['Dónde',v.dir.split(',').pop().trim()]],pic:ICON(v.label)}});
 const GRUPOS=X.GRUPOS.length?X.GRUPOS:[['Negocios',Object.keys(KINDS)]];
 const COLORS=[['#e4572e','#ffe3d8','Teja','teja'],['#1f8f6a','#d8f3e8','Verde','verde'],['#2d6cdf','#dde8ff','Azul','azul'],['#7b46d1','#ece2ff','Lila','lila'],['#1a1a1a','#ececec','Negro','negro']];
-const PLANS=window.WDW.planes.map(p=>({id:p.id,name:p.nombre,price:p.precio,unit:p.unidad,who:p.quien,btn:p.boton,ribbon:p.cinta,cls:p.clase,f:p.incluye,v:p.ventajas}));
+const PLANS=window.WDW.planes.map(p=>({id:p.id,name:p.nombre,price:p.precio,unit:p.unidad,entry:p.entrada,who:p.quien,btn:p.boton,ribbon:p.cinta,cls:p.clase,f:p.incluye,v:p.ventajas}));
 const OK='<svg aria-hidden="true"><use href="#ok"/></svg>';
 
 /* a mini website, drawn in HTML so it scales anywhere */
@@ -71,7 +71,7 @@ document.getElementById('dev').addEventListener('click',e=>{const b=e.target.clo
 new ResizeObserver(layout).observe(pvBox.parentElement);
 /* the same business with each plan, side by side */
 const cmp3=document.getElementById('cmp3');
-cmp3.innerHTML=PLANS.map(p=>`<figure class="c3" data-p="${p.id}"><header><b>${p.name}</b><span><strong>${p.price}</strong> ${p.unit}</span></header>
+cmp3.innerHTML=PLANS.map(p=>`<figure class="c3" data-p="${p.id}"><header><b>${p.name}</b><span><strong>${p.price}</strong> ${p.unit} + ${p.entry} de entrada</span></header>
 <div class="frame"><div class="bar"><i></i><i></i><i></i><em class="cu">tunegocio.es</em></div><div class="vp"><iframe title="Web de ejemplo con el plan ${p.name}" data-p="${p.id}"></iframe></div></div>
 <ul>${p.v.map(x=>`<li>${OK}${x}</li>`).join('')}</ul>
 <div class="acts"><button class="btn ${p.id==='boutique'?'btn-main':'btn-ghost'}" type="button" data-pick="${p.id}">Elegir ${p.name}</button><a class="btn btn-ghost" data-open="${p.id}" href="plantillas/${p.id}.html">Abrir en grande</a></div></figure>`).join('');
@@ -101,7 +101,7 @@ function render(){
   fColor.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',COLORS[b.dataset.i]===st.c));
   fPlan.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.plan));
   const p=PLANS.find(x=>x.id===st.plan);
-  pvNote.innerHTML=`Plan <b>${p.name}</b> · <b>${p.price}</b> ${p.unit}`;
+  pvNote.innerHTML=`Plan <b>${p.name}</b> · <b>${p.price}</b> ${p.unit} + ${p.entry} de entrada`;
   document.getElementById('pvInc').innerHTML=p.f.slice(0,5).map(x=>`<li>${OK}${x.replace(/^\+ /,'')}</li>`).join('');
 }
 document.getElementById('fName').addEventListener('input',e=>{st.name=e.target.value;render()});
@@ -141,7 +141,7 @@ show(0);auto();
 document.getElementById('plans').innerHTML=PLANS.map(p=>`<article class="plan-card ${p.cls||''}">
 ${p.ribbon?`<span class="ribbon">${p.ribbon}</span>`:''}
 <h3 style="font-size:28px">${p.name}</h3><p class="who">${p.who}</p>
-<div class="price"><b>${p.price}</b><span>${p.unit}</span></div>
+<div class="price"><b>${p.price}</b><span>${p.unit}</span></div><p class="entry">+ ${p.entry} de entrada (pago único)</p>
 <ul>${p.f.map(x=>`<li class="${x[0]==='+'?'plus':''}">${OK}${x.replace(/^\+ /,'')}</li>`).join('')}</ul>
 <a class="btn ${p.btn}" href="#prueba" data-pick="${p.id}">Elegir ${p.name}</a><a class="see" href="plantillas/${p.id}.html">Ver su plantilla de ejemplo</a></article>`).join('');
 const CMP=window.WDW.comparativa;

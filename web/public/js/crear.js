@@ -39,7 +39,7 @@ $('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b
 $('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.dev=b.dataset.d;layout();save();marks()}});
 
 /* ---------- paso 4: planes ---------- */
-$('plans').innerHTML=C.planes.map(p=>`<button type="button" class="pc" role="radio" data-p="${p.id}"><b>${esc(p.nombre)}</b><span class="pr">${esc(p.precio)}<small>${esc(p.unidad)}</small></span><p>${esc(p.quien)}</p><ul>${p.ventajas.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></button>`).join('');
+$('plans').innerHTML=C.planes.map(p=>`<button type="button" class="pc" role="radio" data-p="${p.id}"><b>${esc(p.nombre)}</b><span class="pr">${esc(p.precio)}<small>${esc(p.unidad)}</small><small>+ ${esc(p.entrada)} de entrada</small></span><p>${esc(p.quien)}</p><ul>${p.ventajas.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></button>`).join('');
 $('plans').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.plan=b.dataset.p;upd()}});
 
 /* ---------- vista previa ---------- */
@@ -55,7 +55,7 @@ function preview(soft){
   if(!lastSrc.startsWith(base)){lastSrc=src();pv.src=lastSrc}else send();
   $('url').textContent=W.slug(nombre())+tld();
   const p=C.planes.find(x=>x.id===st.plan),k=KINDS[st.tipo];
-  $('pvn').innerHTML=k?`${esc(k.label)} · plan <b>${esc(p.nombre)}</b> · ${esc(p.precio)} ${esc(p.unidad)}`:'Elige un tipo de negocio para ver tu web';
+  $('pvn').innerHTML=k?`${esc(k.label)} · plan <b>${esc(p.nombre)}</b> · ${esc(p.precio)} ${esc(p.unidad)} + ${esc(p.entrada)} de entrada`:'Elige un tipo de negocio para ver tu web';
 }
 pv.addEventListener('load',send);
 function layout(){
@@ -104,7 +104,7 @@ $('fin').addEventListener('submit',async e=>{
   const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
   const k=KINDS[st.tipo]||{},p=C.planes.find(x=>x.id===st.plan);
   const r=await window.WDW_ENVIAR({asunto:'Nueva web: '+nombre(),contacto:n,correo:m,telefono:$('pTel').value.trim(),
-    negocio:nombre(),tipo:k.label,plan:p.nombre+' '+p.precio+' '+p.unidad,inicio:document.querySelector('input[name=alta]:checked').value,
+    negocio:nombre(),tipo:k.label,plan:p.nombre+' '+p.entrada+' de entrada + '+p.precio+' '+p.unidad,pago:document.querySelector('input[name=alta]:checked').value,
     pais:st.pais,dominio:W.slug(nombre())+tld(),lema:st.tag,telNegocio:st.tel,direccion:st.dir,correoNegocio:st.mail,color:st.color},C.endpoint,C.correo);
   e.target.hidden=true;const d=$('done');d.hidden=false;
   d.innerHTML=r.ok?`<b>¡Recibido, ${esc(n)}!</b><p>Te escribimos en menos de 24 horas para pedirte tus fotos y textos. En 48 horas tendrás ${esc(W.slug(nombre())+tld())} funcionando.</p>`

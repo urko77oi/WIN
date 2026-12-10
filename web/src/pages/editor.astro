@@ -30,7 +30,7 @@ import { marca } from '../config/marca';
     <button id="save" class="main">Guardar</button>
   </div>
 </header>
-<div class="help" id="help">👉 Arrastra un bloque de la izquierda a tu web. Haz doble clic en un texto para cambiarlo. Toca una foto para cambiarla.<button id="helpX" aria-label="Cerrar ayuda">✕</button></div>
+<div class="help" id="help"><span id="helpT">👉 Arrastra un bloque de la izquierda a tu web. Haz doble clic en un texto para cambiarlo. Toca una foto para cambiarla.</span><button id="helpX" aria-label="Cerrar ayuda">✕</button></div>
 <div class="ewrap">
   <aside class="eside"><h2>Bloques</h2><div id="blocks"></div><h2>Estilo</h2><div id="styles"></div></aside>
   <div id="gjs"></div>
@@ -119,6 +119,13 @@ function cargar(p: typeof plan, limpio = false) {
   bloques(plan, D).forEach((b) => editor.Blocks.add(b.id, b));
   if (guardado) { editor.loadProjectData(JSON.parse(guardado)); }
   else { editor.setComponents(plantilla(plan, D)); editor.setStyle(CSS); }
+  const AY: Record<string, string> = {
+    basica: '👀 La Básica no lleva editor: nos pides un cambio al mes de textos o fotos y lo hacemos nosotros. Aquí puedes ver cómo quedaría.',
+    recomendada: '✏️ Editor sencillo: haz doble clic en un texto para cambiarlo y toca una foto para cambiarla.',
+    boutique: '🧩 Editor completo: arrastra bloques de la izquierda, cambia textos, fotos y estilos, y añade secciones.',
+  };
+  const hT = document.getElementById('helpT'); if (hT) hT.textContent = AY[plan];
+  document.getElementById('help')?.removeAttribute('hidden');
   document.querySelectorAll('#plan button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.p === plan)));
   const u = new URL(location.href); u.searchParams.set('plan', plan); history.replaceState(null, '', u);
 }

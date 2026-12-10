@@ -29,7 +29,8 @@ export type PlanId = 'basica' | 'recomendada' | 'boutique';
 export interface Plan {
   id: PlanId;
   nombre: string;
-  precio: string;       // lo que se ve grande
+  precio: string;       // cuota mensual, lo que se ve grande
+  entrada: string;      // pago único al empezar (diseño y puesta en marcha)
   unidad: string;       // texto pequeño junto al precio
   quien: string;
   boton: 'btn-main' | 'btn-ghost';
@@ -39,51 +40,51 @@ export interface Plan {
   ventajas: string[];   // 3 líneas cortas para la comparativa
 }
 
-// Solo cuota mensual (decidido 2026-12-09, sin IVA): alta de 99 € o, sin alta, permanencia de 12 meses.
 // Datos fiscales para los textos legales. PENDIENTE: rellenar antes de publicar.
 export const empresa = {
   razon: '[RAZÓN SOCIAL]', nif: '[NIF/CIF]', domicilio: '[DOMICILIO FISCAL]',
   registro: '[DATOS DEL REGISTRO MERCANTIL, si es sociedad]', proveedorFormularios: '[PROVEEDOR DEL FORMULARIO, p. ej. Formspree]',
 };
 
-export const alta = { precio: '99 €', permanencia: 12 };
+// Entrada + cuota (decidido 2026-12-10, sin IVA, igual que el plan de empresa). La entrada paga el diseño y la puesta en marcha.
+export const pago = { permanencia: 12, entrada: '50 % al aceptar y 50 % al publicar', anual: '12 meses al precio de 11 pagando el año por adelantado', dominio: 'El dominio siempre está a tu nombre' };
 export const planes: Plan[] = [
   {
-    id: 'basica', nombre: 'Básica', precio: '39 €', unidad: '/ mes + IVA',
-    quien: 'Tu carta de presentación: clara, bonita y lista para el móvil.',
+    id: 'basica', nombre: 'Básica', precio: '29 €', entrada: '399 €', unidad: '/ mes + IVA',
+    quien: 'Tu carta de presentación: clara, bonita y lista para el móvil. Nosotros la mantenemos por ti.',
     boton: 'btn-ghost',
-    incluye: ['Web de una página con tus servicios', 'Dominio y alojamiento incluidos', 'Diseño adaptado a móvil', 'Portada animada y carrusel de fotos', 'Mapa, horario, llamada y WhatsApp', 'Certificado de seguridad (candado)', 'Ayuda por correo'],
-    ventajas: ['Web de presentación', 'Contacto, mapa y WhatsApp', 'Lista para móvil'],
+    incluye: ['Web de una página con tus servicios', 'Dominio y alojamiento incluidos', 'Diseño adaptado a móvil', 'Portada animada y carrusel de fotos', 'Mapa, horario, llamada y WhatsApp', 'Un cambio al mes de textos o fotos: nos lo pides y lo hacemos', 'Ayuda por correo'],
+    ventajas: ['Web de presentación', 'Un cambio al mes incluido', 'Sin editor: lo hacemos nosotros'],
   },
   {
-    id: 'recomendada', nombre: 'Recomendada', precio: '79 €', unidad: '/ mes + IVA',
-    quien: 'Para vender por internet, con un diseño tan cuidado como el de las grandes marcas.',
+    id: 'recomendada', nombre: 'Recomendada', precio: '59 €', entrada: '899 €', unidad: '/ mes + IVA',
+    quien: 'Para vender por internet y cambiar tu web tú mismo, con un diseño de gran marca.',
     boton: 'btn-ghost', cinta: 'El más elegido', clase: 'mid',
-    incluye: ['+ Todo lo del plan Básica', 'Tienda online con cesta y pago con tarjeta', 'Diseño de alto nivel: carruseles, 3D y animaciones', 'Ofertas con cuenta atrás', 'Pedidos, stock y envíos', 'Ayuda por chat'],
-    ventajas: ['Tienda online con cesta', 'Diseño de alto nivel con movimiento', 'Pago con tarjeta'],
+    incluye: ['+ Todo lo del plan Básica', 'Editor sencillo: cambia textos, fotos y precios cuando quieras', 'Panel de estadísticas sencillo: visitas, llamadas y clics', 'Tienda online con cesta y pago con tarjeta', 'Diseño de alto nivel: carruseles, 3D y animaciones', 'Ayuda por chat'],
+    ventajas: ['Editor sencillo', 'Estadísticas sencillas', 'Tienda online'],
   },
   {
-    id: 'boutique', nombre: 'Boutique', precio: '149 €', unidad: '/ mes + IVA',
-    quien: 'Para crecer sin preocuparte: una persona que te cuida la web, Google y tus números.',
+    id: 'boutique', nombre: 'Boutique', precio: '129 €', entrada: '1.900 €', unidad: '/ mes + IVA',
+    quien: 'Para crecer sin preocuparte: una persona que te cuida la web, Google, tu competencia y tus números.',
     boton: 'btn-main', cinta: 'Atención personal', clase: 'top',
-    incluye: ['+ Todo lo del plan Recomendada', 'Una persona de contacto que te conoce', 'Decoración por fechas: Navidad, Sant Jordi, rebajas…', 'Posicionamiento en Google (SEO)', 'Estadísticas de Google cada semana', 'Panel de control para editar fotos y textos', 'Reservas online y tarjeta regalo', 'Mantenimiento, seguridad y copias diarias'],
-    ventajas: ['Persona de contacto dedicada', 'Temas por fechas y reservas', 'SEO, estadísticas y panel de control'],
+    incluye: ['+ Todo lo del plan Recomendada', 'Editor completo: añade secciones, páginas y bloques', 'Estadísticas completas: Google Analytics y Search Console', 'Estudio semanal de tu competencia: precios, reseñas y posición', 'SEO y posicionamiento profesional en Google y Maps', 'Una persona de contacto que te conoce', 'Decoración por fechas: Navidad, Sant Jordi, rebajas…', 'Reservas online y tarjeta regalo'],
+    ventajas: ['Editor y estadísticas completos', 'Estudio de competencia', 'SEO profesional y persona dedicada'],
   },
 ];
 
 // Comparativa: 1 = sí, 0 = no, texto = detalle.
 export const comparativa: [string, ...(0 | 1 | string)[]][] = [
-  ['Web adaptada a móvil', 1, 1, 1],
-  ['Dominio propio y candado de seguridad', 1, 1, 1],
+  ['Web adaptada a móvil, dominio y candado', 1, 1, 1],
   ['Contacto, mapa y WhatsApp', 1, 1, 1],
-  ['Portada animada y carruseles', 1, 1, 1],
+  ['Cambios de textos y fotos', '1 al mes, los hacemos nosotros', 'Tú mismo, sin límite', 'Tú mismo o nosotros'],
+  ['Editor', 0, 'Sencillo', 'Completo'],
+  ['Estadísticas', 0, 'Sencillas', 'Completas (Analytics y Search Console)'],
   ['Tienda online con pago con tarjeta', 0, 1, 1],
   ['Diseño de alto nivel (3D, parallax, cuenta atrás)', 0, 1, 1],
+  ['Estudio de competencia', 0, 0, 'Semanal'],
+  ['SEO y posicionamiento en Google y Maps', 'Básico', 'Básico', 'Profesional y mensual'],
   ['Decoración automática por fechas señaladas', 0, 0, 1],
   ['Reservas online y tarjeta regalo', 0, 0, 1],
-  ['Posicionamiento en Google (SEO)', 'Básico', 'Básico', 'Completo y mensual'],
-  ['Estadísticas de Google', 0, 0, 'Informe semanal'],
-  ['Panel de control', 0, 0, 1],
-  ['Mantenimiento y copias de seguridad', 0, 'Semanales', 'Diarias'],
   ['Atención', 'Correo', 'Chat', 'Persona dedicada'],
+  ['Entrada (pago único)', '399 €', '899 €', '1.900 €'],
 ];

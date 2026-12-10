@@ -14,7 +14,7 @@ const ld = {
   telephone: marca.telefono,
   areaServed: marca.zona,
   description,
-  makesOffer: planes.map(p => ({ '@type': 'Offer', name: `Web ${p.nombre}`, description: p.quien, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.precio.replace(/[^0-9]/g, ''), priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: false } })),
+  makesOffer: planes.map(p => ({ '@type': 'Offer', name: `Web ${p.nombre}`, description: p.quien, priceSpecification: [{ '@type': 'UnitPriceSpecification', name: 'Cuota mensual', price: p.precio.replace(/[^0-9]/g, ''), priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: false }, { '@type': 'UnitPriceSpecification', name: 'Entrada', price: p.entrada.replace(/[^0-9]/g, ''), priceCurrency: 'EUR', valueAddedTaxIncluded: false }] })),
 };
 ---
 <!DOCTYPE html>

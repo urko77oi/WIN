@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Sub from '../../components/Sub.astro';
-import { planes, comparativa, alta, type Plan } from '../../config/marca';
+import { planes, comparativa, pago, type Plan } from '../../config/marca';
 import '../../styles/home.css';
 
 export function getStaticPaths() {
@@ -43,8 +43,9 @@ const src = `/plantillas/${plan.id}.html?${ejemplo[plan.id]}`;
 <h1>{t.h}</h1>
 <p class="lead" style="margin-top:20px">{t.p}</p>
 <div class="ph-price"><b>{plan.precio}</b><span>{plan.unidad}</span></div>
+<p class="ph-entry">+ {plan.entrada} de entrada (pago único)</p>
 <div class="hero-cta"><a class="btn btn-main" href={`/#prueba`}>Ver mi web con este plan</a><a class="btn btn-ghost" href={src}>Abrir la plantilla en grande</a></div>
-<p class="note" style="text-align:left">Todo incluido en la cuota. Alta de {alta.precio}, o sin alta con permanencia de {alta.permanencia} meses.</p>
+<p class="note" style="text-align:left">Entrada: {pago.entrada}. Cuota con permanencia de {pago.permanencia} meses; {pago.anual}. {pago.dominio}.</p>
 </div>
 <div class="frame ph-frame"><div class="bar"><i></i><i></i><i></i><em>tunegocio.es</em></div><div class="vp" id="phVp"><iframe id="phIf" title={`Plantilla de ejemplo del plan ${plan.nombre}`} src={src}></iframe></div></div>
 </div>
@@ -83,6 +84,7 @@ const src = `/plantillas/${plan.id}.html?${ejemplo[plan.id]}`;
 #cmp td.y{color:var(--ok)}
 .ph-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
 @media(max-width:900px){.ph-grid,.ph-feats,.ph-list{grid-template-columns:minmax(0,1fr)}.ph-frame .vp{height:420px}}
+.ph-entry{margin:-8px 0 20px;color:var(--mute);font-size:16px}
 </style>
 <script is:inline>
 (function(){const vp=document.getElementById('phVp'),f=document.getElementById('phIf');function fit(){const W=vp.clientWidth,s=W/1280;f.style.transform='scale('+s+')';vp.style.height=Math.min(1500*s,innerWidth<900?420:520)+'px'}new ResizeObserver(fit).observe(vp)})();

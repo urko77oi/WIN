@@ -273,3 +273,4 @@ body{font-size:16px}
 .sel:hover{border-color:var(--ice)}
 .sel option,.sel optgroup{background:#0d1426;color:var(--ink)}
 .hint24{display:block;margin-top:8px;color:var(--mute);font-size:14px}.hint24 a{color:var(--ice)}
+.plan-card .entry{margin:-6px 0 16px;color:var(--mute);font-size:15px}

@@ -2,9 +2,9 @@
 // Asistente «Crear mi web»: cinco pasos con la web de verdad al lado, cambiando en directo.
 // 1 tipo de negocio (24) · 2 nombre y datos · 3 color · 4 plan · 5 publicar (o editor, o en persona).
 import Base from '../layouts/Base.astro';
-import { marca, planes, alta, paises } from '../config/marca';
+import { marca, planes, pago, paises } from '../config/marca';
 import '../styles/home.css';
-const cfg = { planes: planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, unidad: p.unidad, quien: p.quien, ventajas: p.ventajas })), alta, paises, correo: marca.correo, endpoint: marca.formulario, marca: marca.nombre };
+const cfg = { planes: planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, entrada: p.entrada, unidad: p.unidad, quien: p.quien, ventajas: p.ventajas })), pago, paises, correo: marca.correo, endpoint: marca.formulario, marca: marca.nombre };
 ---
 <Base title="Crea tu web" description="Elige tu tipo de negocio entre 24, pon tu nombre y tus datos, y mira tu web al momento. Sin saber informática.">
 <div class="cw">
@@ -51,7 +51,7 @@ const cfg = { planes: planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p
         <h1>Elige tu plan</h1>
         <p class="lead">Todos incluyen diseño, dominio, alojamiento y cambios. Puedes subir de plan cuando quieras.</p>
         <div class="pl" id="plans" role="radiogroup" aria-label="Plan"></div>
-        <p class="note">Precios sin IVA. Alta de {alta.precio}, o 0 € de alta con permanencia de {alta.permanencia} meses.</p>
+        <p class="note">Precios sin IVA. La entrada se paga la mitad al aceptar y la mitad al publicar. Cuota con permanencia de {pago.permanencia} meses.</p>
       </div>
       <!-- 5 -->
       <div class="st" data-s="5" hidden>
@@ -61,9 +61,9 @@ const cfg = { planes: planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p
           <label class="f full">Tu nombre<input id="pNombre" required maxlength="60" autocomplete="name"></label>
           <label class="f">Correo<input id="pMail" type="email" required maxlength="80" autocomplete="email"></label>
           <label class="f">Teléfono o WhatsApp<input id="pTel" type="tel" maxlength="20" autocomplete="tel"></label>
-          <fieldset class="f full alta"><legend>¿Cómo quieres empezar?</legend>
-            <label><input type="radio" name="alta" value="alta" checked> Alta de {alta.precio} y sin permanencia</label>
-            <label><input type="radio" name="alta" value="permanencia"> Sin alta, con permanencia de {alta.permanencia} meses</label>
+          <fieldset class="f full alta"><legend>¿Cómo quieres pagar la cuota?</legend>
+            <label><input type="radio" name="alta" value="mensual" checked> Cada mes</label>
+            <label><input type="radio" name="alta" value="anual"> El año por adelantado: 12 meses al precio de 11</label>
           </fieldset>
           <label class="chk full"><input type="checkbox" id="ok" required><span>He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que me contactéis para preparar mi web.</span></label>
           <p class="err full" id="err" role="alert"></p>
@@ -148,6 +148,7 @@ const cfg = { planes: planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p
 .done{border:1px solid rgba(91,224,166,.4);background:rgba(91,224,166,.08);border-radius:16px;padding:18px}
 .alt{display:flex;flex-wrap:wrap;gap:10px}.alt .btn{min-height:46px;font-size:15px}
 .cw-nav{display:flex;align-items:center;gap:12px;position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(0deg,var(--bg) 70%,transparent)}
+.cw-nav .btn,.cw-nav .cnt{white-space:nowrap}
 .cw-nav .cnt{margin:0 auto;color:var(--mute);font-size:14px}
 .cw-nav .btn{min-height:48px}
 .cw-nav [hidden]{display:none!important}

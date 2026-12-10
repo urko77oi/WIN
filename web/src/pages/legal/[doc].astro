@@ -3,7 +3,7 @@
 // salen de `empresa` en src/config/marca.ts. Revisar con un asesor antes de publicar.
 import Base from '../../layouts/Base.astro';
 import Sub from '../../components/Sub.astro';
-import { marca, empresa, alta, planes } from '../../config/marca';
+import { marca, empresa, pago, planes } from '../../config/marca';
 import '../../styles/home.css';
 export function getStaticPaths() {
   return [
@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { t } = Astro.props;
 const { doc } = Astro.params;
 const titular = `${empresa.razon}, con NIF ${empresa.nif} y domicilio en ${empresa.domicilio}`;
-const cuotas = planes.map((p) => `${p.nombre} ${p.precio} ${p.unidad}`).join(', ');
+const cuotas = planes.map((p) => `${p.nombre}, ${p.entrada} de entrada y ${p.precio} ${p.unidad}`).join('; ');
 const hoy = '9 de diciembre de 2026';
 ---
 <Base title={t} noindex>
@@ -85,11 +85,11 @@ const hoy = '9 de diciembre de 2026';
 <h2>1. Qué contratas</h2>
 <p>El diseño, la publicación, el alojamiento, el dominio y el mantenimiento de la web de tu negocio, según el plan elegido: {cuotas}.</p>
 <h2>2. Precio y forma de pago</h2>
-<p>Pagas una cuota mensual por adelantado. Puedes empezar de dos formas: con un alta de {alta.precio} + IVA y sin permanencia, o sin alta y con una permanencia mínima de {alta.permanencia} meses. Si te das de baja antes de ese plazo, se abonarán las cuotas que falten hasta completarlo.</p>
+<p>Precios sin IVA. La entrada paga el diseño y la puesta en marcha: la mitad al aceptar el presupuesto y la otra mitad al publicar la web. La cuota mensual se paga por adelantado y tiene una permanencia mínima de {pago.permanencia} meses; si te das de baja antes, se abonarán las cuotas que falten hasta completarlos. Si pagas el año por adelantado, son 12 meses al precio de 11. El dominio se registra siempre a tu nombre.</p>
 <h2>3. Plazos</h2>
 <p>Publicamos tu web en un plazo orientativo de 48 horas desde que tenemos tus fotos, textos y el pago de la primera cuota.</p>
 <h2>4. Cambios de plan y baja</h2>
-<p>Puedes subir o bajar de plan cuando quieras; el cambio se aplica en la siguiente cuota. Para darte de baja, escríbenos a <a href={'mailto:'+marca.correo}>{marca.correo}</a> antes del día de renovación. Al darte de baja te entregamos una copia de tu web y, si es tuyo, te ayudamos a llevarte el dominio.</p>
+<p>Puedes subir de plan cuando quieras pagando la diferencia de entrada; el cambio de cuota se aplica en el siguiente recibo. Para darte de baja, escríbenos a <a href={'mailto:'+marca.correo}>{marca.correo}</a> antes del día de renovación. Al darte de baja te entregamos una copia de tu web y, si es tuyo, te ayudamos a llevarte el dominio.</p>
 <h2>5. Tus contenidos</h2>
 <p>Las fotos, textos y logotipos que nos das siguen siendo tuyos, y nos confirmas que puedes usarlos. Nos das permiso para publicarlos en tu web mientras dure el servicio.</p>
 <h2>6. Desistimiento</h2>

@@ -2,7 +2,7 @@
 // La parte física: vamos a ver al negocio, hacemos las fotos y le dejamos la web hecha.
 import Base from '../layouts/Base.astro';
 import Sub from '../components/Sub.astro';
-import { marca, planes, alta } from '../config/marca';
+import { marca, planes, pago } from '../config/marca';
 import '../styles/home.css';
 const pasos: [string, string][] = [
   ['Te llamamos o pasamos por tu local', 'Quedamos el día y la hora que te vaya bien. Media hora basta para conocer tu negocio.'],
@@ -41,8 +41,8 @@ const cfg = { correo: marca.correo, endpoint: marca.formulario };
   <div>
     <h2 style="font-size:clamp(28px,3.4vw,42px)">Mismos planes, mismo precio</h2>
     <p class="lead" style="margin-top:14px">Hacerlo en persona no cuesta más. Eliges el plan y nosotros hacemos el trabajo.</p>
-    <ul class="ep-pl">{planes.map((p) => <li><b>{p.nombre}</b><span>{p.precio} {p.unidad}</span></li>)}</ul>
-    <p class="note" style="text-align:left">Alta de {alta.precio}, o sin alta con permanencia de {alta.permanencia} meses.</p>
+    <ul class="ep-pl">{planes.map((p) => <li><b>{p.nombre}</b><span>{p.entrada} + {p.precio} {p.unidad}</span></li>)}</ul>
+    <p class="note" style="text-align:left">Entrada en dos pagos (50 % al aceptar y 50 % al publicar). Cuota con permanencia de {pago.permanencia} meses.</p>
   </div>
   <form id="cita" class="ep-form" novalidate>
     <h2 style="font-size:26px">Pide tu visita</h2>
